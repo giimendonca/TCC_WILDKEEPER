@@ -63,9 +63,13 @@ O passo a passo completo de geração e configuração está no README do reposi
 
 O fluxo de autenticação utiliza sessões PHP, regeneração do identificador de sessão após login bem-sucedido, hash de senha com `password_verify()`, resposta genérica para falha de autenticação e limitação de tentativas por combinação de e-mail/IP e por IP.
 
-Os identificadores de rate limiting são gerados com HMAC e armazenados como dados binários no banco. Durante bloqueios, o sistema retorna HTTP 429 e o cabeçalho `Retry-After`.
+Os limites implementados são de cinco tentativas por combinação de e-mail e IP e vinte tentativas por IP, em uma janela de quinze minutos. Quando ocorre bloqueio, o sistema retorna HTTP 429 e o cabeçalho `Retry-After`.
 
-A proteção CSRF foi implementada em formulários e ações selecionados. A revisão de configuração global dos cookies e parâmetros de sessão PHP e a validação específica de CSRF no login devem ser concluídas na etapa final de segurança. Não considerar esses pontos concluídos apenas porque a regeneração do ID após login já existe.
+Os identificadores de rate limiting são gerados com HMAC e armazenados como dados binários no banco, sem gravar diretamente os e-mails e endereços IP usados como referência.
+
+A proteção CSRF foi implementada em formulários e ações selecionados, incluindo operações de alteração de dados, gerenciamento de fotos e logout. **A tela de login atual não envia token CSRF.** A revisão da configuração global dos cookies e parâmetros de sessão PHP também deve ser concluída na etapa final de segurança. Não considerar esses pontos concluídos apenas porque a regeneração do ID após login já existe.
+
+O controle de acesso é baseado no nível numérico do cargo. Os níveis cadastrados no script SQL são: Administrador (100), Veterinário (60), Biólogo (50), Tratador (40) e Recepcionista (20). As verificações são cumulativas: um nível maior atende aos requisitos de nível mínimo menor.
 
 ## 8. Diagnóstico
 
