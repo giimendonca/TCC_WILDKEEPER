@@ -16,7 +16,7 @@ O WildKeeper propõe reunir esses registros em um ambiente digital com controle 
 
 - Centralizar informações da instituição.
 - Organizar cadastros de animais, espécies, habitats e funcionários.
-- Acompanhar eventos, consultas, vacinações e manutenções.
+- Acompanhar eventos, consultas veterinárias, vacinações e manutenções.
 - Registrar informações de medicamentos e prescrições.
 - Facilitar a visualização de indicadores por meio do dashboard.
 - Restringir o acesso conforme o nível de permissão do usuário.
@@ -27,9 +27,9 @@ Instituições de conservação da fauna, zoológicos, parques ecológicos, cent
 
 ## 5. Funcionalidades
 
-O escopo atual está descrito em `docs/modulos.md` e inclui autenticação, instituição, funcionários, espécies, habitats, animais, dashboard, eventos, consultas veterinárias, medicamentos, vacinas, manutenções e histórico de habitats.
+O escopo funcional está descrito em `docs/modulos.md` e contempla autenticação, perfil, instituição, funcionários, espécies, habitats, animais, dashboard, eventos, consultas veterinárias, medicamentos, vacinas, manutenções de habitats e histórico de habitats.
 
-O módulo de alimentação foi descontinuado durante o desenvolvimento e não integra o escopo atual.
+O módulo de alimentação foi descontinuado e não integra o escopo atual. A opção de acesso rápido que ainda possa aparecer no dashboard não representa uma funcionalidade disponível.
 
 ## 6. Tecnologias
 
@@ -53,7 +53,7 @@ O banco principal chama-se `wildkeeper`. O modelo relacional e suas entidades es
 
 O projeto utiliza autenticação por sessão, hash de senhas, controle de acesso por nível, consultas preparadas em operações parametrizadas, validação de dados, proteção CSRF em formulários e ações selecionados e limitação de tentativas de login com persistência no banco.
 
-A chave usada pelo rate limiting deve ser configurada no ambiente e nunca armazenada no repositório. As instruções estão no README.
+A chave usada pelo rate limiting deve ser configurada no ambiente e nunca armazenada no repositório. As instruções estão no README e no Manual Técnico.
 
 ## 10. Equipe e orientação
 
@@ -64,8 +64,8 @@ A chave usada pelo rate limiting deve ser configurada no ambiente e nunca armaze
 
 ## 11. Documentos complementares
 
-- `docs/manual-do-usuario.md`: instruções de utilização.
-- `docs/manuais/manual-tecnico.md`: instalação e manutenção técnica.
+- `docs/manual-do-usuario.md`: instruções de utilização do sistema.
+- `docs/manuais/manual-tecnico.md`: instalação e manutenção.
 - `docs/requisitos.md`: requisitos funcionais e não funcionais.
 - `docs/testes/casos-de-teste.md`: cenários de validação.
 - `docs/testes/evidencias/bugs.md`: registro de bugs e correções.
