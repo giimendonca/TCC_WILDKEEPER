@@ -71,6 +71,25 @@ A proteção CSRF foi implementada em formulários e ações selecionados, inclu
 
 O controle de acesso é baseado no nível numérico do cargo. Os níveis cadastrados no script SQL são: Administrador (100), Veterinário (60), Biólogo (50), Tratador (40) e Recepcionista (20). As verificações são cumulativas: um nível maior atende aos requisitos de nível mínimo menor.
 
+## 8. Histórico de habitats
+
+O histórico é registrado quando um evento do tipo **Transferência** passa para o status **Concluído**. Eventos agendados ou em andamento não alteram o habitat atual do animal.
+
+A rotina está centralizada em `src/includes/historico_habitats.php` e é chamada pelos fluxos de criação e atualização de eventos. A rotina:
+
+- bloqueia a linha do animal durante a movimentação;
+- confirma que animal e habitat de destino pertencem à instituição autenticada;
+- impede movimentações para o habitat em que o animal já está;
+- registra habitat anterior, habitat novo, data, motivo, funcionário, evento e instituição;
+- atualiza o habitat atual do animal na mesma transação do registro histórico;
+- impede que o mesmo evento gere mais de um registro.
+
+A edição comum do cadastro do animal não permite alterar diretamente o habitat. Para movimentar um animal, deve ser utilizado um evento de transferência. A consulta do histórico ocorre em `src/animais/mostrar_animal.php`, sempre filtrada pelo animal e pela instituição da sessão.
+
+A descrição do evento é utilizada como motivo da movimentação e é obrigatória para concluir uma transferência. Eventos de transferência concluídos ficam bloqueados para edição, preservando a rastreabilidade.
+
+**Validação necessária:** testar em ambiente local a criação de transferência concluída, a conclusão posterior de uma transferência agendada, a ausência de movimentação para eventos não concluídos, a rejeição de destino igual ao habitat atual e o rollback em caso de falha.
+
 ## 8. Diagnóstico
 
 1. Verifique se Apache e MySQL estão ativos.
