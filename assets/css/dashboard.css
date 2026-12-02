@@ -1,0 +1,38 @@
+/* HERO */
+#hero {
+    margin: 20px;
+    padding: 20px;
+    border-radius: 16px;
+    background-color: #81c7847e;
+}
+
+#hero h1{
+    color: var(--azul);
+    font-size: clamp(2rem, 3vw, 48px);
+}
+
+/* RESUMO */
+#resumo {
+    padding: 20px;
+}
+
+#resumo h2{
+    font-size: clamp(1.75rem, 2.75vw, 38px);
+    color: var(--verde-principal);
+}
+
+.resumos-container{
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+}
+
+.resumos-container article {
+    padding: 20px;
+    background-color: #81c7847e;
+    border-radius: 16px;
+}
+
+.resumos-container article span {
+    font-size: clamp(1);
+}
