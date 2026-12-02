@@ -90,7 +90,7 @@ A descrição do evento é utilizada como motivo da movimentação e é obrigat�
 
 **Validação necessária:** testar em ambiente local a criação de transferência concluída, a conclusão posterior de uma transferência agendada, a ausência de movimentação para eventos não concluídos, a rejeição de destino igual ao habitat atual e o rollback em caso de falha.
 
-## 8. Diagnóstico
+## 9. Diagnóstico
 
 1. Verifique se Apache e MySQL estão ativos.
 2. Confira o nome do banco e as credenciais em `src/includes/conexao.php`.
@@ -101,7 +101,7 @@ A descrição do evento é utilizada como motivo da movimentação e é obrigat�
 
 Não exiba mensagens internas, senhas, tokens ou chaves secretas ao usuário final.
 
-## 9. Versionamento e manutenção
+## 10. Versionamento e manutenção
 
 - Realize commits pequenos e descritivos.
 - Não versione arquivos com segredos ou credenciais.
