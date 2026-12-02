@@ -302,8 +302,13 @@ registrarHistoricoTransferencia($conexao, $evento, (int) $_SESSION['instituicao_
 $conexao->commit();
 
 } catch (Throwable $e) {
-    $conexao->rollback();
-    die("Não foi possível atualizar o evento: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, "UTF-8"));
+    try { $conexao->rollback(); } catch (Throwable $erroRollback) {}
+    if ($e instanceof mysqli_sql_exception) {
+        error_log($e->getMessage());
+        die("Não foi possível concluir a operação. Tente novamente.");
+    }
+
+    die(htmlspecialchars($e->getMessage(), ENT_QUOTES, "UTF-8"));
 }
 
 header("Location: mostrar_evento.php?id=" . $evento['id']);
