@@ -30,6 +30,7 @@
                     <?php if (nivelMinimo(20)): ?>
                         <a href="/TCC_WILDKEEPER/src/animais/index.php"><i class="fa-solid fa-paw"></i> Animais</a>
                         <a href="/TCC_WILDKEEPER/src/eventos/index.php"><i class="fa-solid fa-calendar"></i> Eventos</a>
+                        <a href="/TCC_WILDKEEPER/src/historico-habitats/index.php"><i class="fa-solid fa-clock-rotate-left"></i> Histórico de Habitats</a>
                     <?php endif; ?>
 
                 </div>
