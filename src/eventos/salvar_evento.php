@@ -7,6 +7,7 @@ exigirTokenCsrfValido();
 include "../includes/conexao.php";
 include "../includes/funcoes.php";
 include "../includes/autenticacao.php";
+require_once "../includes/historico_habitats.php";
 
 // ====================================
 // Verificações de sessão
@@ -225,8 +226,11 @@ if ($evento['animal_id'] != "") {
 }
 
 // ====================================
-// Cadastra o evento
+// Cadastra o evento e efetiva transferências concluídas
 // ====================================
+
+try {
+    $conexao->begin_transaction();
 
 $sql = "INSERT INTO eventos
 (titulo, descricao, tipo, data_inicio, data_fim, animal_id, habitat_id, funcionario_id, status, instituicao_id)
@@ -251,6 +255,16 @@ $stmt->bind_param(
 $stmt->execute();
 
 $eventoId = $conexao->insert_id;
+$evento['id'] = $eventoId;
+
+registrarHistoricoTransferencia($conexao, $evento, (int) $_SESSION['instituicao_id']);
+
+$conexao->commit();
+
+} catch (Throwable $e) {
+    $conexao->rollback();
+    die("Não foi possível salvar o evento: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, "UTF-8"));
+}
 
 header("Location: mostrar_evento.php?id=" . $eventoId);
 exit();
