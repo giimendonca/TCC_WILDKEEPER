@@ -168,6 +168,9 @@ $resultHistorico = $stmtHistorico->get_result();
             <article>
                 <h3>Localização</h3>
                 <p>Habitat Atual: <?= htmlspecialchars($animal['habitat_nome']) ?></p>
+                <?php if (nivelMinimo(40)): ?>
+                    <p><a href="../eventos/cadastrar_evento.php">Registrar transferência</a></p>
+                <?php endif; ?>
                 <h4>Histórico de movimentações</h4>
                 <?php if ($resultHistorico->num_rows > 0): ?>
                     <table>
