@@ -115,9 +115,7 @@ try {
     }
 
 } catch (Throwable $e) {
-    if ($conexao->errno === 0) {
-        try { $conexao->rollback(); } catch (Throwable $erroRollback) {}
-    }
+    try { $conexao->rollback(); } catch (Throwable $erroRollback) {}
     die("Não foi possível atualizar o animal: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, "UTF-8"));
 }
 
