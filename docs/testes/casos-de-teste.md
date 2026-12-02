@@ -564,3 +564,17 @@ Pendente de execução.
 | HH10 | Integridade transacional | Simular falha durante o registro da movimentação | A atualização do animal e a inclusão do histórico são revertidas juntas |
 
 Os cenários HH01 a HH10 devem ser executados no ambiente local antes de considerar RF17 e RF22 validados.
+
+
+## Acesso geral ao histórico de habitats
+
+| ID | Cenário | Procedimento | Resultado esperado |
+|---|---|---|---|
+| HH11 | Acesso pelo menu principal | Entrar no sistema e abrir Menu > Histórico de Habitats | A página geral do histórico é aberta |
+| HH12 | Filtro por animal | Informar parte do nome de um animal e pesquisar | São exibidas somente movimentações de animais correspondentes |
+| HH13 | Filtro por período | Informar data inicial e final e pesquisar | São exibidas somente movimentações dentro do período informado |
+| HH14 | Limpar filtros | Aplicar filtros e selecionar Limpar filtros | A consulta volta a exibir todas as movimentações da instituição |
+| HH15 | Abrir animal relacionado | Selecionar Ver animal em uma movimentação | A página de detalhes do animal correto é aberta |
+| HH16 | Histórico vazio | Acessar a página sem movimentações registradas | A tabela apresenta a mensagem de nenhuma movimentação encontrada |
+| HH17 | Isolamento entre instituições | Acessar o histórico com usuário de outra instituição | Nenhuma movimentação de outra instituição é exibida |
+| HH18 | Permissão de acesso | Tentar acessar a página com usuário sem nível mínimo 20 | O acesso é negado conforme as regras de permissão do sistema |
