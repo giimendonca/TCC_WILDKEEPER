@@ -141,15 +141,10 @@ if (!$animal) {
 
                 <p>Ainda não encontrou a espécie? <a href="../especies/cadastrar_especie.php">Cadastre uma nova espécie.</a></p>
 
-                <label for="habitat_id">Habitat</label>
-                <select name="habitat_id" id="habitat_id" required>
-                    <option value="">Selecione</option>
-                    <?php while ($h = $habitats->fetch_assoc()): ?>
-                        <option value="<?= htmlspecialchars($h['id']) ?>" <?= $animal['habitat_id'] === $h['id'] ? 'selected' : ''; ?>><?= htmlspecialchars($h['nome']) ?></option>
-                    <?php endwhile; ?>
-                </select>
-
-                <p>Ainda não encontrou o habitat? <a href="../habitats/cadastrar_habitat.php">Cadastre um novo habitat.</a></p>
+                <label>Habitat atual</label>
+                <p><?= htmlspecialchars($animal['habitat_nome']) ?></p>
+                <input type="hidden" name="habitat_id" value="<?= htmlspecialchars($animal['habitat_id']) ?>">
+                <p>Para movimentar este animal, <a href="../eventos/cadastrar_evento.php">cadastre um evento do tipo Transferência</a> e conclua-o após a movimentação.</p>
 
                 <label for="status_id">Status do Animal</label>
                 <select name="status_id" id="status_id" required>

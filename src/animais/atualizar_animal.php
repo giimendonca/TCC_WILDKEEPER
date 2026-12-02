@@ -56,6 +56,21 @@ if (!verificarCamposObrigatorios($animal, $camposObrigatorios)) {
 }
 
 try {
+    $conexao->begin_transaction();
+
+    $sqlHabitatAtual = "SELECT habitat_id FROM animais WHERE id = ? AND instituicao_id = ? FOR UPDATE";
+    $stmtHabitatAtual = $conexao->prepare($sqlHabitatAtual);
+    $stmtHabitatAtual->bind_param("ii", $animal['id'], $_SESSION['instituicao_id']);
+    $stmtHabitatAtual->execute();
+    $habitatAtual = $stmtHabitatAtual->get_result()->fetch_assoc();
+
+    if (!$habitatAtual) {
+        throw new Exception("Animal não encontrado.");
+    }
+
+    if ((int) $animal['habitat_id'] !== (int) $habitatAtual['habitat_id']) {
+        throw new Exception("Para alterar o habitat, cadastre um evento do tipo Transferência e conclua-o.");
+    }
 
     $sql = "UPDATE animais SET
                 nome = ?,
@@ -93,15 +108,20 @@ try {
     );
 
     $stmt->execute();
+    $conexao->commit();
 
     if ($stmt->affected_rows === 0) {
-        die("Nenhuma alteração foi realizada.");
+        // O commit já foi realizado; dados iguais não representam erro.
     }
 
-} catch (Exception $e) {
+} catch (Throwable $e) {
+    try { $conexao->rollback(); } catch (Throwable $erroRollback) {}
+    if ($e instanceof mysqli_sql_exception) {
+        error_log($e->getMessage());
+        die("Não foi possível concluir a operação. Tente novamente.");
+    }
 
-    die("Erro ao atualizar animal: " . $e->getMessage());
-
+    die(htmlspecialchars($e->getMessage(), ENT_QUOTES, "UTF-8"));
 }
 
 header("Location: mostrar_animal.php?id=" . urlencode($animal['id']));

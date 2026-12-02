@@ -96,6 +96,35 @@ A listagem permite pesquisar e filtrar os animais por:
 
 Para consultar um animal, selecione **Ver informações** na linha correspondente. A página de detalhes reúne informações gerais, observações, localização e registros de vacinação disponíveis.
 
+Na seção **Localização**, a página também apresenta o histórico de movimentações do animal, com data, habitat anterior, novo habitat, motivo e funcionário responsável. Quando não houver movimentações registradas, será exibida uma mensagem informativa.
+
+### Transferir um animal entre habitats
+
+A alteração de habitat deve ser registrada por meio de um evento de transferência. Não altere o habitat diretamente na edição do cadastro do animal.
+
+1. Acesse **Menu > Eventos** e selecione o cadastro de um novo evento.
+2. Informe um título e uma descrição explicando o motivo da transferência.
+3. Selecione o tipo **Transferência**.
+4. Informe as datas e horários do evento.
+5. Selecione o animal que será movimentado e o habitat de destino.
+6. Selecione o funcionário responsável.
+7. Se a movimentação já foi realizada, selecione **Concluído** e salve. Se ainda estiver prevista, mantenha **Agendado** ou **Em andamento**.
+8. Ao concluir o evento, o sistema atualiza o habitat atual do animal e registra a movimentação no histórico.
+
+Eventos de transferência que ainda estejam agendados ou em andamento não alteram a localização atual do animal. O motivo é obrigatório para concluir uma transferência. Uma transferência concluída não pode ser editada, evitando alterações indevidas no histórico.
+
+Depois da conclusão, abra os detalhes do animal para conferir a nova localização e o registro da movimentação.
+
+### Consultar o histórico geral de habitats
+
+1. No menu principal do sistema, abra **Menu > Histórico de Habitats**.
+2. A página apresenta as movimentações registradas para a instituição, da mais recente para a mais antiga.
+3. Para localizar movimentações específicas, informe o nome do animal e/ou um período usando as datas inicial e final.
+4. Selecione **Pesquisar** para aplicar os filtros ou **Limpar filtros** para voltar à consulta completa.
+5. Na coluna **Ações**, selecione **Ver animal** para abrir os detalhes do animal relacionado à movimentação.
+
+O acesso ao histórico geral segue o mesmo nível de permissão utilizado para consultar os animais.
+
 ### Cadastrar um animal
 
 Usuários com nível de acesso 40 ou superior podem cadastrar animais.

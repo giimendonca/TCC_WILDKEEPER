@@ -7,6 +7,7 @@ exigirTokenCsrfValido();
 include "../includes/conexao.php";
 include "../includes/funcoes.php";
 include "../includes/autenticacao.php";
+require_once "../includes/historico_habitats.php";
 
 // ====================================
 // Verificações de sessão
@@ -144,7 +145,7 @@ if (strtotime($evento['data_fim']) <= strtotime($evento['data_inicio'])) {
 // Verifica se o evento pertence à instituição
 // ====================================
 
-$sqlEvento = "SELECT id
+$sqlEvento = "SELECT id, tipo, status
 FROM eventos
 WHERE id = ?
 AND instituicao_id = ?";
@@ -159,8 +160,14 @@ $stmtEvento->execute();
 
 $resultEvento = $stmtEvento->get_result();
 
-if ($resultEvento->num_rows == 0) {
+$eventoExistente = $resultEvento->fetch_assoc();
+
+if (!$eventoExistente) {
     die("Evento não encontrado.");
+}
+
+if ($eventoExistente['tipo'] === 'Transferência' && $eventoExistente['status'] === 'Concluído') {
+    die("Uma transferência concluída não pode ser editada para preservar o histórico registrado.");
 }
 
 // ====================================
@@ -250,8 +257,11 @@ if ($evento['habitat_id'] != "") {
 }
 
 // ====================================
-// Atualiza o evento
+// Atualiza o evento e registra a transferência, se concluída
 // ====================================
+
+try {
+    $conexao->begin_transaction();
 
 $sql = "UPDATE eventos
 SET
@@ -285,6 +295,21 @@ $stmt->bind_param(
 );
 
 $stmt->execute();
+
+$evento['id'] = (int) $evento['id'];
+registrarHistoricoTransferencia($conexao, $evento, (int) $_SESSION['instituicao_id']);
+
+$conexao->commit();
+
+} catch (Throwable $e) {
+    try { $conexao->rollback(); } catch (Throwable $erroRollback) {}
+    if ($e instanceof mysqli_sql_exception) {
+        error_log($e->getMessage());
+        die("Não foi possível concluir a operação. Tente novamente.");
+    }
+
+    die(htmlspecialchars($e->getMessage(), ENT_QUOTES, "UTF-8"));
+}
 
 header("Location: mostrar_evento.php?id=" . $evento['id']);
 exit();
