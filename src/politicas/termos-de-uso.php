@@ -50,6 +50,8 @@
         <p>Dúvidas sobre estes termos podem ser encaminhadas para <a href="mailto:wildkeeper@email.com">wildkeeper@email.com</a>.</p>
         <div class="nota-politica"><i class="fa-solid fa-circle-info"></i><p><strong>Nota sobre o projeto acadêmico:</strong> este texto é uma versão inicial para documentação do TCC, não um contrato jurídico revisado. Antes de disponibilizar o sistema a terceiros, os responsáveis devem validar os termos, as licenças de componentes e as condições reais de operação.</p></div>
     </main>
+
+    <script src="../../assets/js/navbar.js"></script>
     <?php include "../includes/footer.php"; ?>
 </body>
 </html>

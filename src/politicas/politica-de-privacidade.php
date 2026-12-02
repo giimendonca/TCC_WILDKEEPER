@@ -51,6 +51,8 @@
         <p>Para dúvidas relacionadas ao projeto WildKeeper, entre em contato pelo endereço <a href="mailto:wildkeeper@email.com">wildkeeper@email.com</a>. Esse endereço é um contato informado no projeto e deve ser confirmado pelo responsável antes de uma implantação pública.</p>
         <div class="nota-politica"><i class="fa-solid fa-circle-info"></i><p><strong>Nota sobre o projeto acadêmico:</strong> este documento é uma versão informativa inicial para o TCC. Antes de utilizar o sistema em uma instituição real, o responsável pelo tratamento deve revisar e adequar o texto às operações efetivamente realizadas, definir o controlador, os operadores, os canais de atendimento e os prazos de retenção.</p></div>
     </main>
+
+    <script src="../../assets/js/navbar.js"></script>
     <?php include "../includes/footer.php"; ?>
 </body>
 </html>
