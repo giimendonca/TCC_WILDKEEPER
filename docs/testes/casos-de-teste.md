@@ -546,3 +546,21 @@ Pendente de execução.
 
 ### Status
 ⏳ Pendente
+
+
+## Histórico de habitats e transferências
+
+| ID | Cenário | Procedimento | Resultado esperado |
+|---|---|---|---|
+| HH01 | Transferência concluída no cadastro | Criar evento do tipo Transferência, informar animal, habitat diferente, motivo e status Concluído | O habitat atual do animal é atualizado e uma única movimentação é registrada |
+| HH02 | Transferência agendada | Criar evento de Transferência com status Agendado | O evento é salvo, mas o habitat atual e o histórico permanecem inalterados |
+| HH03 | Conclusão posterior | Criar transferência agendada e depois alterar seu status para Concluído | A movimentação é efetivada e registrada uma única vez |
+| HH04 | Transferência sem motivo | Tentar concluir uma transferência sem descrição | A operação é rejeitada e nenhuma alteração é persistida |
+| HH05 | Mesmo habitat | Tentar concluir transferência cujo destino é o habitat atual | A operação é rejeitada e o histórico não recebe novo registro |
+| HH06 | Edição direta do animal | Enviar pela edição do animal um habitat diferente do atual | A alteração é rejeitada; a movimentação deve ocorrer pelo evento Transferência |
+| HH07 | Consulta do histórico | Abrir os detalhes de um animal com movimentações | São exibidos data, habitat anterior, novo habitat, motivo e funcionário |
+| HH08 | Isolamento por instituição | Tentar consultar ou utilizar animal/habitat de outra instituição | A operação é rejeitada e nenhum dado de outra instituição é exibido |
+| HH09 | Proteção contra duplicidade | Tentar concluir novamente um evento de transferência já concluído | O evento não gera um segundo registro histórico |
+| HH10 | Integridade transacional | Simular falha durante o registro da movimentação | A atualização do animal e a inclusão do histórico são revertidas juntas |
+
+Os cenários HH01 a HH10 devem ser executados no ambiente local antes de considerar RF17 e RF22 validados.
