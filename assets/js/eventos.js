@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const campoHabitat = document.querySelector("#campo-habitat");
     const animal = document.querySelector("#animal_id");
     const habitat = document.querySelector("#habitat_id");
+    const descricao = document.querySelector("#descricao");
 
     if (!tipo || !campoAnimal || !campoHabitat || !animal || !habitat) {
         return;
@@ -25,6 +26,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         animal.required = regra.animal;
         habitat.required = regra.habitat;
+
+        if (descricao) {
+            descricao.required = tipo.value === "Transferência";
+            descricao.placeholder = tipo.value === "Transferência"
+                ? "Informe o motivo da transferência..."
+                : "Digite uma descrição para o evento...";
+        }
 
         campoAnimal.querySelector(".campo-obrigatorio").hidden = !regra.animal;
         campoHabitat.querySelector(".campo-obrigatorio").hidden = !regra.habitat;
