@@ -269,3 +269,96 @@ main form:not([data-filtros-tabela]) input[type="reset"] {
 @media (max-width: 600px) {
     main form:not([data-filtros-tabela]) { padding: 14px; }
 }
+
+
+/* ========================================
+   REFINAMENTO VISUAL: FORMULARIOS SEM "CARTAO"
+======================================== */
+main form:not([data-filtros-tabela]) {
+    width: min(100%, 900px);
+    max-width: 900px;
+    margin: 12px auto 26px;
+    padding: 8px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+main form:not([data-filtros-tabela]) fieldset {
+    border-color: #B8D5BC;
+    background: #F8FBF8;
+}
+
+main section > h2 {
+    width: min(100%, 900px);
+    margin: 22px auto 10px;
+    padding: 0 0 9px;
+    border-bottom: 3px solid #81C784;
+    color: #1B5E20;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+main section > article {
+    width: min(100%, 960px);
+    margin: 14px auto 20px;
+}
+
+main section > article > form:not([data-filtros-tabela]) {
+    width: 100%;
+    max-width: none;
+    margin: 10px auto 0;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+main form:not([data-filtros-tabela]) .formulario-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.formulario-cancelar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 39px;
+    margin: 6px 0 0 8px;
+    padding: 8px 16px;
+    border: 2px solid #607D8B;
+    border-radius: 8px;
+    background: #F1F4F5;
+    color: #37474F;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+.formulario-cancelar:hover {
+    border-color: #455A64;
+    background: #455A64;
+    color: #FFFFFF;
+}
+.formulario-cancelar:focus-visible {
+    outline: 3px solid #1565C0;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    main form:not([data-filtros-tabela]) {
+        padding: 6px 0;
+    }
+    main section > h2 {
+        font-size: 19px;
+    }
+    .formulario-cancelar {
+        width: 100%;
+        margin: 6px 0 0;
+    }
+}
