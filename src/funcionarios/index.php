@@ -111,8 +111,8 @@ $result = $stmt->get_result();
                         <?php while ($funcionario = $result->fetch_assoc()): ?>
                             <tr>
                                 <td data-campo="nome"><?= htmlspecialchars($funcionario['nome']) ?></td>
-                                <td><?= htmlspecialchars($funcionario['cargo_nome']) ?></td>
-                                <td><?= htmlspecialchars($funcionario['status']) ?></td>
+                                <td data-campo="cargo" data-valor="<?= htmlspecialchars($funcionario['cargo_id']) ?>"><?= htmlspecialchars($funcionario['cargo_nome']) ?></td>
+                                <td data-campo="status"><?= htmlspecialchars($funcionario['status']) ?></td>
                                 <td><a href="mostrar_funcionario.php?id=<?= htmlspecialchars($funcionario['id']) ?>">Ver informações</a> <a href="editar_funcionario.php?id=<?= htmlspecialchars($funcionario['id']) ?>">Editar</a></td>
                             </tr>
                         <?php endwhile; ?>
