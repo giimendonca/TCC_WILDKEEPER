@@ -10,8 +10,8 @@ main table#tabela,
     min-width: 760px;
     max-width: 100%;
     border: 2px solid #2E7D32;
-    border-radius: 14px;
-    overflow: hidden;
+    border-radius: 12px;
+    overflow: clip;
     border-spacing: 0;
     border-collapse: separate;
     background: #FFFFFF;
@@ -20,13 +20,10 @@ main table#tabela,
     table-layout: auto;
 }
 main table thead, .table-container table thead { background: #2E7D32; }
-main table thead th:first-child, .table-container table thead th:first-child { border-top-left-radius: 11px; }
-main table thead th:last-child, .table-container table thead th:last-child { border-top-right-radius: 11px; }
-main table tbody tr:last-child td:first-child, .table-container table tbody tr:last-child td:first-child { border-bottom-left-radius: 11px; }
-main table tbody tr:last-child td:last-child, .table-container table tbody tr:last-child td:last-child { border-bottom-right-radius: 11px; }
 main table thead th, .table-container table thead th {
     padding: 14px;
     background: #2E7D32;
+    background-clip: padding-box;
     color: #FFFFFF;
     border: 0;
     border-bottom: 3px solid #81C784;
@@ -39,6 +36,7 @@ main table tbody td, .table-container table tbody td {
     padding: 13px 14px;
     border: 0;
     border-bottom: 1px solid #D5E2D7;
+    background-clip: padding-box;
     color: #263238;
     font-size: 13px;
     vertical-align: middle;
