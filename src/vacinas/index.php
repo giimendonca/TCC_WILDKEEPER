@@ -122,8 +122,8 @@ $result = $stmt->get_result();
                 <label for="proxima_aplicacao">Próxima Aplicação</label>
                 <input type="date" name="proxima_aplicacao" id="proxima_aplicacao" value="<?= htmlspecialchars($proximaAplicacao) ?>">
 
-                <button type="submit">Pesquisar</button>
-                <button type="button" data-limpar-filtros>Limpar filtros</button>
+                <button type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Pesquisar</button>
+                <button type="button" data-limpar-filtros><i class="fa-solid fa-eraser" aria-hidden="true"></i> Limpar filtros</button>
 
             </form>
 
