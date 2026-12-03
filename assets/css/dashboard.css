@@ -635,3 +635,200 @@ main h3 {
     transform: none;
   }
 }
+
+
+/* Bordas alinhadas à identidade visual de cada card */
+.card-animais { border-color: #75c99a; }
+.card-especies { border-color: #eab17e; }
+.card-habitats { border-color: #79c9c5; }
+.card-funcionarios { border-color: #91a9ed; }
+.card-consultas { border-color: #c6a0e2; }
+.card-eventos { border-color: #ed9cbd; }
+
+.card-evento-status.agendado { border-color: #91a9ed; }
+.card-evento-status.andamento { border-color: #eab17e; }
+.card-evento-status.concluido { border-color: #75c99a; }
+.card-evento-status.cancelado { border-color: #ed9cbd; }
+
+.card-evento-tipo.consulta { border-color: #91a9ed; }
+.card-evento-tipo.vacinacao { border-color: #c6a0e2; }
+.card-evento-tipo.manutencao { border-color: #eab17e; }
+.card-evento-tipo.transferencia { border-color: #79c9c5; }
+.card-evento-tipo.outro { border-color: #aab5c3; }
+
+.card-saude { border-color: #75c99a; }
+.alerta-card.alerta-atencao { border-color: #eab17e; }
+.alerta-card.alerta-info { border-color: #91a9ed; }
+.alerta-card.alerta-critico { border-color: #e69a9a; }
+.alerta-card.alerta-ok { border-color: #75c99a; }
+.card-proximo-evento { border-color: #9bc6a4; }
+.acesso-administracao { border-color: #91a9ed; }
+.acesso-veterinaria { border-color: #c6a0e2; }
+.acesso-manejo { border-color: #75c99a; }
+.acesso-operacoes { border-color: #eab17e; }
+
+/* Contorno em degradê mais escuro para o destaque principal */
+#hero {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(120deg, rgba(129, 199, 132, 0.28), rgba(21, 101, 192, 0.08)) padding-box,
+    linear-gradient(120deg, #4d9654, #245b9a) border-box;
+}
+
+.bloco-eventos { border-color: #d99ab5; }
+.bloco-dashboard { border-color: #9bc6a4; }
+
+/* Ajustes do cabeçalho compartilhado */
+.header {
+  gap: 16px;
+  min-width: 0;
+}
+
+.header > form {
+  display: flex;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.header-direita {
+  min-width: 0;
+  gap: clamp(10px, 1.5vw, 20px);
+}
+
+.instituicao {
+  max-width: 190px;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.usuario {
+  min-width: 0;
+  max-width: 180px;
+}
+
+.usuario-nome,
+.usuario-cargo {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.sair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  margin: 0;
+  padding: 9px 12px;
+}
+
+.sair i {
+  display: inline-block;
+  padding: 0;
+  line-height: 1;
+}
+
+@media (max-width: 1050px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 12px 22px;
+    row-gap: 12px;
+  }
+
+  .header-esquerda {
+    flex: 1 1 55%;
+    min-width: 0;
+    gap: 16px;
+  }
+
+  .header-direita {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+
+  .header > form {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 650px) {
+  .header {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .header-esquerda {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .logo img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo span {
+    font-size: 18px;
+  }
+
+  .navegacao {
+    gap: 4px;
+  }
+
+  .navegacao a,
+  .menu-botao {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .header-direita {
+    flex: 1 1 0;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .instituicao {
+    max-width: 115px;
+    font-size: 12px;
+  }
+
+  .usuario {
+    max-width: 130px;
+    align-items: flex-start;
+  }
+
+  .usuario-nome {
+    font-size: 13px;
+  }
+
+  .usuario-cargo {
+    font-size: 11px;
+  }
+
+  .header > form {
+    margin-left: auto;
+  }
+
+  .sair {
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 390px) {
+  .header-direita {
+    flex-basis: calc(100% - 76px);
+  }
+
+  .instituicao {
+    max-width: 88px;
+  }
+
+  .usuario {
+    max-width: 105px;
+  }
+}
