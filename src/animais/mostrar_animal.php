@@ -100,19 +100,21 @@ $resultFotos = $stmtFotos->get_result();
 <body>
     <?php include "../includes/dashboard-header.php" ?>
     <main>
-        <section class="pagina-detalhe">
+        <section class="pagina-detalhe pagina-animal">
             <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
             <div>
                 <h1><?= htmlspecialchars($animal['nome']) ?></h1>
                 <h2><?= htmlspecialchars($animal['especie_nome']) ?> / <?= htmlspecialchars($animal['especie_nome_cientifico']) ?></h2>
-                    <p>Status: <?= htmlspecialchars($animal['status_animal_nome']) ?></p>
-                    <p>Saúde: <?= htmlspecialchars($animal['saude_status_nome']) ?></p>
-                    <div>
+                    <div class="animal-indicadores">
+                        <span class="animal-badge animal-badge-status"><strong>Status:</strong> <?= htmlspecialchars($animal['status_animal_nome']) ?></span>
+                        <span class="animal-badge animal-badge-saude"><strong>Saúde:</strong> <?= htmlspecialchars($animal['saude_status_nome']) ?></span>
+                    </div>
+                    <div class="animal-galeria">
                         <?php if ($resultFotos->num_rows > 0): ?>
 
                             <?php while ($foto = $resultFotos->fetch_assoc()): ?>
 
-                                <img width="200px" height="200px"
+                                <img
                                     src="../../<?= htmlspecialchars($foto['caminho_arquivo']) ?>"
                                     alt="<?= htmlspecialchars($foto['descricao']) ?>">
 
