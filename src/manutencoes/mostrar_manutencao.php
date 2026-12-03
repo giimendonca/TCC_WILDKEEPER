@@ -163,9 +163,7 @@ if (!$manutencao) {
 
             <div>
 
-                <a href="editar_manutencao.php?id=<?= $manutencao['manutencao_id'] ?>">
-                    Editar manutenção
-                </a>
+                <a class="acao-editar" href="editar_manutencao.php?id=<?= $manutencao['manutencao_id'] ?>"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar manutenção</a>
 
                 
 
