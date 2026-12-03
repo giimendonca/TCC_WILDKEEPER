@@ -173,17 +173,28 @@ fieldset .toggle-senha:focus-visible {
 
 .alerta-formulario {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  margin: 0 0 22px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  margin: 0 0 18px;
   border: 1px solid;
+  border-left: 5px solid;
   border-radius: 10px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  animation: aparecerAlerta 0.25s ease-out;
 }
-.alerta-formulario i { margin-top: 3px; }
-.alerta-sucesso { color: #1b5e20; background: #e8f5e9; border-color: #81c784; }
-.alerta-erro { color: #9f2424; background: #ffebee; border-color: #ef9a9a; }
-
-main > .alerta-formulario { max-width: 600px; margin: 0 auto 22px; }
+.alerta-formulario i { flex: 0 0 auto; font-size: 22px; }
+.alerta-sucesso { color: #1b5e20; background: #f1f8f1; border-color: #81c784; }
+.alerta-erro { color: #8f2020; background: #fff4f3; border-color: #e57373; }
+@keyframes aparecerAlerta {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  .alerta-formulario { padding: 13px 14px; font-size: 14px; }
+}
