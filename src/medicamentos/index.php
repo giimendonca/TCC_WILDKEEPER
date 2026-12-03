@@ -101,8 +101,8 @@ $resultado = $stmt->get_result();
                     <option value="distante" <?= $vencimentoOrdenacao === "distante" ? "selected" : "" ?>>Vencimento mais distante</option>
                 </select>
 
-                <button type="submit">Filtrar</button>
-                <button type="button" data-limpar-filtros>Limpar filtros</button>
+                <button type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Filtrar</button>
+                <button type="button" data-limpar-filtros><i class="fa-solid fa-eraser" aria-hidden="true"></i> Limpar filtros</button>
 
             </form>
 
@@ -149,11 +149,11 @@ $resultado = $stmt->get_result();
                                 </td>
 
                                 <td>
-                                    <a href="mostrar_medicamento.php?id=<?= $medicamento['id'] ?>" class="acao-visualizar acao-visualizar"><i class="fa-solid fa-eye" aria-hidden="true"></i> <i class="fa-solid fa-eye" aria-hidden="true"></i> 
+                                    <a href="mostrar_medicamento.php?id=<?= $medicamento['id'] ?>" class="acao-visualizar"><i class="fa-solid fa-eye" aria-hidden="true"></i> 
                                         Ver informações
                                     </a>
 
-                                    <a href="editar_medicamento.php?id=<?= $medicamento['id'] ?>" class="acao-editar acao-editar"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> 
+                                    <a href="editar_medicamento.php?id=<?= $medicamento['id'] ?>" class="acao-editar"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> 
                                         Editar
                                     </a>
                                 </td>
