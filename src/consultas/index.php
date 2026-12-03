@@ -156,12 +156,12 @@ $result = $stmt->get_result();
 
                                 <td>
                                     <?php if (($consulta['evento_status'] == 'Agendado' || $consulta['evento_status'] == 'Em andamento') && !$consulta['consulta_id']): ?>
-                                        <a href="realizar_consulta.php?evento_id=<?= $consulta['evento_id'] ?>" class="acao-realizar"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Realizar consulta</a>
+                                        <a href="realizar_consulta.php?evento_id=<?= $consulta['evento_id'] ?>" class="acao-realizar acao-realizar"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Realizar consulta</a>
 
                                     <?php elseif ($consulta['consulta_id']): ?>
-                                        <a href="mostrar_consulta.php?id=<?= $consulta['consulta_id'] ?>" class="acao-visualizar"><i class="fa-solid fa-eye" aria-hidden="true"></i> Ver informações</a>
+                                        <a href="mostrar_consulta.php?id=<?= $consulta['consulta_id'] ?>" class="acao-visualizar acao-visualizar"><i class="fa-solid fa-eye" aria-hidden="true"></i> <i class="fa-solid fa-eye" aria-hidden="true"></i> Ver informações</a>
                                     <?php else: ?>
-                                        <a href="../eventos/mostrar_evento.php?id=<?= $consulta['evento_id'] ?>" class="acao-evento"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Ver evento</a>
+                                        <a href="../eventos/mostrar_evento.php?id=<?= $consulta['evento_id'] ?>" class="acao-evento acao-evento"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <i class="fa-regular fa-calendar" aria-hidden="true"></i> Ver evento</a>
                                     <?php endif; ?>
                                 </td>
                             </tr>
