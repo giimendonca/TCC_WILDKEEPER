@@ -59,13 +59,15 @@ if(!$funcionario){
     <title>Funcionário | WildKeeper</title>
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <?php include "../includes/fonte.php" ?>
 </head>
 
 <body>
     <?php include "../includes/dashboard-header.php" ?>
     <main>
-        <section>
+        <section class="pagina-detalhe">
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
             <h1>Funcionário: <?= htmlspecialchars($funcionario['nome']) ?></h1>
 
             <article>
@@ -90,8 +92,8 @@ if(!$funcionario){
                 <p>Status: <?= htmlspecialchars($funcionario['status']) ?></p>
             </article>
 
-            <a href="editar_funcionario.php?id=<?= $funcionarioId ?>">Editar</a>
-            <a href="index.php">Voltar</a>
+            <a class="acao-editar" href="editar_funcionario.php?id=<?= $funcionarioId ?>"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar</a>
+            
         </section>
     </main>
     <?php include "../includes/dashboard-footer.php" ?>
