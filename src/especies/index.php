@@ -58,36 +58,6 @@ WHERE 1=1";
 $params = [];
 $types = "";
 
-// Verifica quais filtros foram enviados
-// Filtro do nome
-if ($nomeFiltrado != "") {
-    $sql .= " AND (especies.nome_popular LIKE ? OR especies.nome_cientifico LIKE ?)";
-    $params[] = "%$nomeFiltrado%";
-    $params[] = "%$nomeFiltrado%";
-    $types .= "ss";
-}
-
-// Filtro da categoria
-if ($categoriaFiltrado != "") {
-    $sql .= " AND especies.categoria_id = ?";
-    $params[] = $categoriaFiltrado;
-    $types .= "i";
-}
-
-// Filtro da classificaáão alimentar
-if ($classAlimentarFiltrado != "") {
-    $sql .= " AND especies.classificacao_alimentar_id = ?";
-    $params[] = $classAlimentarFiltrado;
-    $types .= "i";
-}
-
-// Filtro do risco de extinção
-if ($riscoFiltrado != "") {
-    $sql .= " AND especies.risco_extincao_id = ?";
-    $params[] = $riscoFiltrado;
-    $types .= "i";
-}
-
 $stmt = $conexao->prepare($sql);
 if (!empty($types) && !empty($params)) {
     $stmt->bind_param($types, ...$params);
@@ -115,7 +85,7 @@ $result = $stmt->get_result();
         <section>
             <h1>Gerenciamento de Espécies</h1>
 
-            <form action="index.php" method="get">
+            <form action="index.php" method="get" data-filtros-tabela>
                 <label for="nome">Nome</label>
                 <input type="text" data-pesquisa="nome" data-campos="nome_popular,nome_cientifico" name="nome" id="nome" placeholder="Pesquisar por nome científico ou popular" value="<?= htmlspecialchars($nomeFiltrado) ?>">
 
@@ -144,6 +114,7 @@ $result = $stmt->get_result();
                 </select>
 
                 <button type="submit">Pesquisar</button>
+                <button type="button" data-limpar-filtros>Limpar filtros</button>
             </form>
 
             <table border="1" id="tabela">
