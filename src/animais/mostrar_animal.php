@@ -93,13 +93,15 @@ $resultFotos = $stmtFotos->get_result();
     <title>Animal | WildKeeper</title>
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <?php include "../includes/fonte.php" ?>
 </head>
 
 <body>
     <?php include "../includes/dashboard-header.php" ?>
     <main>
-        <section>
+        <section class="pagina-detalhe">
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
             <div>
                 <h1><?= htmlspecialchars($animal['nome']) ?></h1>
                 <h2><?= htmlspecialchars($animal['especie_nome']) ?> / <?= htmlspecialchars($animal['especie_nome_cientifico']) ?></h2>
@@ -122,12 +124,12 @@ $resultFotos = $stmtFotos->get_result();
 
                         <?php endif; ?>
                     </div>
-                    <a href="editar_fotos.php?id=<?= htmlspecialchars($animalId) ?>">Editar Fotos</a>
+                    <a class="acao-editar" href="editar_fotos.php?id=<?= htmlspecialchars($animalId) ?>"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar Fotos</a>
             </div>
 
 
             <?php if (nivelMinimo(40)): ?>
-                <a href="editar_animal.php?id=<?= $animalId ?>">Editar</a>
+                <a class="acao-editar" href="editar_animal.php?id=<?= $animalId ?>"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar</a>
             <?php endif; ?>
 
             <article>
@@ -157,7 +159,7 @@ $resultFotos = $stmtFotos->get_result();
                 <span>Histórico de Vacinas</span>
             </article>
 
-            <a href="index.php">Voltar</a>
+            
         </section>
     </main>
     <?php include "../includes/dashboard-footer.php" ?>
