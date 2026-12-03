@@ -77,16 +77,52 @@ fieldset button:active {
 }
 
 input[type="email"],
-input[type="password"] {
+input[type="password"],
+input[type="text"] {
   padding: 10px;
   border: 2px solid #dfe1e2;
   border-radius: 10px;
   transition: border-color 0.3s;
 }
+
 input[type="email"]:focus,
-input[type="password"]:focus {
+input[type="password"]:focus,
+.senha-controle input[type="text"]:focus {
   border: 2px solid var(--verde-claro);
   outline: none;
+}
+
+.senha-controle {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.senha-controle input {
+  width: 100%;
+  padding-right: 82px;
+}
+
+fieldset .toggle-senha {
+  position: absolute;
+  right: 8px;
+  padding: 5px 8px;
+  color: var(--verde-principal);
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+fieldset .toggle-senha:hover {
+  color: var(--sucesso);
+  background: transparent;
+}
+
+fieldset .toggle-senha:focus-visible {
+  outline: 2px solid var(--verde-principal);
+  outline-offset: 2px;
 }
 
 #cadastrar {
