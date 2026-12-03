@@ -44,35 +44,6 @@ $params = [
 ];
 $types = "i";
 
-// Verifica quais filtros foram enviados
-// Filtro do nome
-if ($nomeFiltrado != "") {
-    $sql .= " AND nome LIKE ?";
-    $params[] = "%$nomeFiltrado%";
-    $types .= "s";
-}
-
-// Filtro do bioma
-if ($biomaFiltrado != "") {
-    $sql .= " AND bioma LIKE ?";
-    $params[] = "%$biomaFiltrado%";
-    $types .= "s";
-}
-
-// Filtro da capacidade
-if ($capacidadeFiltrada != "") {
-    $sql .= " AND capacidade >= ?";
-    $params[] = $capacidadeFiltrada;
-    $types .= "i";
-}
-
-// Filtro do status
-if ($statusFiltrado != "") {
-    $sql .= " AND status = ?";
-    $params[] = $statusFiltrado;
-    $types .= "s";
-}
-
 $stmt = $conexao->prepare($sql);
 if (!empty($types) && !empty($params)) {
     $stmt->bind_param($types, ...$params);
@@ -100,7 +71,7 @@ $result = $stmt->get_result();
         <section>
             <h1>Gerenciamento de Habitats</h1>
 
-            <form action="index.php" method="get">
+            <form action="index.php" method="get" data-filtros-tabela>
                 <label for="nome">Nome</label>
                 <input type="text" data-pesquisa="nome" data-campos="nome" name="nome" id="nome" placeholder="Pesquisar por nome do habitat" value="<?= htmlspecialchars($nomeFiltrado) ?>">
 
@@ -120,6 +91,7 @@ $result = $stmt->get_result();
                 </select>
 
                 <button type="submit">Pesquisar</button>
+                <button type="button" data-limpar-filtros>Limpar filtros</button>
             </form>
 
             <table border="1" id="tabela">
