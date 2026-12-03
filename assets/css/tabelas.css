@@ -19,6 +19,10 @@ main table#tabela,
     table-layout: auto;
 }
 main table thead, .table-container table thead { background: #2E7D32; }
+main table thead th:first-child, .table-container table thead th:first-child { border-top-left-radius: 11px; }
+main table thead th:last-child, .table-container table thead th:last-child { border-top-right-radius: 11px; }
+main table tbody tr:last-child td:first-child, .table-container table tbody tr:last-child td:first-child { border-bottom-left-radius: 11px; }
+main table tbody tr:last-child td:last-child, .table-container table tbody tr:last-child td:last-child { border-bottom-right-radius: 11px; }
 main table thead th, .table-container table thead th {
     padding: 14px;
     background: #2E7D32;
@@ -48,16 +52,25 @@ main table tbody td:last-child a, .table-container table tbody td:last-child a {
     gap: 6px;
     margin: 3px 4px 3px 0;
     padding: 7px 10px;
-    border: 2px solid #2E7D32;
+    border: 2px solid #607D8B;
     border-radius: 8px;
     background: #FFFFFF;
-    color: #1B5E20;
+    color: #37474F;
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
 }
-main table tbody td:last-child a:hover, .table-container table tbody td:last-child a:hover { background: #2E7D32; color: #FFFFFF; }
+main table tbody td:last-child a:hover, .table-container table tbody td:last-child a:hover { filter: brightness(.94); transform: translateY(-1px); }
+main table tbody td:last-child a i, .table-container table tbody td:last-child a i { font-size: 12px; }
+main table tbody td:last-child a.acao-visualizar, .table-container table tbody td:last-child a.acao-visualizar { border-color: #087E8B; background: #E8F6F7; color: #075B65; }
+main table tbody td:last-child a.acao-visualizar:hover, .table-container table tbody td:last-child a.acao-visualizar:hover { background: #087E8B; color: #FFFFFF; }
+main table tbody td:last-child a.acao-editar, .table-container table tbody td:last-child a.acao-editar { border-color: #1565C0; background: #EAF2FC; color: #0D47A1; }
+main table tbody td:last-child a.acao-editar:hover, .table-container table tbody td:last-child a.acao-editar:hover { background: #1565C0; color: #FFFFFF; }
+main table tbody td:last-child a.acao-realizar, .table-container table tbody td:last-child a.acao-realizar { border-color: #B26A12; background: #FFF4E5; color: #874900; }
+main table tbody td:last-child a.acao-realizar:hover, .table-container table tbody td:last-child a.acao-realizar:hover { background: #A85D00; color: #FFFFFF; }
+main table tbody td:last-child a.acao-evento, .table-container table tbody td:last-child a.acao-evento { border-color: #607D66; background: #F0F5F0; color: #315B36; }
+main table tbody td:last-child a.acao-evento:hover, .table-container table tbody td:last-child a.acao-evento:hover { background: #315B36; color: #FFFFFF; }
 main table tbody td[colspan], .table-container table tbody td[colspan] {
     padding: 28px 16px;
     background: #F8FBF8;
@@ -96,7 +109,7 @@ main table a:focus-visible, main table button:focus-visible { outline: 3px solid
 .paginacao-acoes button[aria-current="page"],
 .paginacao-acoes button:hover:not(:disabled) { background: #2E7D32; color: #FFFFFF; }
 .paginacao-acoes button:disabled { opacity: .4; cursor: not-allowed; }
-.table-container { width: 100%; max-width: 100%; margin: 20px 0; overflow-x: auto; border: 2px solid #2E7D32; border-radius: 14px; background: #FFFFFF; }
+.table-container { width: 100%; max-width: 100%; margin: 20px 0; overflow: auto; border: 2px solid #2E7D32; border-radius: 14px; background: #FFFFFF; }
 .table-container table { min-width: 760px; border: 0; border-radius: 0; }
 @media (max-width: 768px) {
     main table#tabela, .table-container table { min-width: 760px; }
