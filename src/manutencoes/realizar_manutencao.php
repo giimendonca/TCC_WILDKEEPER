@@ -163,7 +163,7 @@ if ($resultManutencao->num_rows > 0) {
 
                     <button type="submit">Finalizar Manutenção</button>
 
-                    <a href="index.php">Cancelar</a>
+                    <a href="index.php" class="formulario-cancelar"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancelar</a>
 
                 </form>
 
