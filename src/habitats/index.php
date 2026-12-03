@@ -111,10 +111,10 @@ $result = $stmt->get_result();
                             <tr>
                                 <td data-campo="nome"><?= htmlspecialchars($habitat['nome']) ?></td>
                                 <td data-campo="bioma"><?= htmlspecialchars($habitat['bioma']) ?></td>
-                                <td data-campo="capacidade"><?= htmlspecialchars($habitat['capacidade']) ?></td>
-                                <td><?= htmlspecialchars($habitat['status']) ?></td>
+                                <td data-campo="capacidade" data-valor="<?= htmlspecialchars($habitat['capacidade']) ?>"><?= htmlspecialchars($habitat['capacidade']) ?></td>
+                                <td data-campo="status"><?= htmlspecialchars($habitat['status']) ?></td>
 
-                                <td><a href="mostrar_habitat.php?id=<?= $habitat['id'] ?>">Ver informações</a></td>
+                                <td><a href="mostrar_habitat.php?id=<?= $habitat['id'] ?>">Ver informações</a> <a href="editar_habitat.php?id=<?= $habitat['id'] ?>">Editar</a></td>
                             </tr>
                         <?php endwhile; ?>
 
