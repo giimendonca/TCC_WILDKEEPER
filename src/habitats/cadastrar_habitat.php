@@ -25,6 +25,7 @@ requireNivel(40);
     <title>Novo Habitat | WildKeeper</title>
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <?php include "../includes/fonte.php" ?>
 </head>
 
@@ -32,6 +33,7 @@ requireNivel(40);
     <?php include "../includes/dashboard-header.php" ?>
     <main>
         <section>
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
             <h1>Novo Habitat</h1>
 
             <form action="salvar_habitat.php" method="post">
