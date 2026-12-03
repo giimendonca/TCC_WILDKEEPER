@@ -74,7 +74,7 @@ $result = $stmt->get_result();
     <title>Eventos | WildKeeper</title>
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
-    <link rel="stylesheet" href="../../assets/css/tabela.css">
+    <link rel="stylesheet" href="../../assets/css/tabelas.css">
     <?php include "../includes/fonte.php" ?>
 </head>
 <body>

@@ -1,0 +1,105 @@
+.oculto{
+   display: none; 
+}
+
+
+/* ========================================
+   TABELAS GLOBAIS - WILKEEPER
+======================================== */
+
+/* CONTAINER */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 2px solid #81C784;
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+/* TABELA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Poppins', sans-serif;
+    color: #263238;
+}
+
+/* CABEÇALHO */
+table thead {
+    background: #E8F5E9;
+}
+
+table thead th {
+    padding: 16px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1B5E20;
+    border-bottom: 3px solid #81C784;
+    white-space: nowrap;
+}
+
+/* CÉLULAS */
+table tbody td {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid #CFD8DC;
+    vertical-align: middle;
+}
+
+/* LINHAS ALTERNADAS */
+table tbody tr:nth-child(even) {
+    background: #F8FAF8;
+}
+
+/* HOVER */
+table tbody tr:hover {
+    background: #E8F5E9;
+    transition: background 0.2s ease;
+}
+
+/* ÚLTIMA LINHA */
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* AÇÕES */
+table td a,
+table td button {
+    margin: 2px;
+}
+
+/* LINKS */
+table tbody td a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ESTADO VAZIO */
+table tbody td[colspan] {
+    padding: 28px;
+    text-align: center;
+    color: #546E7A;
+}
+
+/* ACESSIBILIDADE */
+table a:focus-visible,
+table button:focus-visible {
+    outline: 3px solid #1565C0;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .table-container {
+        border-radius: 8px;
+    }
+
+    table thead th,
+    table tbody td {
+        padding: 12px;
+        font-size: 13px;
+    }
+}

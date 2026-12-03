@@ -66,7 +66,7 @@ $resultado = $stmt->get_result();
     <title>Medicamentos | WildKeeper</title>
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
-    <link rel="stylesheet" href="../../assets/css/tabela.css">
+    <link rel="stylesheet" href="../../assets/css/tabelas.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <?php include "../includes/fonte.php" ?>
 </head>
