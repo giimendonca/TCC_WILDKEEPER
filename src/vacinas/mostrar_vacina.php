@@ -82,7 +82,8 @@ if (!$vacina) {
 
     <main>
 
-        <section>
+        <section class="pagina-detalhe">
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
 
             <h1>Informações da Vacinação</h1>
 
@@ -167,13 +168,10 @@ if (!$vacina) {
 
             </article>
 
-            <a href="editar_vacina.php?id=<?= htmlspecialchars($vacina['id']) ?>">
-                Editar
+            <a class="acao-editar" href="editar_vacina.php?id=<?= htmlspecialchars($vacina['id']) ?>"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar
             </a>
 
-            <a href="index.php">
-                Voltar
-            </a>
+            
 
         </section>
 
