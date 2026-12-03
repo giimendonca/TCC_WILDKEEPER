@@ -167,13 +167,13 @@ $result = $stmt->get_result();
                         <?php while ($animal = $result->fetch_assoc()): ?>
                             <tr>
                                 <td data-campo="nome"><?= htmlspecialchars($animal['nome']) ?></td>
-                                <td><?= htmlspecialchars($animal['especie_nome']) ?></td>
+                                <td data-campo="especie" data-valor="<?= htmlspecialchars($animal['especie_id']) ?>"><?= htmlspecialchars($animal['especie_nome']) ?></td>
                                 <td><?= htmlspecialchars($animal['sexo']) ?></td>
                                 <td><?= htmlspecialchars($animal['data_nascimento']) ?></td>
-                                <td><?= htmlspecialchars($animal['habitat_nome']) ?></td>
-                                <td><?= htmlspecialchars($animal['status_animal_nome']) ?></td>
-                                <td><?= htmlspecialchars($animal['saude_status_nome']) ?></td>
-                                <td><a href="mostrar_animal.php?id=<?= $animal['id'] ?>">Ver informações</a></td>
+                                <td data-campo="habitat" data-valor="<?= htmlspecialchars($animal['habitat_id']) ?>"><?= htmlspecialchars($animal['habitat_nome']) ?></td>
+                                <td data-campo="status_animal" data-valor="<?= htmlspecialchars($animal['status_animal_id']) ?>"><?= htmlspecialchars($animal['status_animal_nome']) ?></td>
+                                <td data-campo="saude_status" data-valor="<?= htmlspecialchars($animal['saude_status_id']) ?>"><?= htmlspecialchars($animal['saude_status_nome']) ?></td>
+                                <td><a href="mostrar_animal.php?id=<?= $animal['id'] ?>">Ver informações</a> <a href="editar_animal.php?id=<?= $animal['id'] ?>">Editar</a></td>
                             </tr>
                         <?php endwhile; ?>
 
