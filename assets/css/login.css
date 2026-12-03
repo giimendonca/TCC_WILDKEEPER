@@ -182,4 +182,4 @@ fieldset .toggle-senha:focus-visible {
 .alerta-sucesso { color: #1b5e20; background: #e8f5e9; border-color: #81c784; }
 .alerta-erro { color: #9f2424; background: #ffebee; border-color: #ef9a9a; }
 
-#login + .alerta-formulario { max-width: 600px; margin: 0 auto 22px; }
+main > .alerta-formulario { max-width: 600px; margin: 0 auto 22px; }
