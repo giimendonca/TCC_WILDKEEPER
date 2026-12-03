@@ -100,7 +100,8 @@ $resultMedicamentos = $stmtMedicamentos->get_result();
     <?php include "../includes/dashboard-header.php" ?>
 
     <main>
-        <section>
+        <section class="pagina-detalhe">
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
 
             <article>
                 <div>
@@ -213,7 +214,7 @@ $resultMedicamentos = $stmtMedicamentos->get_result();
             </article>
 
             <div>
-                <a href="index.php">Voltar</a>
+                
             </div>
 
         </section>
