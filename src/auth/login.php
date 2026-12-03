@@ -29,7 +29,10 @@
 
                     <div class="campo">
                         <label for="senha">Senha</label>
-                        <input type="password" name="senha" id="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+                        <div class="senha-controle">
+                            <input type="password" name="senha" id="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+                            <button type="button" class="toggle-senha" id="toggleSenha" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+                        </div>
                     </div>
 
                     <div class="links">
@@ -53,6 +56,18 @@
         </section>
     </main>
     <?php include "../includes/footer.php" ?>
+    <script>
+        const campoSenha = document.getElementById("senha");
+        const botaoSenha = document.getElementById("toggleSenha");
+
+        botaoSenha.addEventListener("click", () => {
+            const mostrarSenha = campoSenha.type === "password";
+            campoSenha.type = mostrarSenha ? "text" : "password";
+            botaoSenha.textContent = mostrarSenha ? "Ocultar" : "Mostrar";
+            botaoSenha.setAttribute("aria-label", mostrarSenha ? "Ocultar senha" : "Mostrar senha");
+            botaoSenha.setAttribute("aria-pressed", String(mostrarSenha));
+        });
+    </script>
     <script src="/TCC_WILDKEEPER/assets/js/navbar.js"></script>
 </body>
 
