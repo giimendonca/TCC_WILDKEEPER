@@ -732,3 +732,10 @@ main .botao-cadastro:focus-visible {
     .pagina-detalhe > article, .pagina-realizar > article { padding: 15px; }
     .acao-editar, .acao-visualizar, .acao-realizar, .acao-evento { margin-right: 4px; }
 }
+
+/* Destaque do formulário de resultado nas telas de realização */
+.pagina-realizar > article:nth-of-type(2) { border-left: 6px solid #2E7D32; background: #F7FBF7; }
+.pagina-realizar > article:nth-of-type(2) h2 { color: #1B5E20; }
+.pagina-realizar > article form button[type="submit"] { gap: 8px; min-height: 42px; padding: 9px 17px; border: 2px solid #1B5E20; border-radius: 8px; background: #2E7D32; color: #FFFFFF; font-weight: 700; }
+.pagina-realizar > article form button[type="submit"]:hover { background: #1B5E20; }
+.pagina-realizar > article form > a[href="index.php"] { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin: 6px 0 0 8px; padding: 8px 14px; border: 2px solid #607D8B; border-radius: 8px; background: #F1F4F5; color: #37474F; font-weight: 700; text-decoration: none; }
