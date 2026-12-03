@@ -56,18 +56,6 @@ main form[data-filtros-tabela] button {
     cursor: pointer;
 }
 
-main form[data-filtros-tabela] button[type="submit"]::before {
-    content: "\\f002";
-    font-family: "Font Awesome 6 Free";
-    font-weight: 900;
-    margin-right: 8px;
-}
-main form[data-filtros-tabela] button[data-limpar-filtros]::before {
-    content: "\\f12d";
-    font-family: "Font Awesome 6 Free";
-    font-weight: 900;
-    margin-right: 8px;
-}
 main form[data-filtros-tabela] button:hover {
     background: #1B5E20;
     border-color: #1B5E20;
