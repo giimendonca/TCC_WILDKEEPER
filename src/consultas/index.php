@@ -155,7 +155,7 @@ $result = $stmt->get_result();
                                 <td data-campo="data_retorno" data-valor="<?= htmlspecialchars($consulta['data_retorno'] ?? '') ?>"><?= htmlspecialchars($consulta['data_retorno'] ?? 'Não possui') ?></td>
 
                                 <td>
-                                    <?php if ($consulta['evento_status'] == 'Agendado' && !$consulta['consulta_id']): ?>
+                                    <?php if (($consulta['evento_status'] == 'Agendado' || $consulta['evento_status'] == 'Em andamento') && !$consulta['consulta_id']): ?>
                                         <a href="realizar_consulta.php?evento_id=<?= $consulta['evento_id'] ?>">Realizar consulta</a>
 
                                     <?php elseif ($consulta['consulta_id']): ?>
