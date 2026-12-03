@@ -156,7 +156,7 @@ $resultado = $stmt->get_result();
 
                                 <td><?= htmlspecialchars($medicamento['fabricante']) ?></td>
 
-                                <td>
+                                <td data-campo="estoque" data-valor="<?= htmlspecialchars($medicamento['estoque']) ?>">
                                     <?= htmlspecialchars($medicamento['estoque']) ?>
 
                                     <?php if ($medicamento['estoque'] == 0): ?>
@@ -166,7 +166,7 @@ $resultado = $stmt->get_result();
 
                                 <td><?= htmlspecialchars($medicamento['lote']) ?></td>
 
-                                <td>
+                                <td data-campo="vencimento" data-valor="<?= htmlspecialchars($medicamento['vencimento']) ?>">
                                     <?= date("d/m/Y", strtotime($medicamento['vencimento'])) ?>
                                 </td>
 
