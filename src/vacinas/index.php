@@ -67,52 +67,6 @@ $params = [
 
 $types = "i";
 
-// ====================================
-// Filtros
-// ====================================
-
-// Filtro do título do evento
-if($titulo != ""){
-    $sql .= " AND eventos.titulo LIKE ?";
-    $params[] = "%$titulo%";
-    $types .= "s";
-}
-
-// Filtro do nome do animal
-if ($nomeAnimal != "") {
-    $sql .= " AND animais.nome LIKE ?";
-    $params[] = "%$nomeAnimal%";
-    $types .= "s";
-}
-
-// Filtro do nome do funcionário
-if ($nomeFuncionario != "") {
-    $sql .= " AND users.nome LIKE ?";
-    $params[] = "%$nomeFuncionario%";
-    $types .= "s";
-}
-
-// Filtro do nome da vacina
-if ($nomeVacina != "") {
-    $sql .= " AND vacinas.nome_vacina LIKE ?";
-    $params[] = "%$nomeVacina%";
-    $types .= "s";
-}
-
-// Filtro da data de aplicação
-if ($dataAplicacao != "") {
-    $sql .= " AND vacinas.data_aplicacao = ?";
-    $params[] = $dataAplicacao;
-    $types .= "s";
-}
-
-// Filtro da próxima aplicação
-if ($proximaAplicacao != "") {
-    $sql .= " AND vacinas.proxima_aplicacao = ?";
-    $params[] = $proximaAplicacao;
-    $types .= "s";
-}
-
 $sql .= " ORDER BY eventos.data_inicio DESC";
 
 $stmt = $conexao->prepare($sql);
@@ -149,7 +103,7 @@ $result = $stmt->get_result();
 
             <h1>Gerenciamento de Vacinas</h1>
 
-            <form action="index.php" method="get">
+            <form action="index.php" method="get" data-filtros-tabela>
                 <label for="titulo">Título</label>
                 <input type="text" data-pesquisa="titulo" data-campos="titulo" name="titulo" id="titulo" placeholder="Encontrar pelo título do evento" value="<?= htmlspecialchars($titulo) ?>">
 
@@ -169,6 +123,7 @@ $result = $stmt->get_result();
                 <input type="date" name="proxima_aplicacao" id="proxima_aplicacao" value="<?= htmlspecialchars($proximaAplicacao) ?>">
 
                 <button type="submit">Pesquisar</button>
+                <button type="button" data-limpar-filtros>Limpar filtros</button>
 
             </form>
 
