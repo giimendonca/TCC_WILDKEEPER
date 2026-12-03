@@ -100,29 +100,34 @@ input[type="password"]:focus,
 
 .senha-controle input {
   width: 100%;
-  padding-right: 82px;
+  padding-right: 46px;
 }
 
 fieldset .toggle-senha {
   position: absolute;
-  right: 8px;
-  padding: 5px 8px;
-  color: var(--verde-principal);
+  right: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  color: #65736b;
   background: transparent;
   border: none;
-  border-radius: 5px;
-  font-size: 14px;
-  font-weight: 600;
+  border-radius: 50%;
+  font-size: 17px;
+  cursor: pointer;
 }
 
 fieldset .toggle-senha:hover {
-  color: var(--sucesso);
+  color: var(--verde-principal);
   background: transparent;
 }
 
 fieldset .toggle-senha:focus-visible {
   outline: 2px solid var(--verde-principal);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
 #cadastrar {
@@ -165,7 +170,6 @@ fieldset .toggle-senha:focus-visible {
 #cadastrar a:hover {
   text-decoration: underline;
 }
-
 
 .alerta-formulario {
   display: flex;
