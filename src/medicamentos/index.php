@@ -44,29 +44,7 @@ $parametros = [
 ];
 $tipos = "i";
 
-// ====================================
-// Ordenação
-// ====================================
-
-$ordenacoes = [];
-
-if ($estoqueOrdenacao === "maior") {
-    $ordenacoes[] = "estoque DESC";
-} elseif ($estoqueOrdenacao === "menor") {
-    $ordenacoes[] = "estoque ASC";
-}
-
-if ($vencimentoOrdenacao === "proximo") {
-    $ordenacoes[] = "vencimento ASC";
-} elseif ($vencimentoOrdenacao === "distante") {
-    $ordenacoes[] = "vencimento DESC";
-}
-
-if (empty($ordenacoes)) {
-    $sql .= " ORDER BY nome ASC";
-} else {
-    $sql .= " ORDER BY " . implode(", ", $ordenacoes);
-}
+$sql .= " ORDER BY nome ASC";
 
 // Executa a consulta
 $stmt = $conexao->prepare($sql);
