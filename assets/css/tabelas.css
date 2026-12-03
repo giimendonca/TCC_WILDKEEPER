@@ -1,179 +1,104 @@
-.oculto {
-    display: none;
-}
+.oculto { display: none; }
 
-/* ========================================
-   TABELAS GLOBAIS - WILKEEPER
-======================================== */
-
-/* TABELA E CANTOS ARREDONDADOS */
-main table,
+/* Tabelas */
+main section { min-width: 0; }
+main section:has(> table#tabela) { overflow-x: auto; }
+main table#tabela,
 .table-container table {
+    display: table;
     width: 100%;
     min-width: 760px;
+    max-width: 100%;
     border: 2px solid #2E7D32;
     border-radius: 14px;
     border-spacing: 0;
     border-collapse: separate;
-    overflow: hidden;
     background: #FFFFFF;
     color: #263238;
     font-family: 'Poppins', sans-serif;
+    table-layout: auto;
 }
-
-/* ROLAGEM EM TELAS MENORES */
-main table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-}
-
-/* CABEÇALHO */
-main table thead,
-.table-container table thead {
-    background: #2E7D32;
-}
-
-main table thead th,
-.table-container table thead th {
-    padding: 16px;
+main table thead, .table-container table thead { background: #2E7D32; }
+main table thead th, .table-container table thead th {
+    padding: 14px;
     background: #2E7D32;
     color: #FFFFFF;
     border: 0;
     border-bottom: 3px solid #81C784;
     text-align: left;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     white-space: nowrap;
 }
-
-/* CÉLULAS */
-main table tbody td,
-.table-container table tbody td {
-    padding: 15px 16px;
+main table tbody td, .table-container table tbody td {
+    padding: 13px 14px;
     border: 0;
     border-bottom: 1px solid #D5E2D7;
     color: #263238;
-    font-size: 14px;
+    font-size: 13px;
     vertical-align: middle;
 }
-
-/* LINHAS ALTERNADAS */
-main table tbody tr:nth-child(even),
-.table-container table tbody tr:nth-child(even) {
-    background: #F2F7F2;
-}
-
-/* DESTAQUE AO PASSAR O MOUSE */
-main table tbody tr:hover,
-.table-container table tbody tr:hover {
-    background: #E2F1E4;
-    transition: background-color 0.2s ease;
-}
-
-/* REMOVE A BORDA DA ÚLTIMA LINHA */
-main table tbody tr:last-child td,
-.table-container table tbody tr:last-child td {
-    border-bottom: 0;
-}
-
-/* AÇÕES DA TABELA */
-main table tbody td:last-child a,
-.table-container table tbody td:last-child a {
+main table tbody tr:nth-child(even), .table-container table tbody tr:nth-child(even) { background: #F2F7F2; }
+main table tbody tr:hover, .table-container table tbody tr:hover { background: #E2F1E4; }
+main table tbody tr:last-child td, .table-container table tbody tr:last-child td { border-bottom: 0; }
+main table tbody td:last-child a, .table-container table tbody td:last-child a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     margin: 3px 4px 3px 0;
-    padding: 8px 12px;
+    padding: 7px 10px;
     border: 2px solid #2E7D32;
     border-radius: 8px;
     background: #FFFFFF;
     color: #1B5E20;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-
-main table tbody td:last-child a:hover,
-.table-container table tbody td:last-child a:hover {
-    background: #2E7D32;
-    color: #FFFFFF;
-}
-
-/* BOTÕES DENTRO DAS TABELAS */
-main table tbody td button,
-.table-container table tbody td button {
-    margin: 3px 4px 3px 0;
-}
-
-/* MENSAGEM DE LISTA VAZIA */
-main table tbody td[colspan],
-.table-container table tbody td[colspan] {
-    padding: 30px 18px;
+main table tbody td:last-child a:hover, .table-container table tbody td:last-child a:hover { background: #2E7D32; color: #FFFFFF; }
+main table tbody td[colspan], .table-container table tbody td[colspan] {
+    padding: 28px 16px;
     background: #F8FBF8;
     color: #455A64;
     text-align: center;
-    font-size: 14px;
     font-weight: 600;
 }
+main table a:focus-visible, main table button:focus-visible { outline: 3px solid #1565C0; outline-offset: 3px; }
 
-/* FOCO VISÍVEL PARA TECLADO */
-main table a:focus-visible,
-main table button:focus-visible,
-.table-container table a:focus-visible,
-.table-container table button:focus-visible {
-    outline: 3px solid #1565C0;
-    outline-offset: 3px;
+/* Controles de paginação */
+.paginacao-tabela {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 16px 0 8px;
+    padding: 12px 14px;
+    border: 2px solid #D5E2D7;
+    border-radius: 10px;
+    background: #F5FAF5;
 }
-
-/* CONTAINER OPCIONAL PARA TABELAS ENVOLVIDAS */
-.table-container {
-    width: 100%;
-    max-width: 100%;
-    margin: 20px 0;
-    overflow-x: auto;
+.paginacao-info { color: #455A64; font-size: 13px; font-weight: 600; }
+.paginacao-acoes { display: flex; align-items: center; gap: 6px; }
+.paginacao-acoes button {
+    min-width: 38px;
+    min-height: 36px;
+    padding: 6px 10px;
     border: 2px solid #2E7D32;
-    border-radius: 14px;
+    border-radius: 7px;
     background: #FFFFFF;
+    color: #1B5E20;
+    font-weight: 700;
+    cursor: pointer;
 }
-
-.table-container table {
-    min-width: 100%;
-    border: 0;
-    border-radius: 0;
-}
-
-/* RESPONSIVIDADE */
+.paginacao-acoes button[aria-current="page"],
+.paginacao-acoes button:hover:not(:disabled) { background: #2E7D32; color: #FFFFFF; }
+.paginacao-acoes button:disabled { opacity: .4; cursor: not-allowed; }
+.table-container { width: 100%; max-width: 100%; margin: 20px 0; overflow-x: auto; border: 2px solid #2E7D32; border-radius: 14px; background: #FFFFFF; }
+.table-container table { min-width: 760px; border: 0; border-radius: 0; }
 @media (max-width: 768px) {
-    main table,
-    .table-container table {
-        min-width: 760px;
-    }
-
-    main table thead th,
-    main table tbody td,
-    .table-container table thead th,
-    .table-container table tbody td {
-        padding: 12px;
-        font-size: 13px;
-    }
-
-    main table tbody td:last-child a,
-    .table-container table tbody td:last-child a {
-        padding: 7px 10px;
-        font-size: 12px;
-    }
-}
-
-/* RESPEITA A PREFERÊNCIA POR MENOS ANIMAÇÕES */
-@media (prefers-reduced-motion: reduce) {
-    main table tbody tr:hover,
-    .table-container table tbody tr:hover,
-    main table tbody td:last-child a,
-    .table-container table tbody td:last-child a {
-        transition: none;
-    }
+    main table#tabela, .table-container table { min-width: 760px; }
+    .paginacao-tabela { align-items: flex-start; flex-direction: column; }
 }
