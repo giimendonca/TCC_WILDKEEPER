@@ -86,8 +86,10 @@ if (empty($eventosPorMes)) {
     adicionarLinhaRelatorio($linhas, "Nenhum evento cadastrado.");
 } else {
     foreach ($eventosPorMes as $mes) {
-        $dataMes = DateTime::createFromFormat("!Y-m", $mes['mes']);
-        $nomeMes = $dataMes ? ucfirst(strftime("%B/%Y", $dataMes->getTimestamp())) : $mes['mes'];
+        $partesMes = explode("-", $mes['mes']);
+        $nomesMeses = [1 => "Janeiro", 2 => "Fevereiro", 3 => "Marco", 4 => "Abril", 5 => "Maio", 6 => "Junho", 7 => "Julho", 8 => "Agosto", 9 => "Setembro", 10 => "Outubro", 11 => "Novembro", 12 => "Dezembro"];
+        $numeroMes = isset($partesMes[1]) ? (int) $partesMes[1] : 0;
+        $nomeMes = isset($nomesMeses[$numeroMes]) ? $nomesMeses[$numeroMes] . "/" . $partesMes[0] : $mes['mes'];
         adicionarLinhaRelatorio($linhas, $nomeMes . ": " . $mes['total'] . " evento(s)");
     }
 }
