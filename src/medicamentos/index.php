@@ -76,6 +76,7 @@ $resultado = $stmt->get_result();
     <main>
         <section>
             <h1>Gerenciamento de Medicamentos</h1>
+            <a class="botao-cadastro" href="cadastrar_medicamento.php"><i class="fa-solid fa-plus"></i> Cadastrar medicamento</a>
 
             <!-- ====================================
                  Filtros
@@ -109,8 +110,7 @@ $resultado = $stmt->get_result();
                  Lista de medicamentos
             ==================================== -->
 
-            <a class="botao-cadastro" href="cadastrar_medicamento.php"><i class="fa-solid fa-plus"></i> Cadastrar medicamento</a>
-
+            
             <?php if ($resultado->num_rows > 0): ?>
 
                 <table border="1" id="tabela">
