@@ -44,13 +44,6 @@ $parametros = [
 ];
 $tipos = "i";
 
-// Filtra pelo nome do medicamento
-if ($nomeFiltrado !== "") {
-    $sql .= " AND nome LIKE ?";
-    $parametros[] = "%" . $nomeFiltrado . "%";
-    $tipos .= "s";
-}
-
 // ====================================
 // Ordenação
 // ====================================
@@ -110,7 +103,7 @@ $resultado = $stmt->get_result();
                  Filtros
             ==================================== -->
 
-            <form action="index.php" method="get">
+            <form action="index.php" method="get" data-filtros-tabela>
 
                 <label for="nome">Nome</label>
                 <input type="text" data-pesquisa="nome" data-campos="nome" name="nome" id="nome" placeholder="Pesquisar por nome" value="<?= htmlspecialchars($nomeFiltrado) ?>">
@@ -130,8 +123,7 @@ $resultado = $stmt->get_result();
                 </select>
 
                 <button type="submit">Filtrar</button>
-
-                <a href="index.php">Limpar filtros</a>
+                <button type="button" data-limpar-filtros>Limpar filtros</button>
 
             </form>
 
