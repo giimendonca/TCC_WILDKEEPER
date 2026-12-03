@@ -149,11 +149,11 @@ $resultado = $stmt->get_result();
                                 </td>
 
                                 <td>
-                                    <a href="mostrar_medicamento.php?id=<?= $medicamento['id'] ?>">
+                                    <a href="mostrar_medicamento.php?id=<?= $medicamento['id'] ?>" class="acao-visualizar"><i class="fa-solid fa-eye" aria-hidden="true"></i> 
                                         Ver informações
                                     </a>
 
-                                    <a href="editar_medicamento.php?id=<?= $medicamento['id'] ?>">
+                                    <a href="editar_medicamento.php?id=<?= $medicamento['id'] ?>" class="acao-editar"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> 
                                         Editar
                                     </a>
                                 </td>
