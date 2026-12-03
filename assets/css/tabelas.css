@@ -37,6 +37,7 @@ main table tbody td, .table-container table tbody td {
     border: 0;
     border-bottom: 1px solid #D5E2D7;
     background-clip: padding-box;
+    background-clip: padding-box;
     color: #263238;
     font-size: 13px;
     vertical-align: middle;
