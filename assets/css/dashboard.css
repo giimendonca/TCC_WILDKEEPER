@@ -924,3 +924,189 @@ main h3 {
     transform: none;
   }
 }
+
+
+/* Correção definitiva do header responsivo */
+.botao-hamburguer {
+    display: none !important;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 9px;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.botao-hamburguer span {
+    display: block !important;
+    width: 21px;
+    height: 2px;
+    margin: 4px auto;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: #ffffff !important;
+    opacity: 1;
+    transform: none;
+}
+
+.botao-hamburguer[aria-expanded="true"] span:first-child {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.botao-hamburguer[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.botao-hamburguer[aria-expanded="true"] span:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (min-width: 769px) {
+    body .botao-hamburguer { display: none !important; }
+    body .header .navegacao { display: flex !important; }
+}
+
+@media (max-width: 768px) {
+    body .header {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 48px;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    body .header-esquerda {
+        display: contents !important;
+    }
+
+    body .header .logo {
+        grid-column: 1;
+        grid-row: 1;
+        width: fit-content;
+    }
+
+    body .botao-hamburguer {
+        display: flex !important;
+        grid-column: 2;
+        grid-row: 1;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    body .header .navegacao {
+        display: none !important;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        min-width: 0;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 5px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    body .header.navegacao-aberta .navegacao {
+        display: flex !important;
+    }
+
+    body .header .navegacao > a,
+    body .header .menu-botao {
+        display: flex;
+        width: 100%;
+        min-height: 42px;
+        align-items: center;
+        padding: 10px 12px;
+        text-align: left;
+    }
+
+    body .header .menu {
+        width: 100%;
+    }
+
+    body .header .menu-conteudo {
+        display: none !important;
+        position: static;
+        width: 100%;
+        min-width: 0;
+        margin-top: 4px;
+        padding: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.12);
+    }
+
+    body .header .menu.menu-aberto .menu-conteudo {
+        display: flex !important;
+    }
+
+    body .header .menu:hover .menu-conteudo {
+        display: none !important;
+    }
+
+    body .header .menu.menu-aberto:hover .menu-conteudo {
+        display: flex !important;
+    }
+
+    body .header-direita {
+        grid-column: 1;
+        grid-row: 3;
+        display: flex;
+        min-width: 0;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 5px 12px;
+        margin: 0;
+    }
+
+    body .header-direita .instituicao {
+        max-width: 100%;
+        text-align: left;
+    }
+
+    body .header-direita .usuario {
+        max-width: 100%;
+        align-items: flex-start;
+    }
+
+    body .header > form {
+        grid-column: 2;
+        grid-row: 3;
+        display: flex;
+        justify-content: flex-end;
+        margin: 0;
+    }
+
+    body .header .sair {
+        min-height: 40px;
+    }
+
+    body .botao-hamburguer:focus-visible,
+    body .header .menu-botao:focus-visible,
+    body .header .navegacao a:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: 3px;
+    }
+}
+
+@media (max-width: 380px) {
+    body .header {
+        padding: 10px 12px;
+    }
+
+    body .header-direita {
+        gap: 4px 8px;
+    }
+
+    body .header-direita .instituicao,
+    body .header-direita .usuario-nome {
+        font-size: 12px;
+    }
+}
