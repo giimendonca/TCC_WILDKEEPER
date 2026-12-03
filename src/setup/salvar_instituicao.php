@@ -4,6 +4,13 @@ exigirTokenCsrfValido();
 include "../includes/conexao.php";
 include "../includes/funcoes.php";
 
+function falharCadastro($mensagem)
+{
+    $_SESSION['feedback_cadastro'] = ['tipo' => 'erro', 'mensagem' => $mensagem];
+    header("Location: instituicao.php");
+    exit;
+}
+
 // ====================================
 // Dados da instituição
 // ====================================
@@ -12,7 +19,7 @@ $instituicao = [
     "cnpj" => trim($_POST['cnpj'] ?? ''),
     "email" => trim($_POST['email_instituicao'] ?? ''),
     "telefone" => trim($_POST['telefone_instituicao'] ?? ''),
-    "website" => trim($_POST['website'] ?? ''),
+    "website" => trim($_POST['website'] ?? '') !== '' ? trim($_POST['website']) : null,
     "rua" => trim($_POST['rua'] ?? ''),
     "numero" => trim($_POST['numero'] ?? ''),
     "bairro" => trim($_POST['bairro'] ?? ''),
@@ -20,6 +27,11 @@ $instituicao = [
     "estado" => trim($_POST['estado'] ?? ''),
     "cep" => trim($_POST['cep'] ?? ''),
 ];
+// Website é opcional; quando informado, precisa ser uma URL válida.
+if ($instituicao['website'] !== null && !filter_var($instituicao['website'], FILTER_VALIDATE_URL)) {
+    falharCadastro("Website inválido. Informe uma URL completa ou deixe o campo vazio.");
+}
+
 // Campos obrigatórios
 $camposInstituicao = [
     "nome",
@@ -66,7 +78,7 @@ if (
     !verificarCamposObrigatorios($instituicao, $camposInstituicao) ||
     !verificarCamposObrigatorios($usuario, $camposUsuario)
 ) {
-    die("Há campos obrigatórios não preenchidos.");
+    falharCadastro("Há campos obrigatórios não preenchidos.");
 }
 
 // ====================================
@@ -75,50 +87,50 @@ if (
 
 // Verifica se o nome da instituição ja foi cadastrado
 if(registroExiste($conexao, "instituicoes", "nome", $instituicao['nome'])){
-    die("Uma instituição com o mesmo nome já foi cadastrada.");
+    falharCadastro("Uma instituição com o mesmo nome já foi cadastrada.");
 }
 
 // Formata o CNPJ
 $instituicao['cnpj'] = apenasNumeros($instituicao['cnpj']);
 // Valida o CNPJ
 if (strlen($instituicao['cnpj']) !== 14) {
-    die("CNPJ inválido.");
+    falharCadastro("CNPJ inválido.");
 }
 // Verifica se o CNPJ já foi cadastrado
 if (registroExiste($conexao, "instituicoes", "cnpj", $instituicao['cnpj'])) {
-    die("CNPJ já cadastrado.");
+    falharCadastro("CNPJ já cadastrado.");
 }
 
 // Valida o email
 if (!emailValido($instituicao['email'])) {
-    die("Email da instituição inválido.");
+    falharCadastro("Email da instituição inválido.");
 }
 // Valida se o email já foi cadastrado
 if (registroExiste($conexao, "instituicoes", "email", $instituicao['email'])) {
-    die("Email já cadastrado.");
+    falharCadastro("Email já cadastrado.");
 }
 
 // Formata o telefone
 $instituicao['telefone'] = apenasNumeros($instituicao['telefone']);
 // Valida o telefone
 if (strlen($instituicao['telefone']) !== 11) {
-    die("Telefone inválido.");
+    falharCadastro("Telefone inválido.");
 }
 // Valida se o telefone ja foi cadastrado
 if (registroExiste($conexao, "instituicoes", "telefone", $instituicao['telefone'])) {
-    die("Telefone já cadastrado.");
+    falharCadastro("Telefone já cadastrado.");
 }
 
 // Valida o Estado
 if (strlen($instituicao['estado']) != 2) {
-    die("Estado inválido.");
+    falharCadastro("Estado inválido.");
 }
 
 // Formata o CEP 
 $instituicao['cep'] = apenasNumeros($instituicao['cep']);
 // Valida o CEP
 if (strlen($instituicao['cep']) !== 8) {
-    die("CEP inválido.");
+    falharCadastro("CEP inválido.");
 }
 
 // ====================================
@@ -127,41 +139,41 @@ if (strlen($instituicao['cep']) !== 8) {
 
 // Valida as senhas
 if ($usuario['senha'] !== $usuario['confirmar_senha']) {
-    die("As senhas devem ser iguais.");
+    falharCadastro("As senhas devem ser iguais.");
 }
 if(strlen($usuario['senha']) < 6){
-    die("A senha deve possuir pelo menos 6 caracteres.");
+    falharCadastro("A senha deve possuir pelo menos 6 caracteres.");
 }
 
 // Formata o CPF
 $usuario['cpf'] = apenasNumeros($usuario['cpf']);
 // Valida o CPF
 if (strlen($usuario['cpf']) !== 11) {
-    die("CPF inválido.");
+    falharCadastro("CPF inválido.");
 }
 // Verifica se o CPF já foi cadastrado
 if (registroExiste($conexao, "users", "cpf", $usuario['cpf'])) {
-    die("CPF já cadastrado.");
+    falharCadastro("CPF já cadastrado.");
 }
 
 // Formata o telefone
 $usuario['telefone'] = apenasNumeros($usuario['telefone']);
 // Valida o telefone
 if (strlen($usuario['telefone']) !== 11) {
-    die("Telefone inválido.");
+    falharCadastro("Telefone inválido.");
 }
 // Valida se o telefone ja foi cadastrado
 if (registroExiste($conexao, "users", "telefone", $usuario['telefone'])) {
-    die("Telefone já cadastrado.");
+    falharCadastro("Telefone já cadastrado.");
 }
 
 // Valida o email
 if (!emailValido($usuario['email'])) {
-    die("Email do usuário inválido.");
+    falharCadastro("Email do usuário inválido.");
 }
 // Verifica se o email já foi cadastrado 
 if (registroExiste($conexao, "users", "email", $usuario['email'])) {
-    die("Email do usuário já cadastrado.");
+    falharCadastro("Email do usuário já cadastrado.");
 }
 
 try {
@@ -221,11 +233,15 @@ try {
 
     $conexao->commit();
 
-    header("Location: ../auth/login.php?cadastro=sucesso");
+    $_SESSION['feedback_cadastro'] = [
+        'tipo' => 'sucesso',
+        'mensagem' => 'Instituição cadastrada com sucesso! Agora você já pode entrar com o e-mail e a senha do administrador.'
+    ];
+    header("Location: ../auth/login.php");
     exit;
-} catch (mysqli_sql_exception $e) {
+} catch (Throwable $e) {
     $conexao->rollback();
-
-    die("Erro ao cadastrar: " . $e->getMessage());
+    error_log('Erro ao cadastrar instituição: ' . $e->getMessage());
+    falharCadastro("Não foi possível concluir o cadastro agora. Confira os dados e tente novamente.");
 }
 ?>
