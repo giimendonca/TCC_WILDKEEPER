@@ -138,9 +138,7 @@ if (!$manutencao) {
 
                 <button type="submit">Salvar alterações</button>
 
-                <a href="mostrar_manutencao.php?id=<?= $manutencao['id'] ?>">
-                    Cancelar
-                </a>
+                <a href="mostrar_manutencao.php?id=<?= $manutencao['id'] ?>" class="formulario-cancelar"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancelar</a>
 
             </form>
 
