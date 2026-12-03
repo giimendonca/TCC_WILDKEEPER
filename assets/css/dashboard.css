@@ -276,97 +276,201 @@ main h3 {
 }
 
 /* Alertas */
-.bloco-alertas > div {
-  display: inline-flex;
-  vertical-align: top;
-  width: calc(33.333% - 14px);
-  min-height: 105px;
-  margin: 0 12px 12px 0;
-  padding: 16px;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
+.alertas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.alerta-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  min-height: 104px;
+  padding: 15px;
   border: 1px solid var(--borda-suave);
-  border-left: 4px solid var(--cor-especies);
+  border-left: 4px solid #e67e22;
   border-radius: 12px;
   background: #fffaf3;
 }
 
-.bloco-alertas > div p {
-  font-size: 14px;
-  line-height: 1.5;
+.alerta-card > i {
+  margin-top: 2px;
+  font-size: 20px;
+  color: #e67e22;
 }
 
-.bloco-alertas > div h3 {
-  margin: 0;
+.alerta-card h3 {
+  margin: 0 0 5px;
   font-size: 15px;
 }
 
-.bloco-alertas > div a,
+.alerta-card p {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.alerta-card a,
 .bloco-proximos > div a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   width: fit-content;
-  margin-top: 5px;
+  margin-top: 8px;
   color: var(--azul);
   font-size: 13px;
   font-weight: 700;
 }
 
+.alerta-card a:hover,
+.bloco-proximos > div a:hover {
+  text-decoration: underline;
+}
+
+.alerta-info {
+  border-left-color: var(--azul);
+  background: #f3f7ff;
+}
+.alerta-info > i { color: var(--azul); }
+.alerta-critico {
+  border-left-color: #d32f2f;
+  background: #fff5f5;
+}
+.alerta-critico > i { color: #d32f2f; }
+.alerta-ok {
+  border-left-color: var(--sucesso);
+  background: #f3faf4;
+}
+.alerta-ok > i { color: var(--sucesso); }
+
 /* Próximos eventos */
 .card-proximo-evento {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 12px;
-  padding: 17px 19px;
+  gap: 12px;
+  margin-bottom: 9px;
+  padding: 11px 15px;
   border: 1px solid var(--borda-suave);
-  border-left: 4px solid var(--verde-principal);
-  border-radius: 12px;
+  border-left: 3px solid var(--verde-principal);
+  border-radius: 10px;
   background: #ffffff;
 }
 
+.proximo-evento-principal {
+  min-width: 0;
+}
+
 .card-proximo-evento h3 {
-  margin: 5px 0;
+  margin: 3px 0 4px;
+  font-size: 15px;
 }
 
+.card-proximo-evento p,
 .card-proximo-evento span {
-  color: var(--verde-principal);
-  font-size: 13px;
-  font-weight: 650;
+  font-size: 12px;
 }
 
-.card-proximo-evento p {
-  font-size: 13px;
+.card-proximo-evento .tipo-evento {
+  color: var(--verde-principal);
+  font-weight: 700;
+}
+
+.card-proximo-evento .proximo-evento-principal p,
+.card-proximo-evento .data-proximo-evento {
+  color: #60716a;
+}
+
+.card-proximo-evento .data-proximo-evento {
+  white-space: nowrap;
+}
+
+.card-proximo-evento .status-proximo-evento {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(46, 125, 50, 0.1);
+  color: var(--verde-principal);
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* Acesso rápido */
-.bloco-acesso > article {
-  display: inline-flex;
+.acessos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.acesso-card {
+  display: flex;
   flex-direction: column;
-  vertical-align: top;
-  gap: 10px;
-  width: calc(25% - 14px);
-  min-height: 145px;
-  margin: 0 12px 12px 0;
-  padding: 18px;
+  align-items: stretch;
+  gap: 9px;
+  min-width: 0;
+  min-height: 155px;
+  padding: 16px;
   border: 1px solid var(--borda-suave);
+  border-top: 4px solid var(--verde-principal);
   border-radius: 13px;
   background: #f8faf9;
 }
 
-.bloco-acesso > article h3 {
-  color: var(--verde-principal);
+.acesso-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 3px;
+  font-size: 15px;
 }
 
-.bloco-acesso > article a {
-  color: #455a64;
-  font-size: 14px;
+.acesso-card a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #37474f;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.bloco-acesso > article a:hover {
-  color: var(--azul);
+.acesso-card a i {
+  flex-shrink: 0;
+  color: currentColor;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.acesso-card a:hover {
+  background: #ffffff;
+  transform: translateX(3px);
   text-decoration: underline;
 }
+
+.acesso-administracao {
+  border-top-color: #4776e6;
+  background: #f2f6ff;
+}
+.acesso-administracao h3 { color: #4776e6; }
+.acesso-veterinaria {
+  border-top-color: #9b59d0;
+  background: #faf5ff;
+}
+.acesso-veterinaria h3 { color: #9b59d0; }
+.acesso-manejo {
+  border-top-color: #27ae60;
+  background: #f2faf4;
+}
+.acesso-manejo h3 { color: #27ae60; }
+.acesso-operacoes {
+  border-top-color: #e67e22;
+  background: #fff8f0;
+}
+.acesso-operacoes h3 { color: #e67e22; }
 
 /* Responsividade */
 @media (max-width: 1100px) {
@@ -378,12 +482,12 @@ main h3 {
     grid-template-columns: 1fr;
   }
 
-  .bloco-alertas > div {
-    width: calc(50% - 12px);
+  .alertas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .bloco-acesso > article {
-    width: calc(50% - 12px);
+  .acessos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -433,15 +537,18 @@ main h3 {
     height: 240px;
   }
 
-  .bloco-alertas > div,
-  .bloco-acesso > article {
-    width: 100%;
-    margin-right: 0;
+  .alertas-grid,
+  .acessos-grid {
+    grid-template-columns: 1fr;
   }
 
   .card-proximo-evento {
+    grid-template-columns: 1fr;
     align-items: flex-start;
-    flex-direction: column;
+  }
+
+  .card-proximo-evento .data-proximo-evento {
+    white-space: normal;
   }
 
   .grafico-meses {
