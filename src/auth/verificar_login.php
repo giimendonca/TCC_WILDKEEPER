@@ -29,7 +29,6 @@ $emailNormalizado = function_exists('mb_strtolower')
 
 $chaveHmacConfigurada = getenv('WILKEEPER_LOGIN_RATE_LIMIT_KEY');
 if (!is_string($chaveHmacConfigurada) || !preg_match('/^[a-f0-9]{64}$/i', $chaveHmacConfigurada)) {
-    http_response_code(500);
     redirecionarLoginComErro('Não foi possível processar o login agora. Tente novamente.');
 }
 $chaveHmac = hex2bin($chaveHmacConfigurada);
@@ -38,8 +37,7 @@ $ipTexto = $_SERVER['REMOTE_ADDR'] ?? '';
 $ipBinario = is_string($ipTexto) ? @inet_pton($ipTexto) : false;
 
 if ($ipBinario === false) {
-    http_response_code(400);
-    exit('Não foi possível processar o login.');
+    redirecionarLoginComErro('Não foi possível processar o login agora. Tente novamente.');
 }
 
 // Emails maiores que a coluna users.email não podem corresponder a uma conta.
@@ -113,7 +111,6 @@ try {
 }
 
 if ($resultadoLogin['bloqueado']) {
-    http_response_code(429);
     header('Retry-After: ' . max(1, (int) $resultadoLogin['tempo_restante']));
     redirecionarLoginComErro('Muitas tentativas de acesso. Aguarde alguns minutos e tente novamente.');
 }
@@ -121,7 +118,6 @@ if ($resultadoLogin['bloqueado']) {
 $user = $resultadoLogin['usuario'];
 
 if (!$user) {
-    http_response_code(401);
     redirecionarLoginComErro('E-mail ou senha incorretos. Confira os dados e tente novamente.');
 }
 
