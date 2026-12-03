@@ -177,7 +177,7 @@ $result = $stmt->get_result();
 
                                 <td>
 
-                                    <?php if ($manutencao['evento_status'] == 'Agendado' && !$manutencao['manutencao_id']): ?>
+                                    <?php if (($manutencao['evento_status'] == 'Agendado' || $manutencao['evento_status'] == 'Em andamento') && !$manutencao['manutencao_id']): ?>
 
                                         <a href="realizar_manutencao.php?evento_id=<?= $manutencao['evento_id'] ?>">
                                             Realizar manutenção
