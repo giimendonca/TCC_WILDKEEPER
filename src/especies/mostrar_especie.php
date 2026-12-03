@@ -68,13 +68,15 @@ if(!$especie){
     <title>Espécie | WildKeeper</title>
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <?php include "../includes/fonte.php" ?>
 </head>
 
 <body>
     <?php include "../includes/dashboard-header.php" ?>
     <main>
-        <section>
+        <section class="pagina-detalhe">
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
             <h1>Espécie: <?= htmlspecialchars($especie['nome_popular']) ?></h1>
 
             <article>
@@ -102,8 +104,8 @@ if(!$especie){
                 <p>Risco de Extinção: <?= htmlspecialchars($especie['risco_extincao_nome']) ?></p>
             </article>
 
-            <a href="editar_especie.php?id=<?= $especieId ?>">Editar</a>
-            <a href="index.php">Voltar</a>
+            <a class="acao-editar" href="editar_especie.php?id=<?= $especieId ?>"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar</a>
+            
         </section>
     </main>
     <?php include "../includes/dashboard-footer.php" ?>
