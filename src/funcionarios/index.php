@@ -71,7 +71,7 @@ $result = $stmt->get_result();
     <main>
         <section>
             <h1>Funcionários <?= htmlspecialchars($_SESSION['instituicao_nome']) ?></h1>
-            <a class="botao-cadastro" href="../funcionarios/cadastro_funcionario.php"><i class="fa-solid fa-plus"></i> Cadastrar Funcionário</a>
+            <a class="botao-cadastro" href="../funcionarios/cadastro_funcionario.php">Cadastrar Funcionário</a>
 
             <form action="index.php" method="get" data-filtros-tabela>
                 <label for="nome">Nome</label>
