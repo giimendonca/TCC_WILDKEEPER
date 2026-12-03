@@ -197,3 +197,75 @@ main form:not([data-filtros-tabela]) input[type="submit"]:hover {
     main form:not([data-filtros-tabela]) input[type="submit"],
     main form:not([data-filtros-tabela]) input[type="reset"] { width: 100%; }
 }
+
+
+/* ========================================
+   FORMULARIOS COMPACTOS E CENTRALIZADOS
+======================================== */
+main form:not([data-filtros-tabela]) {
+    width: min(100%, 760px);
+    max-width: 760px;
+    margin: 14px auto 24px;
+    padding: 18px 22px;
+    gap: 6px;
+}
+
+main form:not([data-filtros-tabela]) fieldset {
+    gap: 6px;
+    padding: 14px 16px;
+}
+
+main form:not([data-filtros-tabela]) legend {
+    font-size: 15px;
+}
+
+main form:not([data-filtros-tabela]) label {
+    margin-top: 3px;
+    font-size: 13px;
+}
+
+main form:not([data-filtros-tabela]) input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+main form:not([data-filtros-tabela]) select {
+    min-height: 38px;
+    height: 38px;
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+main form:not([data-filtros-tabela]) textarea {
+    min-height: 76px;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+main form:not([data-filtros-tabela]) input[type="file"] {
+    padding: 7px;
+    font-size: 13px;
+}
+
+main form:not([data-filtros-tabela]) input[type="checkbox"],
+main form:not([data-filtros-tabela]) input[type="radio"] {
+    flex: 0 0 18px;
+}
+
+main form:not([data-filtros-tabela]) button,
+main form:not([data-filtros-tabela]) input[type="submit"],
+main form:not([data-filtros-tabela]) input[type="reset"] {
+    min-height: 39px;
+    margin-top: 6px;
+    padding: 8px 15px;
+    font-size: 13px;
+}
+
+@media (max-height: 850px) and (min-width: 700px) {
+    body > main { padding-top: 14px; padding-bottom: 14px; }
+    main h1 { margin-bottom: 12px; }
+    main form:not([data-filtros-tabela]) { margin-top: 8px; margin-bottom: 12px; padding: 14px 18px; gap: 4px; }
+    main form:not([data-filtros-tabela]) fieldset { gap: 4px; padding: 10px 14px; }
+    main form:not([data-filtros-tabela]) label { margin-top: 1px; }
+    main form:not([data-filtros-tabela]) textarea { min-height: 58px; }
+}
+
+@media (max-width: 600px) {
+    main form:not([data-filtros-tabela]) { padding: 14px; }
+}
