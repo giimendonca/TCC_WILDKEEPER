@@ -362,3 +362,31 @@ main form:not([data-filtros-tabela]) .formulario-acoes {
         margin: 6px 0 0;
     }
 }
+
+
+/* Artigos usados como blocos de contexto nos formulários de edição */
+main section > article {
+    margin: 14px auto 20px;
+    padding: 18px 22px;
+    border: 2px solid #C8DCCB;
+    border-left: 6px solid #2E7D32;
+    border-radius: 12px;
+    background: #F8FBF8;
+}
+main section > article h2 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #D5E8D7;
+    color: #1B5E20;
+    font-size: 18px;
+}
+main section > article p {
+    margin: 7px 0;
+    line-height: 1.5;
+}
+main section > article > form:not([data-filtros-tabela]) {
+    padding: 4px 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
