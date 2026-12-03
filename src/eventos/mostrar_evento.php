@@ -65,6 +65,7 @@ if (!$evento) {
     <title>Evento | WildKeeper</title>
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <?php include "../includes/fonte.php" ?>
 </head>
 <body>
@@ -72,7 +73,8 @@ if (!$evento) {
     <?php include "../includes/dashboard-header.php" ?>
 
     <main>
-        <section>
+        <section class="pagina-detalhe">
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
 
             <h1><?= htmlspecialchars($evento['titulo']) ?></h1>
 
@@ -124,12 +126,12 @@ if (!$evento) {
             </article>
 
             <?php if (nivelMinimo(40)): ?>
-                <a href="editar_evento.php?id=<?= $eventoId ?>">Editar</a>
+                <a class="acao-editar" href="editar_evento.php?id=<?= $eventoId ?>"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar</a>
             <?php endif; ?>
 
             <br>
 
-            <a href="index.php">Voltar</a>
+            
 
         </section>
     </main>
