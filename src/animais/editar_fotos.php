@@ -72,7 +72,7 @@ unset($_SESSION['mensagem_sucesso_fotos']);
 <body>
     <?php include "../includes/dashboard-header.php" ?>
     <main>
-        <section>
+        <section class="pagina-editar-fotos">
             <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
             <h1>Fotos: <?= htmlspecialchars($animal['nome']) ?></h1>
 
@@ -82,11 +82,12 @@ unset($_SESSION['mensagem_sucesso_fotos']);
                 </p>
             <?php endif; ?>
 
+            <div class="fotos-existentes">
             <?php if ($resultFotos->num_rows > 0): ?>
 
                 <?php while ($foto = $resultFotos->fetch_assoc()): ?>
 
-                    <div>
+                    <div class="foto-item">
 
                         <img
                             src="../../<?= htmlspecialchars($foto['caminho_arquivo']) ?>"
@@ -101,7 +102,7 @@ unset($_SESSION['mensagem_sucesso_fotos']);
                             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, "UTF-8") ?>">
                             <input type="hidden" name="id" value="<?= htmlspecialchars($foto["id"]) ?>">
                             <input type="hidden" name="animal_id" value="<?= htmlspecialchars($animal["id"]) ?>">
-                            <button type="submit" class="link-excluir-foto">Excluir foto</button>
+                            <button type="submit" class="link-excluir-foto"><i class="fa-solid fa-trash" aria-hidden="true"></i> Excluir foto</button>
                         </form>
 
                     </div>
@@ -113,7 +114,9 @@ unset($_SESSION['mensagem_sucesso_fotos']);
                 <p>O animal ainda não possui fotos.</p>
 
             <?php endif; ?>
+            </div>
 
+            <div class="fotos-adicionar">
             <h2>Adicionar novas fotos</h2>
 
             <p id="statusQuantidadeFotos" role="status" aria-live="polite"></p>
@@ -141,6 +144,7 @@ unset($_SESSION['mensagem_sucesso_fotos']);
                 <button type="submit" id="botaoAdicionarFotos" <?= $vagasFotos === 0 ? 'disabled' : '' ?>>Adicionar fotos</button>
 
             </form>
+            </div>
 
         </section>
     </main>
