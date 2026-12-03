@@ -543,3 +543,19 @@
         font-size: 12px;
     }
 }
+
+
+/* Corrige a sobreposição do menu suspenso sobre o conteúdo das páginas */
+body > .header {
+    position: relative;
+    z-index: 1000;
+}
+
+body > .header .menu {
+    position: relative;
+    z-index: 1001;
+}
+
+body > .header .menu-conteudo {
+    z-index: 1002;
+}
