@@ -739,3 +739,41 @@ main .botao-cadastro:focus-visible {
 .pagina-realizar > article form button[type="submit"] { gap: 8px; min-height: 42px; padding: 9px 17px; border: 2px solid #1B5E20; border-radius: 8px; background: #2E7D32; color: #FFFFFF; font-weight: 700; }
 .pagina-realizar > article form button[type="submit"]:hover { background: #1B5E20; }
 .pagina-realizar > article form > a[href="index.php"] { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin: 6px 0 0 8px; padding: 8px 14px; border: 2px solid #607D8B; border-radius: 8px; background: #F1F4F5; color: #37474F; font-weight: 700; text-decoration: none; }
+
+
+/* Detalhes do animal e galeria */
+.pagina-animal .animal-indicadores { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 18px; }
+.pagina-animal .animal-badge { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border:2px solid; border-radius:999px; font-size:13px; font-weight:600; }
+.pagina-animal .animal-badge-status { border-color:#1565C0; background:#EAF3FC; color:#124F91; }
+.pagina-animal .animal-badge-saude { border-color:#2E7D32; background:#E8F5E9; color:#1B5E20; }
+.pagina-animal .animal-galeria { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; width:100%; margin:16px 0; }
+.pagina-animal .animal-galeria img { display:block; width:100%; height:210px; object-fit:cover; border:3px solid #C8DCCB; border-radius:12px; background:#F5FAF5; }
+
+/* Tela de edicao de fotos */
+.pagina-editar-fotos .fotos-existentes { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; width:100%; margin:18px auto 28px; }
+.pagina-editar-fotos .foto-item { display:flex; flex-direction:column; align-items:stretch; min-width:0; padding:14px; border:2px solid #C8DCCB; border-radius:12px; background:#F8FBF8; }
+.pagina-editar-fotos .foto-item img { display:block; width:100%; height:190px; object-fit:cover; border:2px solid #D5E8D7; border-radius:8px; }
+.pagina-editar-fotos .foto-item p { min-height:44px; margin:12px 0 8px; color:#263238; line-height:1.45; overflow-wrap:anywhere; }
+.pagina-editar-fotos .foto-item form { width:100%; margin:auto 0 0 !important; padding:0 !important; }
+.pagina-editar-fotos .foto-item .link-excluir-foto { width:100% !important; min-height:40px; margin:0 !important; border:2px solid #B71C1C !important; border-radius:8px; background:#C62828 !important; color:#FFFFFF !important; }
+.pagina-editar-fotos .foto-item .link-excluir-foto:hover { background:#A71919 !important; }
+.pagina-editar-fotos .fotos-adicionar { width:min(100%,900px); margin:0 auto; padding:18px 22px; border:2px solid #C8DCCB; border-left:6px solid #2E7D32; border-radius:12px; background:#F8FBF8; }
+.pagina-editar-fotos .fotos-adicionar h2 { margin:0 0 10px; padding-bottom:8px; border-bottom:2px solid #D5E8D7; color:#1B5E20; }
+.pagina-editar-fotos #statusQuantidadeFotos { margin:0 0 12px; padding:10px 12px; border:2px solid #B8D5BC; border-radius:8px; background:#FFFFFF; color:#263238; font-weight:600; }
+.pagina-editar-fotos .fotos-adicionar form { width:100%; max-width:none; margin:0; padding:0; }
+.pagina-editar-fotos #descricoesFotos > div { margin:12px 0; padding:14px; border:2px solid #D5E8D7; border-radius:9px; background:#FFFFFF; }
+.pagina-editar-fotos #descricoesFotos p { margin:0 0 8px; font-weight:700; overflow-wrap:anywhere; }
+.pagina-editar-fotos #descricoesFotos label { display:block; margin-bottom:6px; }
+.pagina-editar-fotos .fotos-adicionar button:disabled { opacity:.55; cursor:not-allowed; }
+
+/* Container das informacoes do evento */
+.pagina-detalhe > .evento-informacoes { max-width:960px; margin:16px 0; padding:18px 22px; border:2px solid #C8DCCB; border-left:6px solid #1565C0; border-radius:12px; background:#F7FAFE; }
+.pagina-detalhe > .evento-informacoes h2 { margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #D7E5F5; color:#124F91; font-size:18px; }
+.pagina-detalhe > .evento-informacoes p { margin:8px 0; line-height:1.5; }
+.pagina-detalhe > .evento-informacoes strong { color:#124F91; }
+@media (max-width:600px) {
+ .pagina-animal .animal-galeria { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+ .pagina-animal .animal-galeria img { height:150px; }
+ .pagina-editar-fotos .fotos-existentes { grid-template-columns:1fr; }
+ .pagina-editar-fotos .fotos-adicionar { padding:14px; }
+}
