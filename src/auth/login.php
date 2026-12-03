@@ -29,13 +29,13 @@ unset($_SESSION['feedback_cadastro'], $_SESSION['feedback_login']);
         <?php
         $feedbackExibido = is_array($feedbackLogin) && !empty($feedbackLogin['mensagem']) ? $feedbackLogin : $feedbackCadastro;
         ?>
+        <section id="login">
         <?php if (is_array($feedbackExibido) && !empty($feedbackExibido['mensagem'])): ?>
-            <div class="alerta-formulario <?= ($feedbackExibido['tipo'] ?? '') === 'sucesso' ? 'alerta-sucesso' : 'alerta-erro' ?>" role="alert">
-                <i class="fa-solid <?= ($feedbackExibido['tipo'] ?? '') === 'sucesso' ? 'fa-circle-check' : 'fa-circle-exclamation' ?>"></i>
+            <div class="alerta-formulario <?= ($feedbackExibido['tipo'] ?? '') === 'sucesso' ? 'alerta-sucesso' : 'alerta-erro' ?>" role="alert" aria-live="polite">
+                <i class="fa-solid <?= ($feedbackExibido['tipo'] ?? '') === 'sucesso' ? 'fa-circle-check' : 'fa-circle-exclamation' ?>" aria-hidden="true"></i>
                 <span><?= htmlspecialchars($feedbackExibido['mensagem'], ENT_QUOTES, 'UTF-8') ?></span>
             </div>
         <?php endif; ?>
-        <section id="login">
             <form action="verificar_login.php" method="post">
                 <fieldset>
                     <legend>Login</legend>
