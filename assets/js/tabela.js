@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const corpo = tabela.querySelector('tbody');
     const linhas = Array.from(corpo.querySelectorAll('tr')).filter(linha => !linha.querySelector('[colspan]'));
     const campos = Array.from(formulario.querySelectorAll('input:not([type="submit"]):not([type="button"]), select'));
+    const ordemOriginal = new Map(linhas.map((linha, indice) => [linha, indice]));
 
     const normalizar = valor => (valor ?? '').toString().trim().toLocaleLowerCase('pt-BR');
 
@@ -23,7 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (estoque) ordenacoes.push({ campo: 'estoque', direcao: estoque === 'maior' ? -1 : 1, tipo: 'numero' });
         if (vencimento) ordenacoes.push({ campo: 'vencimento', direcao: vencimento === 'proximo' ? 1 : -1, tipo: 'texto' });
-        if (!ordenacoes.length) return;
+        if (!ordenacoes.length) {
+            [...linhas].sort((a, b) => ordemOriginal.get(a) - ordemOriginal.get(b)).forEach(linha => corpo.appendChild(linha));
+            return;
+        }
 
         const ordenadas = [...linhas].sort((a, b) => {
             for (const ordem of ordenacoes) {
@@ -57,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const valorFiltro = normalizar(filtro.value);
 
                     if (filtro.type === 'date') return valorLinha.slice(0, 10) === filtro.value;
+                    if (filtro.type === 'number') return Number(valorLinha) >= Number(filtro.value);
                     if (filtro.tagName === 'SELECT') return normalizar(valorLinha) === valorFiltro;
                     return normalizar(valorLinha).includes(valorFiltro);
                 });
