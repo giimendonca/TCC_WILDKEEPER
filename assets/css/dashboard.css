@@ -832,3 +832,31 @@ main h3 {
     max-width: 105px;
   }
 }
+
+
+/* Correção de especificidade: mantém a cor individual nas bordas do resumo */
+.resumos-container article.card-animais { border-color: #75c99a; }
+.resumos-container article.card-especies { border-color: #eab17e; }
+.resumos-container article.card-habitats { border-color: #79c9c5; }
+.resumos-container article.card-funcionarios { border-color: #91a9ed; }
+.resumos-container article.card-consultas { border-color: #c6a0e2; }
+.resumos-container article.card-eventos { border-color: #ed9cbd; }
+
+.resumos-container a:hover article.card-animais { border-color: #55ad7e; }
+.resumos-container a:hover article.card-especies { border-color: #d99556; }
+.resumos-container a:hover article.card-habitats { border-color: #55aaa5; }
+.resumos-container a:hover article.card-funcionarios { border-color: #6e8bd8; }
+.resumos-container a:hover article.card-consultas { border-color: #a77acb; }
+.resumos-container a:hover article.card-eventos { border-color: #d96f9d; }
+
+/* Hero com contorno suave, sem o contraste escuro do degradê anterior */
+#hero {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(120deg, rgba(129, 199, 132, 0.28), rgba(21, 101, 192, 0.08)) padding-box,
+    linear-gradient(120deg, #9acb9e, #9bb8df) border-box;
+}
+
+#hero h1 {
+  color: #236b3a;
+}
