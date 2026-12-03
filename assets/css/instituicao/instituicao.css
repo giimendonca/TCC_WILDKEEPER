@@ -661,3 +661,240 @@
         transform: none;
     }
 }
+
+
+/* =========================================================
+   REFORÇO VISUAL E ACESSIBILIDADE
+   Mais contraste, cores por categoria e bordas evidentes
+========================================================= */
+.instituicao-hero {
+    border: 2px solid #2e7d32;
+    background: linear-gradient(115deg, #e1f0e2 0%, #f2f8f2 58%, #d7ead9 100%);
+}
+
+.instituicao-eyebrow {
+    color: #205d2a;
+    font-size: 12px;
+}
+
+.instituicao-eyebrow i {
+    font-size: 15px;
+}
+
+.instituicao-hero p {
+    color: #405b48;
+}
+
+.secao-instituicao {
+    border: 2px solid #cbdccc;
+    box-shadow: 0 5px 20px rgba(38, 75, 43, 0.07);
+}
+
+.titulo-secao-instituicao h2 {
+    color: #1f5129;
+}
+
+.titulo-secao-instituicao p {
+    color: #53665a;
+}
+
+.icone-titulo-secao {
+    border: 2px solid #2e7d32;
+    background: #dceedd;
+    color: #205d2a;
+}
+
+.dado-instituicao {
+    border: 2px solid #d5e2d6;
+    background: #fbfefb;
+}
+
+.dado-icone {
+    border: 2px solid #2e7d32;
+    background: #e0f0e1;
+    color: #205d2a;
+}
+
+.dado-instituicao h3 {
+    color: #4d6253;
+}
+
+.dado-instituicao p,
+.dado-instituicao a {
+    color: #263b2c;
+}
+
+.dado-instituicao a {
+    color: #155f27;
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.dado-nao-informado {
+    color: #68766c !important;
+}
+
+.equipe-total {
+    border: 2px solid #2e7d32;
+    background: linear-gradient(110deg, #e2f1e3, #f3f9f3);
+}
+
+.equipe-total-icone {
+    border: 2px solid #2e7d32;
+    background: #cce5ce;
+    color: #205d2a;
+}
+
+.equipe-total div > span,
+.equipe-total small {
+    color: #405b48;
+}
+
+.equipe-status-card {
+    border: 2px solid #d3e0d4;
+    background: #fbfefb;
+}
+
+.equipe-status-card strong {
+    color: #205d2a;
+}
+
+.grafico-instituicao-card {
+    border: 2px solid #d3e0d4;
+    background: #fcfefc;
+}
+
+.grafico-card-cabecalho h3 {
+    color: #263b2c;
+}
+
+.grafico-card-cabecalho p {
+    color: #596d5e;
+}
+
+.grafico-card-cabecalho > i {
+    color: #2e7d32;
+    font-size: 19px;
+}
+
+.resumo-instituicao-card {
+    border: 2px solid #d5e2d6;
+    border-left-width: 5px;
+    border-left-color: #2e7d32;
+    background: #ffffff;
+}
+
+.resumo-icone {
+    border: 2px solid currentColor;
+    background: #e0f0e1;
+    color: #205d2a;
+}
+
+.resumo-habitats {
+    border-left-color: #628b35;
+}
+.resumo-habitats .resumo-icone {
+    border-color: #628b35;
+    background: #e8f1dc;
+    color: #466b20;
+}
+.resumo-consultas {
+    border-left-color: #356eae;
+}
+.resumo-consultas .resumo-icone {
+    border-color: #356eae;
+    background: #e2edf9;
+    color: #24568f;
+}
+.resumo-eventos {
+    border-left-color: #b77a2e;
+}
+.resumo-eventos .resumo-icone {
+    border-color: #b77a2e;
+    background: #fbefdc;
+    color: #885719;
+}
+.resumo-medicamentos {
+    border-left-color: #8060a8;
+}
+.resumo-medicamentos .resumo-icone {
+    border-color: #8060a8;
+    background: #eee7f7;
+    color: #604287;
+}
+
+.resumo-instituicao-card strong {
+    color: #203b29;
+}
+
+.resumo-instituicao-card h3 {
+    color: #344b39;
+}
+
+.resumo-instituicao-card p {
+    color: #5c6d61;
+}
+
+.registro-recente {
+    border: 2px solid #d5e2d6;
+    background: #fbfefb;
+}
+
+.registro-icone {
+    border: 2px solid currentColor;
+}
+
+.registro-funcionario {
+    background: #e0f0e1;
+    color: #205d2a;
+}
+.registro-evento {
+    background: #e2edf9;
+    color: #24568f;
+}
+.registro-animal {
+    background: #f2eddf;
+    color: #75602d;
+}
+
+.registro-categoria {
+    color: #52675a;
+    font-size: 10px;
+}
+
+.registro-recente h3 {
+    color: #263b2c;
+}
+
+.registro-recente p {
+    color: #586b5e;
+}
+
+.estado-vazio {
+    border: 2px dashed #9bb99e;
+    background: #f7fbf7;
+    color: #405b48;
+}
+
+.botao-editar-instituicao:focus-visible,
+.dado-instituicao a:focus-visible {
+    outline: 3px solid #1565c0;
+    outline-offset: 4px;
+}
+
+@media (max-width: 560px) {
+    .secao-instituicao,
+    .dado-instituicao,
+    .equipe-status-card,
+    .grafico-instituicao-card,
+    .registro-recente {
+        border-width: 2px;
+    }
+
+    .resumo-instituicao-card {
+        border-width: 2px;
+        border-left-width: 5px;
+    }
+}
