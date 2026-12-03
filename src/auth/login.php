@@ -27,8 +27,8 @@ unset($_SESSION['feedback_cadastro'], $_SESSION['feedback_login']);
             <p>Faça login para acessar o sistema.</p>
         </section>
         <?php
-$feedbackExibido = is_array($feedbackLogin) && !empty($feedbackLogin['mensagem']) ? $feedbackLogin : $feedbackCadastro;
-?>
+        $feedbackExibido = is_array($feedbackLogin) && !empty($feedbackLogin['mensagem']) ? $feedbackLogin : $feedbackCadastro;
+        ?>
         <?php if (is_array($feedbackExibido) && !empty($feedbackExibido['mensagem'])): ?>
             <div class="alerta-formulario <?= ($feedbackExibido['tipo'] ?? '') === 'sucesso' ? 'alerta-sucesso' : 'alerta-erro' ?>" role="alert">
                 <i class="fa-solid <?= ($feedbackExibido['tipo'] ?? '') === 'sucesso' ? 'fa-circle-check' : 'fa-circle-exclamation' ?>"></i>
@@ -49,7 +49,9 @@ $feedbackExibido = is_array($feedbackLogin) && !empty($feedbackLogin['mensagem']
                         <label for="senha">Senha</label>
                         <div class="senha-controle">
                             <input type="password" name="senha" id="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
-                            <button type="button" class="toggle-senha" id="toggleSenha" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+                            <button type="button" class="toggle-senha" id="toggleSenha" aria-label="Mostrar senha" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </div>
 
@@ -68,20 +70,20 @@ $feedbackExibido = is_array($feedbackLogin) && !empty($feedbackLogin['mensagem']
         </section>
         <section id="cadastrar">
             <h2>Ainda não possui uma instituição?</h2>
-
             <a href="../setup/instituicao.php">Cadastrar Instituição</a>
-
         </section>
     </main>
     <?php include "../includes/footer.php" ?>
     <script>
         const campoSenha = document.getElementById("senha");
         const botaoSenha = document.getElementById("toggleSenha");
+        const iconeSenha = botaoSenha.querySelector("i");
 
         botaoSenha.addEventListener("click", () => {
             const mostrarSenha = campoSenha.type === "password";
             campoSenha.type = mostrarSenha ? "text" : "password";
-            botaoSenha.textContent = mostrarSenha ? "Ocultar" : "Mostrar";
+            iconeSenha.classList.toggle("fa-eye", !mostrarSenha);
+            iconeSenha.classList.toggle("fa-eye-slash", mostrarSenha);
             botaoSenha.setAttribute("aria-label", mostrarSenha ? "Ocultar senha" : "Mostrar senha");
             botaoSenha.setAttribute("aria-pressed", String(mostrarSenha));
         });
