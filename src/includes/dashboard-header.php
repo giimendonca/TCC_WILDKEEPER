@@ -5,12 +5,17 @@
             <img src="/TCC_WILDKEEPER/assets/img/icon_wildkeeper.webp" alt="Logo do WildKeeper">
             <span>WildKeeper</span>
         </a>
-        <nav class="navegacao">
+        <button type="button" class="botao-hamburguer" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="navegacao-principal">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="navegacao" id="navegacao-principal">
             <a href="/TCC_WILDKEEPER/src/dashboard/index.php"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
             <div class="menu">
-                <button class="menu-botao">Menu</button>
+                <button type="button" class="menu-botao" aria-expanded="false" aria-controls="menu-conteudo-principal">Menu</button>
 
-                <div class="menu-conteudo">
+                <div class="menu-conteudo" id="menu-conteudo-principal">
                     <?php if (nivelMinimo(100)): ?>
                         <a href="/TCC_WILDKEEPER/src/funcionarios/index.php"><i class="fa-solid fa-users"></i> Funcionários</a>
                         <a href="/TCC_WILDKEEPER/src/instituicao/index.php"><i class="fa-solid fa-house"></i> Minha Instituição</a>
@@ -52,3 +57,52 @@
         <button type="submit" class="sair"><i class="fa-solid fa-right-from-bracket"></i>Sair</button>
     </form>
 </header>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector(".header");
+    const botaoHamburguer = document.querySelector(".botao-hamburguer");
+    const navegacao = document.querySelector(".navegacao");
+    const menu = document.querySelector(".menu");
+    const botaoMenu = document.querySelector(".menu-botao");
+
+    if (!header || !botaoHamburguer || !navegacao) return;
+
+    const fecharNavegacao = () => {
+        header.classList.remove("navegacao-aberta");
+        botaoHamburguer.setAttribute("aria-expanded", "false");
+        botaoHamburguer.setAttribute("aria-label", "Abrir menu de navegação");
+    };
+
+    botaoHamburguer.addEventListener("click", () => {
+        const aberto = header.classList.toggle("navegacao-aberta");
+        botaoHamburguer.setAttribute("aria-expanded", String(aberto));
+        botaoHamburguer.setAttribute("aria-label", aberto ? "Fechar menu de navegação" : "Abrir menu de navegação");
+    });
+
+    if (menu && botaoMenu) {
+        botaoMenu.addEventListener("click", () => {
+            const aberto = menu.classList.toggle("menu-aberto");
+            botaoMenu.setAttribute("aria-expanded", String(aberto));
+        });
+    }
+
+    navegacao.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", fecharNavegacao);
+    });
+
+    document.addEventListener("keydown", evento => {
+        if (evento.key === "Escape") {
+            fecharNavegacao();
+            if (menu && botaoMenu) {
+                menu.classList.remove("menu-aberto");
+                botaoMenu.setAttribute("aria-expanded", "false");
+            }
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 900) fecharNavegacao();
+    });
+});
+</script>
