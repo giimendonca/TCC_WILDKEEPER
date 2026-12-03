@@ -44,6 +44,13 @@ $qtdEventosAndamento = countEventos($conexao, 'status', "Em andamento", $idInsti
 $qtdEventosConcluidos = countEventos($conexao, 'status', "Concluído", $idInstituicao);
 $qtdEventosCancelados = countEventos($conexao, 'status', "Cancelado", $idInstituicao);
 
+// COUNT de eventos por tipo
+$qtdEventosConsulta = countEventos($conexao, 'tipo', "Consulta", $idInstituicao);
+$qtdEventosVacinacao = countEventos($conexao, 'tipo', "Vacinação", $idInstituicao);
+$qtdEventosManutencao = countEventos($conexao, 'tipo', "Manutenção", $idInstituicao);
+$qtdEventosTransferencia = countEventos($conexao, 'tipo', "Transferência", $idInstituicao);
+$qtdEventosOutro = countEventos($conexao, 'tipo', "Outro", $idInstituicao);
+
 // Data de hoje e amanhã para SELECT e COUNT de eventos nesse período
 $dataHoje = date('Y-m-d 00:00:00');
 $dataAmanha = date('Y-m-d 00:00:00', strtotime('+1 day'));
@@ -154,30 +161,71 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
         <section>
             <h2>Situação dos Eventos</h2>
 
-            <article>
-                <h3>Agendados</h3>
-                <p><?= htmlspecialchars($qtdEventosAgendados) ?></p>
-            </article>
+            <section class="bloco-eventos">
+                <h3>Eventos por Status</h3>
 
-            <article>
-                <h3>Em Andamento</h3>
-                <p><?= htmlspecialchars($qtdEventosAndamento) ?></p>
-            </article>
+                <div class="cards-eventos-container">
+                    <article class="card-evento-status agendado">
+                        <h4>Agendados</h4>
+                        <p><?= htmlspecialchars($qtdEventosAgendados) ?></p>
+                    </article>
 
-            <article>
-                <h3>Concluídos</h3>
-                <p><?= htmlspecialchars($qtdEventosConcluidos) ?></p>
-            </article>
+                    <article class="card-evento-status andamento">
+                        <h4>Em Andamento</h4>
+                        <p><?= htmlspecialchars($qtdEventosAndamento) ?></p>
+                    </article>
 
-            <article>
-                <h3>Cancelados</h3>
-                <p><?= htmlspecialchars($qtdEventosCancelados) ?></p>
-            </article>
+                    <article class="card-evento-status concluido">
+                        <h4>Concluídos</h4>
+                        <p><?= htmlspecialchars($qtdEventosConcluidos) ?></p>
+                    </article>
 
-            <!-- Gráficos de eventos -->
-            <canvas id="graficoEventosStatus"></canvas>
-            <canvas id="graficoEventosTipos"></canvas>
-            <canvas id="graficoEventosMes"></canvas>
+                    <article class="card-evento-status cancelado">
+                        <h4>Cancelados</h4>
+                        <p><?= htmlspecialchars($qtdEventosCancelados) ?></p>
+                    </article>
+                </div>
+
+                <canvas id="graficoEventosStatus"></canvas>
+            </section>
+
+            <section class="bloco-eventos">
+                <h3>Eventos por Tipo</h3>
+
+                <div class="cards-eventos-container">
+                    <article class="card-evento-tipo consulta">
+                        <h4>Consultas</h4>
+                        <p><?= htmlspecialchars($qtdEventosConsulta) ?></p>
+                    </article>
+
+                    <article class="card-evento-tipo vacinacao">
+                        <h4>Vacinações</h4>
+                        <p><?= htmlspecialchars($qtdEventosVacinacao) ?></p>
+                    </article>
+
+                    <article class="card-evento-tipo manutencao">
+                        <h4>Manutenções</h4>
+                        <p><?= htmlspecialchars($qtdEventosManutencao) ?></p>
+                    </article>
+
+                    <article class="card-evento-tipo transferencia">
+                        <h4>Transferências</h4>
+                        <p><?= htmlspecialchars($qtdEventosTransferencia) ?></p>
+                    </article>
+
+                    <article class="card-evento-tipo outro">
+                        <h4>Outros</h4>
+                        <p><?= htmlspecialchars($qtdEventosOutro) ?></p>
+                    </article>
+                </div>
+
+                <canvas id="graficoEventosTipos"></canvas>
+            </section>
+
+            <section class="bloco-eventos">
+                <h3>Eventos por Mês</h3>
+                <canvas id="graficoEventosMes"></canvas>
+            </section>
         </section>
 
         <!-- ============================================================
@@ -394,12 +442,23 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
             return evento.total;
         });
 
+        const coresTipos = {
+            'Consulta': getComputedStyle(document.documentElement).getPropertyValue('--tipo-consulta').trim() || '#4776E6',
+            'Vacinação': getComputedStyle(document.documentElement).getPropertyValue('--tipo-vacinacao').trim() || '#9B59D0',
+            'Manutenção': getComputedStyle(document.documentElement).getPropertyValue('--tipo-manutencao').trim() || '#E67E22',
+            'Transferência': getComputedStyle(document.documentElement).getPropertyValue('--tipo-transferencia').trim() || '#16A6A1',
+            'Outro': getComputedStyle(document.documentElement).getPropertyValue('--tipo-outro').trim() || '#64748B'
+        };
+
         new Chart(graficoTipos, {
             type: 'doughnut',
             data: {
                 labels: labelsTipos,
                 datasets: [{
-                    data: valoresTipos
+                    data: valoresTipos,
+                    backgroundColor: labelsTipos.map(function(tipo) {
+                        return coresTipos[tipo] || '#95A5A6';
+                    })
                 }]
             }
         });
