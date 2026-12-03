@@ -176,7 +176,8 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
         <section id="eventos">
             <h2>Situação dos Eventos</h2>
 
-            <section class="bloco-eventos">
+            <div class="eventos-grid">
+            <section class="bloco-eventos bloco-status">
                 <h3>Eventos por Status</h3>
 
                 <div class="eventos-status">
@@ -208,7 +209,7 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
                 </div>
             </section>
 
-            <section class="bloco-eventos">
+            <section class="bloco-eventos bloco-tipos">
                 <h3>Eventos por Tipo</h3>
 
                 <div class="cards-eventos-container">
@@ -238,12 +239,17 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
                     </article>
                 </div>
 
-                <canvas id="graficoEventosTipos"></canvas>
+                <div class="grafico-container grafico-tipos">
+                    <canvas id="graficoEventosTipos"></canvas>
+                </div>
             </section>
+            </div>
 
-            <section class="bloco-eventos">
+            <section class="bloco-eventos bloco-meses">
                 <h3>Eventos por Mês</h3>
-                <canvas id="graficoEventosMes"></canvas>
+                <div class="grafico-container grafico-meses">
+                    <canvas id="graficoEventosMes"></canvas>
+                </div>
             </section>
         </section>
 
@@ -251,22 +257,25 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
              SITUAÇÃO DA SAÚDE DOS ANIMAIS
         ============================================================= -->
 
-        <section>
+        <section class="bloco-dashboard bloco-saude">
             <h2>Saúde dos Animais</h2>
-
-            <article>
-                <h3>Animais Saudáveis</h3>
-                <p><?= htmlspecialchars($qtdAnimaisSaudaveis) ?></p>
-            </article>
-
-            <canvas id="graficoAnimaisSaude"></canvas>
+            <div class="saude-conteudo">
+                <article class="card-saude">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <h3>Animais Saudáveis</h3>
+                    <p><?= htmlspecialchars($qtdAnimaisSaudaveis) ?></p>
+                </article>
+                <div class="grafico-container grafico-saude">
+                    <canvas id="graficoAnimaisSaude"></canvas>
+                </div>
+            </div>
         </section>
 
         <!-- ============================================================
              ALERTAS IMPORTANTES
         ============================================================= -->
 
-        <section>
+        <section class="bloco-dashboard bloco-alertas">
             <h2>Alertas Importantes</h2>
 
             <?php if ($qtdEventosCancelados > 0): ?>
@@ -340,7 +349,7 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
         <!-- ============================================================
             PÓXIMOS EVENTOS
         ============================================================= -->
-        <section>
+        <section class="bloco-dashboard bloco-proximos">
             <h2>Próximos Eventos na Agenda</h2>
 
             <?php if (empty($proximosEventos)): ?>
@@ -349,7 +358,7 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
                 <?php foreach ($proximosEventos as $evento): ?>
                     <!-- Tratamento de data e horário de eventos -->
                     <?php $dataEvento = date('d/m/Y \à\s H:i', strtotime($evento['data_inicio'])); ?>
-                    <article>
+                    <article class="card-proximo-evento">
                         <div>
                             <span><?= htmlspecialchars($evento['tipo']) ?></span>
                             <h3>Título: <?= htmlspecialchars($evento['titulo']) ?></h3>
@@ -374,7 +383,7 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
              ACESSO RÁPIDO
         ============================================================= -->
 
-        <section>
+        <section class="bloco-dashboard bloco-acesso">
             <h2>Acesso Rápido</h2>
 
             <?php if (nivelMinimo(100)): ?>
@@ -439,14 +448,26 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
             return evento.total;
         });
 
+        const coresStatus = {
+            'Agendado': '#4776E6',
+            'Em andamento': '#E67E22',
+            'Concluído': '#27AE60',
+            'Cancelado': '#E84D8A'
+        };
+
         new Chart(graficoStatus, {
             type: 'doughnut',
             data: {
                 labels: labelsStatus,
                 datasets: [{
-                    data: valoresStatus
+                    data: valoresStatus,
+                    backgroundColor: labelsStatus.map(status => coresStatus[status] || '#95A5A6'),
+                    borderColor: '#FFFFFF',
+                    borderWidth: 3,
+                    hoverOffset: 8
                 }]
-            }
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
         });
 
         // Gráfico de eventos por tipo
@@ -475,11 +496,13 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
                 labels: labelsTipos,
                 datasets: [{
                     data: valoresTipos,
-                    backgroundColor: labelsTipos.map(function(tipo) {
-                        return coresTipos[tipo] || '#95A5A6';
-                    })
+                    backgroundColor: labelsTipos.map(function(tipo) { return coresTipos[tipo] || '#95A5A6'; }),
+                    borderColor: '#FFFFFF',
+                    borderWidth: 3,
+                    hoverOffset: 8
                 }]
-            }
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
         });
 
         // Gráfico de eventos por mês
@@ -500,9 +523,18 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
                 labels: labelsMes,
                 datasets: [{
                     label: 'Eventos',
-                    data: valoresMes
+                    data: valoresMes,
+                    borderColor: '#2E7D32',
+                    backgroundColor: 'rgba(46, 125, 50, 0.14)',
+                    pointBackgroundColor: '#2E7D32',
+                    pointBorderColor: '#FFFFFF',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    tension: 0.35,
+                    fill: true
                 }]
-            }
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
         });
 
         // ============================================================
@@ -526,9 +558,13 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
             data: {
                 labels: labelsSaude,
                 datasets: [{
-                    data: valoresSaude
+                    data: valoresSaude,
+                    backgroundColor: ['#27AE60', '#E67E22', '#E84D8A', '#4776E6', '#16A6A1'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 3
                 }]
-            }
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
         });
     </script>
 </body>
