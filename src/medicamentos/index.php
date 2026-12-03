@@ -76,7 +76,7 @@ $resultado = $stmt->get_result();
     <main>
         <section>
             <h1>Gerenciamento de Medicamentos</h1>
-            <a class="botao-cadastro" href="cadastrar_medicamento.php"><i class="fa-solid fa-plus"></i> Cadastrar medicamento</a>
+            <a class="botao-cadastro" href="cadastrar_medicamento.php">Cadastrar medicamento</a>
 
             <!-- ====================================
                  Filtros
