@@ -3,6 +3,17 @@
 require_once __DIR__ . '/../includes/funcoes.php';
 require_once __DIR__ . '/../includes/login_rate_limit.php';
 
+function redirecionarLoginComErro($mensagem)
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $_SESSION['feedback_login'] = ['tipo' => 'erro', 'mensagem' => $mensagem];
+    header('Location: login.php');
+    exit;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     http_response_code(405);
     exit('Requisição inválida.');
@@ -19,7 +30,7 @@ $emailNormalizado = function_exists('mb_strtolower')
 $chaveHmacConfigurada = getenv('WILKEEPER_LOGIN_RATE_LIMIT_KEY');
 if (!is_string($chaveHmacConfigurada) || !preg_match('/^[a-f0-9]{64}$/i', $chaveHmacConfigurada)) {
     http_response_code(500);
-    exit('Não foi possível processar o login.');
+    redirecionarLoginComErro('Não foi possível processar o login agora. Tente novamente.');
 }
 $chaveHmac = hex2bin($chaveHmacConfigurada);
 
@@ -98,20 +109,20 @@ try {
 } catch (Throwable $e) {
     error_log('Falha no fluxo de autenticação: ' . $e->getMessage());
     http_response_code(500);
-    exit('Não foi possível processar o login. Tente novamente.');
+    redirecionarLoginComErro('Não foi possível processar o login agora. Tente novamente.');
 }
 
 if ($resultadoLogin['bloqueado']) {
     http_response_code(429);
     header('Retry-After: ' . max(1, (int) $resultadoLogin['tempo_restante']));
-    exit('Não foi possível autenticar. Tente novamente mais tarde.');
+    redirecionarLoginComErro('Muitas tentativas de acesso. Aguarde alguns minutos e tente novamente.');
 }
 
 $user = $resultadoLogin['usuario'];
 
 if (!$user) {
     http_response_code(401);
-    exit('Email e/ou senha inválido(s).');
+    redirecionarLoginComErro('E-mail ou senha incorretos. Confira os dados e tente novamente.');
 }
 
 session_start();
