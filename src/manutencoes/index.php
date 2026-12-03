@@ -159,11 +159,11 @@ $result = $stmt->get_result();
                                     <?= htmlspecialchars($manutencao['funcionario_nome']) ?>
                                 </td>
 
-                                <td>
+                                <td data-campo="data_manutencao" data-valor="<?= htmlspecialchars(substr($manutencao['data_inicio'], 0, 10)) ?>">
                                     <?= htmlspecialchars($manutencao['data_inicio']) ?>
                                 </td>
 
-                                <td>
+                                <td data-campo="status">
                                     <?= htmlspecialchars($manutencao['evento_status']) ?>
                                 </td>
 
@@ -199,11 +199,7 @@ $result = $stmt->get_result();
                                             Ver evento
                                         </a>
 
-                                        <a href="editar_manutencao.php?id=<?= $manutencao['manutencao_id'] ?>">
-                                            Editar
-                                        </a>
-
-                                    <?php endif; ?>
+                                        <?php endif; ?>
 
                                 </td>
 
