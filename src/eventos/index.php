@@ -75,6 +75,7 @@ $result = $stmt->get_result();
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
     <link rel="stylesheet" href="../../assets/css/tabelas.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <?php include "../includes/fonte.php" ?>
 </head>
 <body>
@@ -166,8 +167,8 @@ $result = $stmt->get_result();
                                 <td data-campo="status"><?= htmlspecialchars($evento['status']) ?></td>
 
                                 <td>
-                                    <a href="mostrar_evento.php?id=<?= $evento['id'] ?>">Ver informações</a>
-                                    <a href="editar_evento.php?id=<?= $evento['id'] ?>">Editar</a>
+                                    <a href="mostrar_evento.php?id=<?= $evento['id'] ?>" class="acao-evento"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Ver informações</a>
+                                    <a href="editar_evento.php?id=<?= $evento['id'] ?>" class="acao-editar"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar</a>
                                 </td>
 
                             </tr>
