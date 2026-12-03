@@ -125,42 +125,42 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
             <h2>Resumo</h2>
 
             <div class="resumos-container">
-                <a href="#animais">
+                <a href="../animais/index.php">
                     <article class="card-animais">
                         <span><i class="fa-solid fa-paw"></i> <?= htmlspecialchars($qtdAnimais) ?></span>
                         <h3>Animais</h3>
                     </article>
                 </a>
 
-                <a href="#especies">
+                <a href="../especies/index.php">
                     <article class="card-especies">
                         <span><i class="fa-solid fa-shield-dog"></i> <?= htmlspecialchars($qtdEspecies) ?></span>
                         <h3>Espécies</h3>
                     </article>
                 </a>
 
-                <a href="#habitats">
+                <a href="../habitats/index.php">
                     <article class="card-habitats">
                         <span><i class="fa-solid fa-signs-post"></i> <?= htmlspecialchars($qtdHabitats) ?></span>
                         <h3>Habitats</h3>
                     </article>
                 </a>
 
-                <a href="#funcionarios">
+                <a href="../funcionarios/index.php">
                     <article class="card-funcionarios">
                         <span><i class="fa-solid fa-users"></i> <?= htmlspecialchars($qtdFuncionarios) ?></span>
                         <h3>Funcionários</h3>
                     </article>
                 </a>
 
-                <a href="#consultas">
+                <a href="../consultas/index.php">
                     <article class="card-consultas">
                         <span><i class="fa-solid fa-hospital"></i> <?= htmlspecialchars($qtdConsultas) ?></span>
                         <h3>Consultas</h3>
                     </article>
                 </a>
 
-                <a href="#eventos">
+                <a href="../eventos/index.php">
                     <article class="card-eventos">
                         <span><i class="fa-solid fa-calendar"></i> <?= htmlspecialchars($qtdEventos) ?></span>
                         <h3>Eventos</h3>
@@ -214,27 +214,27 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
 
                 <div class="cards-eventos-container">
                     <article class="card-evento-tipo consulta">
-                        <span><?= htmlspecialchars($qtdEventosConsulta) ?></span>
+                        <span><i class="fa-solid fa-stethoscope"></i> <?= htmlspecialchars($qtdEventosConsulta) ?></span>
                         <h4>Consultas</h4>
                     </article>
 
                     <article class="card-evento-tipo vacinacao">
-                        <span><?= htmlspecialchars($qtdEventosVacinacao) ?></span>
+                        <span><i class="fa-solid fa-syringe"></i> <?= htmlspecialchars($qtdEventosVacinacao) ?></span>
                         <h4>Vacinações</h4>
                     </article>
 
                     <article class="card-evento-tipo manutencao">
-                        <span><?= htmlspecialchars($qtdEventosManutencao) ?></span>
+                        <span><i class="fa-solid fa-screwdriver-wrench"></i> <?= htmlspecialchars($qtdEventosManutencao) ?></span>
                         <h4>Manutenções</h4>
                     </article>
 
                     <article class="card-evento-tipo transferencia">
-                        <span><?= htmlspecialchars($qtdEventosTransferencia) ?></span>
+                        <span><i class="fa-solid fa-arrow-right-arrow-left"></i> <?= htmlspecialchars($qtdEventosTransferencia) ?></span>
                         <h4>Transferências</h4>
                     </article>
 
                     <article class="card-evento-tipo outro">
-                        <span><?= htmlspecialchars($qtdEventosOutro) ?></span>
+                        <span><i class="fa-solid fa-calendar-check"></i> <?= htmlspecialchars($qtdEventosOutro) ?></span>
                         <h4>Outros</h4>
                     </article>
                 </div>
@@ -278,71 +278,87 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
         <section class="bloco-dashboard bloco-alertas">
             <h2>Alertas Importantes</h2>
 
-            <?php if ($qtdEventosCancelados > 0): ?>
-                <div>
-                    <article>
-                        <h3>Eventos Cancelados</h3>
-                        <p>Existem <?= htmlspecialchars($qtdEventosCancelados) ?> evento(s) cancelado(s).</p>
-                        <a href="../eventos/index.php">Ver Eventos</a>
+            <div class="alertas-grid">
+                <?php if ($qtdEventosCancelados > 0): ?>
+                    <article class="alerta-card alerta-atencao">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                        <div>
+                            <h3>Eventos Cancelados</h3>
+                            <p>Existem <?= htmlspecialchars($qtdEventosCancelados) ?> evento(s) cancelado(s).</p>
+                            <a href="../eventos/index.php">Ver Eventos <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
                     </article>
-                </div>
-            <?php else: ?>
-                <div>
-                    <p>Nenhum evento cancelado.</p>
-                </div>
-            <?php endif; ?>
-
-            <?php if ($qtdEventosHoje > 0): ?>
-                <div>
-                    <article>
-                        <h3>Eventos Hoje</h3>
-                        <p>Existem <?= htmlspecialchars($qtdEventosHoje) ?> evento(s) hoje.</p>
-                        <a href="../eventos/index.php">Ver Eventos</a>
+                <?php else: ?>
+                    <article class="alerta-card alerta-ok">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div><h3>Eventos Cancelados</h3><p>Nenhum evento cancelado.</p></div>
                     </article>
-                </div>
-            <?php else: ?>
-                <div>
-                    <p>Não há nenhum evento hoje.</p>
-                </div>
-            <?php endif; ?>
+                <?php endif; ?>
 
-            <?php if ($qtdConsultasHoje > 0): ?>
-                <div>
-                    <article>
-                        <h3>Consultas Hoje</h3>
-                        <p>Existem <?= htmlspecialchars($qtdConsultasHoje) ?> consulta(s) hoje.</p>
-                        <a href="../consultas/index.php">Ver Consultas</a>
+                <?php if ($qtdEventosHoje > 0): ?>
+                    <article class="alerta-card alerta-info">
+                        <i class="fa-solid fa-calendar-day"></i>
+                        <div>
+                            <h3>Eventos Hoje</h3>
+                            <p>Existem <?= htmlspecialchars($qtdEventosHoje) ?> evento(s) hoje.</p>
+                            <a href="../eventos/index.php">Ver Eventos <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
                     </article>
-                </div>
-            <?php else: ?>
-                <div>
-                    <p>Não há nenhuma consulta hoje.</p>
-                </div>
-            <?php endif; ?>
+                <?php else: ?>
+                    <article class="alerta-card alerta-ok">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <div><h3>Eventos Hoje</h3><p>Não há nenhum evento hoje.</p></div>
+                    </article>
+                <?php endif; ?>
 
-            <?php if ($qtdSemEstoque > 0): ?>
-                <div>
-                    <h3>Sem Estoque</h3>
-                    <p>Existem <?= htmlspecialchars($qtdSemEstoque) ?> medicamento(s) sem estoque.</p>
-                    <a href="../medicamentos/index.php">Ver Medicamentos</a>
-                </div>
-            <?php else: ?>
-                <div>
-                    <p>Não há nenhum medicamento sem estoque.</p>
-                </div>
-            <?php endif; ?>
+                <?php if ($qtdConsultasHoje > 0): ?>
+                    <article class="alerta-card alerta-info">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <div>
+                            <h3>Consultas Hoje</h3>
+                            <p>Existem <?= htmlspecialchars($qtdConsultasHoje) ?> consulta(s) hoje.</p>
+                            <a href="../consultas/index.php">Ver Consultas <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                <?php else: ?>
+                    <article class="alerta-card alerta-ok">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <div><h3>Consultas Hoje</h3><p>Não há nenhuma consulta hoje.</p></div>
+                    </article>
+                <?php endif; ?>
 
-            <?php if ($qtdEstoqueBaixo > 0): ?>
-                <div>
-                    <h3>Estoque Baixo</h3>
-                    <p>Existem <?= htmlspecialchars($qtdEstoqueBaixo) ?> medicamento(s) com estoque baixo.</p>
-                    <a href="../medicamentos/index.php">Ver Medicamentos</a>
-                </div>
-            <?php else: ?>
-                <div>
-                    <p>Não há nenhum medicamento com estoque baixo.</p>
-                </div>
-            <?php endif; ?>
+                <?php if ($qtdSemEstoque > 0): ?>
+                    <article class="alerta-card alerta-critico">
+                        <i class="fa-solid fa-box-open"></i>
+                        <div>
+                            <h3>Sem Estoque</h3>
+                            <p>Existem <?= htmlspecialchars($qtdSemEstoque) ?> medicamento(s) sem estoque.</p>
+                            <a href="../medicamentos/index.php">Ver Medicamentos <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                <?php else: ?>
+                    <article class="alerta-card alerta-ok">
+                        <i class="fa-solid fa-box"></i>
+                        <div><h3>Sem Estoque</h3><p>Não há nenhum medicamento sem estoque.</p></div>
+                    </article>
+                <?php endif; ?>
+
+                <?php if ($qtdEstoqueBaixo > 0): ?>
+                    <article class="alerta-card alerta-atencao">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <h3>Estoque Baixo</h3>
+                            <p>Existem <?= htmlspecialchars($qtdEstoqueBaixo) ?> medicamento(s) com estoque baixo.</p>
+                            <a href="../medicamentos/index.php">Ver Medicamentos <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                <?php else: ?>
+                    <article class="alerta-card alerta-ok">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <div><h3>Estoque Baixo</h3><p>Não há nenhum medicamento com estoque baixo.</p></div>
+                    </article>
+                <?php endif; ?>
+            </div>
         </section>
 
 
@@ -359,17 +375,17 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
                     <!-- Tratamento de data e horário de eventos -->
                     <?php $dataEvento = date('d/m/Y \à\s H:i', strtotime($evento['data_inicio'])); ?>
                     <article class="card-proximo-evento">
-                        <div>
-                            <span><?= htmlspecialchars($evento['tipo']) ?></span>
-                            <h3>Título: <?= htmlspecialchars($evento['titulo']) ?></h3>
+                        <div class="proximo-evento-principal">
+                            <span class="tipo-evento"><?= htmlspecialchars($evento['tipo']) ?></span>
+                            <h3><?= htmlspecialchars($evento['titulo']) ?></h3>
+                            <?php if (!empty($evento['animal_nome'])): ?>
+                                <p><i class="fa-solid fa-paw"></i> <?= htmlspecialchars($evento['animal_nome']) ?></p>
+                            <?php elseif (!empty($evento['habitat_nome'])): ?>
+                                <p><i class="fa-solid fa-leaf"></i> <?= htmlspecialchars($evento['habitat_nome']) ?></p>
+                            <?php endif; ?>
                         </div>
-                        <p><?= htmlspecialchars($dataEvento) ?></p>
-                        <?php if (!empty($evento['animal_nome'])): ?>
-                            <p>Animal: <?= htmlspecialchars($evento['animal_nome']) ?></p>
-                        <?php elseif (!empty($evento['habitat_nome'])): ?>
-                            <p>Habitat: <?= htmlspecialchars($evento['habitat_nome']) ?></p>
-                        <?php endif; ?>
-                        <span><?= $evento['status'] ?></span>
+                        <p class="data-proximo-evento"><i class="fa-regular fa-clock"></i> <?= htmlspecialchars($dataEvento) ?></p>
+                        <span class="status-proximo-evento"><?= htmlspecialchars($evento['status']) ?></span>
                     </article>
                 <?php endforeach; ?>
                 <div>
@@ -386,44 +402,42 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
         <section class="bloco-dashboard bloco-acesso">
             <h2>Acesso Rápido</h2>
 
-            <?php if (nivelMinimo(100)): ?>
-                <article>
-                    <h3>Administração</h3>
+            <div class="acessos-grid">
+                <?php if (nivelMinimo(100)): ?>
+                    <article class="acesso-card acesso-administracao">
+                        <h3><i class="fa-solid fa-gear"></i> Administração</h3>
+                        <a href="../funcionarios/index.php">Funcionários <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <a href="../instituicao/index.php">Configurações da Instituição <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </article>
+                <?php endif; ?>
 
-                    <a href="../funcionarios/index.php">Funcionários</a>
-                    <a href="../instituicao/index.php">Configurações da Instituição</a>
-                </article>
-            <?php endif; ?>
+                <?php if (nivelMinimo(60)): ?>
+                    <article class="acesso-card acesso-veterinaria">
+                        <h3><i class="fa-solid fa-stethoscope"></i> Veterinária</h3>
+                        <a href="../consultas/index.php">Consultas <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <a href="../vacinas/index.php">Vacinas <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <a href="../medicamentos/index.php">Medicamentos <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </article>
+                <?php endif; ?>
 
-            <?php if (nivelMinimo(60)): ?>
-                <article>
-                    <h3>Veterinária</h3>
+                <?php if (nivelMinimo(40)): ?>
+                    <article class="acesso-card acesso-manejo">
+                        <h3><i class="fa-solid fa-leaf"></i> Manejo</h3>
+                        <a href="../alimentacoes/index.php">Alimentação <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <a href="../habitats/index.php">Habitats <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <a href="../manutencoes/index.php">Manutenção de Habitats <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <a href="../especies/index.php">Espécies <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </article>
+                <?php endif; ?>
 
-                    <a href="../consultas/index.php">Consultas</a>
-                    <a href="../vacinas/index.php">Vacinas</a>
-                    <a href="../medicamentos/index.php">Medicamentos</a>
-                </article>
-            <?php endif; ?>
-
-            <?php if (nivelMinimo(40)): ?>
-                <article>
-                    <h3>Manejo</h3>
-
-                    <a href="../alimentacoes/index.php">Alimentação</a>
-                    <a href="../habitats/index.php">Habitats</a>
-                    <a href="../manutencoes/index.php">Manutenção de Habitats</a>
-                    <a href="../especies/index.php">Espécies</a>
-                </article>
-            <?php endif; ?>
-
-            <?php if (nivelMinimo(20)): ?>
-                <article>
-                    <h3>Operações</h3>
-
-                    <a href="../animais/index.php">Animais</a>
-                    <a href="../eventos/index.php">Eventos</a>
-                </article>
-            <?php endif; ?>
+                <?php if (nivelMinimo(20)): ?>
+                    <article class="acesso-card acesso-operacoes">
+                        <h3><i class="fa-solid fa-clipboard-list"></i> Operações</h3>
+                        <a href="../animais/index.php">Animais <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <a href="../eventos/index.php">Eventos <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </article>
+                <?php endif; ?>
+            </div>
         </section>
     </main>
 
