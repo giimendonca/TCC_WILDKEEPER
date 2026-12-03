@@ -78,40 +78,16 @@ if (!$evento) {
 
             <h1><?= htmlspecialchars($evento['titulo']) ?></h1>
 
-            <p>
-                <strong>Tipo:</strong>
-                <?= htmlspecialchars($evento['tipo']) ?>
-            </p>
-
-            <p>
-                <strong>Status:</strong>
-                <?= htmlspecialchars($evento['status']) ?>
-            </p>
-
-            <p>
-                <strong>Início:</strong>
-                <?= date("d/m/Y H:i", strtotime($evento['data_inicio'])) ?>
-            </p>
-
-            <p>
-                <strong>Fim:</strong>
-                <?= date("d/m/Y H:i", strtotime($evento['data_fim'])) ?>
-            </p>
-
-            <p>
-                <strong>Animal:</strong>
-                <?= $evento['animal_nome'] ? htmlspecialchars($evento['animal_nome']) : "Evento geral" ?>
-            </p>
-
-            <p>
-                <strong>Habitat:</strong>
-                <?= $evento['habitat_nome'] ? htmlspecialchars($evento['habitat_nome']) : "Evento geral" ?>
-            </p>
-
-            <p>
-                <strong>Funcionário responsável:</strong>
-                <?= htmlspecialchars($evento['funcionario_nome']) ?>
-            </p>
+            <article class="evento-informacoes">
+                <h2>Informações do evento</h2>
+                <p><strong>Tipo:</strong> <?= htmlspecialchars($evento['tipo']) ?></p>
+                <p><strong>Status:</strong> <?= htmlspecialchars($evento['status']) ?></p>
+                <p><strong>Início:</strong> <?= date("d/m/Y H:i", strtotime($evento['data_inicio'])) ?></p>
+                <p><strong>Fim:</strong> <?= date("d/m/Y H:i", strtotime($evento['data_fim'])) ?></p>
+                <p><strong>Animal:</strong> <?= $evento['animal_nome'] ? htmlspecialchars($evento['animal_nome']) : "Evento geral" ?></p>
+                <p><strong>Habitat:</strong> <?= $evento['habitat_nome'] ? htmlspecialchars($evento['habitat_nome']) : "Evento geral" ?></p>
+                <p><strong>Funcionário responsável:</strong> <?= htmlspecialchars($evento['funcionario_nome']) ?></p>
+            </article>
 
             <article>
 
