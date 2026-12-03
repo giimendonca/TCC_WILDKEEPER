@@ -172,7 +172,7 @@ $resultado = $stmt->get_result();
 
                                 <td>
                                     <a href="mostrar_medicamento.php?id=<?= $medicamento['id'] ?>">
-                                        Visualizar
+                                        Ver informações
                                     </a>
 
                                     <a href="editar_medicamento.php?id=<?= $medicamento['id'] ?>">
