@@ -178,7 +178,7 @@ $medicamentosDisponiveis = $resultMedicamentos->fetch_all(MYSQLI_ASSOC);
                     </div>
 
                     <button type="submit">Finalizar Consulta</button>
-                    <a href="index.php">Cancelar</a>
+                    <a href="index.php" class="formulario-cancelar"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancelar</a>
 
                 </form>
             </article>
