@@ -118,40 +118,53 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
             <h2>Resumo</h2>
 
             <div class="resumos-container">
-                <article>
-                    <span><i class="fa-solid fa-paw"></i>
-                    <?= htmlspecialchars($qtdAnimais) ?></span>
-                    <h3>Animais</h3>
-                </article>
+                <a href="#animais">
+                    <article class="card-animais">
+                        <span class="azul"><i class="fa-solid fa-paw"></i>
+                            <?= htmlspecialchars($qtdAnimais) ?></span>
+                        <h3>Animais</h3>
+                    </article>
+                </a>
 
-                <article>
-                    <span><i class="fa-solid fa-shield-dog"></i>
-                    <?= htmlspecialchars($qtdEspecies) ?></span>
-                    <h3>Espécies</h3>
-                </article>
 
-                <article>
-                    <span><i class="fa-solid fa-signs-post"></i> <?= htmlspecialchars($qtdHabitats) ?></span>
-                    <h3>Habitats</h3>
-                </article>
+                <a href="#especies">
+                    <article class="card-especies">
+                        <span class="verde"><i class="fa-solid fa-shield-dog"></i>
+                            <?= htmlspecialchars($qtdEspecies) ?></span>
+                        <h3>Espécies</h3>
+                    </article>
+                </a>
 
-                <article>
-                    <span><i class="fa-solid fa-users"></i>
-                    <?= htmlspecialchars($qtdFuncionarios) ?></span>
-                    <h3>Funcionários</h3>
-                </article>
+                <a href="#habitats">
+                    <article class="card-habitats">
+                        <span class="azul"><i class="fa-solid fa-signs-post"></i> <?= htmlspecialchars($qtdHabitats) ?></span>
+                        <h3>Habitats</h3>
+                    </article>
+                </a>
 
-                <article>
-                    <span><i class="fa-solid fa-hospital"></i>
-                    <?= htmlspecialchars($qtdConsultas) ?></span>
-                    <h3>Consultas</h3>
-                </article>
+                <a href="#funcionarios">
+                    <article class="card-funcionarios">
+                        <span class="verde"><i class="fa-solid fa-users"></i>
+                            <?= htmlspecialchars($qtdFuncionarios) ?></span>
+                        <h3>Funcionários</h3>
+                    </article>
+                </a>
 
-                <article>
-                    <span><i class="fa-solid fa-calendar"></i>
-                    <?= htmlspecialchars($qtdEventos) ?></span>
-                    <h3>Eventos</h3>
-                </article>
+                <a href="#consultas">
+                    <article class="card-consultas">
+                        <span class="azul"><i class="fa-solid fa-hospital"></i>
+                            <?= htmlspecialchars($qtdConsultas) ?></span>
+                        <h3>Consultas</h3>
+                    </article>
+                </a>
+
+                <a href="#eventos">
+                    <article class="card-eventos">
+                        <span class="verde"><i class="fa-solid fa-calendar"></i>
+                            <?= htmlspecialchars($qtdEventos) ?></span>
+                        <h3>Eventos</h3>
+                    </article>
+                </a>
         </section>
         </div>
 
@@ -159,32 +172,35 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
              SITUAÇÃO DOS EVENTOS
         ============================================================= -->
 
-        <section>
+        <section id="eventos">
             <h2>Situação dos Eventos</h2>
 
-            <article>
-                <h3>Agendados</h3>
-                <p><?= htmlspecialchars($qtdEventosAgendados) ?></p>
-            </article>
+            <div class="eventos-container">
+                <article class="card-agendados">
+                    <span><?= htmlspecialchars($qtdEventosAgendados) ?></span>
+                    <h3>Agendados</h3>
+                </article>
 
-            <article>
-                <h3>Em Andamento</h3>
-                <p><?= htmlspecialchars($qtdEventosAndamento) ?></p>
-            </article>
+                <article class="card-andamento">
+                    <span><?= htmlspecialchars($qtdEventosAndamento) ?></span>
+                    <h3>Em Andamento</h3>
+                </article>
 
-            <article>
-                <h3>Concluídos</h3>
-                <p><?= htmlspecialchars($qtdEventosConcluidos) ?></p>
-            </article>
+                <article class="card-concluidos">
+                    <span><?= htmlspecialchars($qtdEventosConcluidos) ?></span>
+                    <h3>Concluídos</h3>
+                </article>
 
-            <article>
-                <h3>Cancelados</h3>
-                <p><?= htmlspecialchars($qtdEventosCancelados) ?></p>
-            </article>
+                <article class="card-cancelados">
+                    <span><?= htmlspecialchars($qtdEventosCancelados) ?></span>
+                    <h3>Cancelados</h3>
+                </article>
+            </div>
 
             <!-- Gráficos de eventos -->
             <canvas id="graficoEventosStatus"></canvas>
             <canvas id="graficoEventosTipos"></canvas>
+            
             <canvas id="graficoEventosMes"></canvas>
         </section>
 

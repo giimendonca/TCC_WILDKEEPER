@@ -1,38 +1,152 @@
-/* HERO */
-#hero {
-    margin: 20px;
-    padding: 20px;
-    border-radius: 16px;
-    background-color: #81c7847e;
+:root {
+  /* Cores das categorias do dashboard */
+  --cor-animais: #27ae60;
+  --cor-especies: #e67e22;
+  --cor-habitats: #16a6a1;
+  --cor-funcionarios: #4776e6;
+  --cor-consultas: #9b59d0;
+  --cor-eventos: #e84d8a;
+
+  /* Status dos eventos */
+  --status-agendado: #4776e6;
+  --status-andamento: #e67e22;
+  --status-concluido: #27ae60;
+  --status-cancelado: #e84d8a;
 }
 
-#hero h1{
-    color: var(--azul);
-    font-size: clamp(2rem, 3vw, 48px);
+/* HERO */
+#hero {
+  margin: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: #81c7847e;
+}
+
+#hero h1 {
+  color: var(--azul);
+  font-size: clamp(2rem, 3vw, 48px);
 }
 
 /* RESUMO */
 #resumo {
-    padding: 20px;
+  padding: 20px;
 }
 
-#resumo h2{
-    font-size: clamp(1.75rem, 2.75vw, 38px);
-    color: var(--verde-principal);
+#resumo h2 {
+  font-size: clamp(2rem, 2.75vw, 40px);
+  color: var(--verde-principal);
 }
 
-.resumos-container{
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 16px;
+.resumos-container {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 30px;
 }
 
-.resumos-container article {
-    padding: 20px;
-    background-color: #81c7847e;
-    border-radius: 16px;
+.resumos-container article,
+.eventos-container article {
+  padding: 20px;
+  border-radius: 16px;
 }
 
-.resumos-container article span {
-    font-size: clamp(1);
+.resumos-container article span,
+.eventos-container article span {
+  font-size: clamp(2rem, 1.75vw, 38px);
+  font-weight: bolder;
+}
+
+/* animais */
+.card-animais {
+  background-color: #27ae5f4d;
+}
+.card-animais span {
+  color: var(--cor-animais);
+}
+
+/* especies */
+.card-especies {
+  background-color: #e67d2262;
+}
+.card-especies span {
+  color: var(--cor-especies);
+}
+
+/* habitats */
+.card-habitats {
+  background-color: #16a6a15d;
+}
+.card-habitats span {
+  color: var(--cor-habitats);
+}
+
+/* funcionarios */
+.card-funcionarios {
+  background-color: #4777e656;
+}
+.card-funcionarios span {
+  color: var(--cor-funcionarios);
+}
+
+/* consultas */
+.card-consultas {
+  background-color: #9b59d056;
+}
+.card-consultas span {
+  color: var(--cor-consultas);
+}
+
+/* eventos */
+.card-eventos {
+  background-color: #e84d8b54;
+}
+.card-eventos span {
+  color: var(--cor-eventos);
+}
+
+/* EVENTOS */
+#eventos {
+  padding: 20px;
+}
+
+#eventos h2 {
+  font-size: clamp(2rem, 2.75vw, 40px);
+  color: var(--cor-eventos);
+}
+
+.eventos-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+/* agendados */
+.card-agendados {
+  background-color: #4777e657;
+}
+.card-agendados span {
+    color: var(--status-agendado);
+}
+
+/* em andamento */
+.card-andamento {
+    background-color: #e67d2254;
+}
+.card-andamento span {
+    color: var(--status-andamento);
+}
+
+/* concluidos */
+.card-concluidos {
+    background-color: #27ae5f5b;
+}
+.card-concluidos span {
+    color: var(--status-concluido);
+}
+
+/* cancelados */
+.card-cancelados {
+    background-color: #e84d8b62;
+}
+.card-cancelados span {
+    color: var(--status-cancelado);
 }
