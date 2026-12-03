@@ -89,7 +89,7 @@ $result = $stmt->get_result();
             <p>Consulte, pesquise e acompanhe os eventos cadastrados na instituição.</p>
 
             <?php if (nivelMinimo(40)): ?>
-                <a href="cadastrar_evento.php">Cadastrar Evento</a>
+                <a class="botao-cadastro" href="cadastrar_evento.php"><i class="fa-solid fa-plus"></i> Cadastrar Evento</a>
             <?php endif; ?>
 
             <form action="index.php" method="get" data-filtros-tabela>
