@@ -79,7 +79,8 @@ if (!$medicamento) {
     <?php include "../includes/dashboard-header.php" ?>
 
     <main>
-        <section>
+        <section class="pagina-detalhe">
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
 
             <h1>Medicamento: <?= htmlspecialchars($medicamento['nome']) ?></h1>
 
@@ -103,8 +104,8 @@ if (!$medicamento) {
 
             </article>
 
-            <a href="editar_medicamento.php?id=<?= $medicamentoId ?>">Editar</a>
-            <a href="index.php">Voltar</a>
+            <a class="acao-editar" href="editar_medicamento.php?id=<?= $medicamentoId ?>"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar</a>
+            
 
         </section>
     </main>
