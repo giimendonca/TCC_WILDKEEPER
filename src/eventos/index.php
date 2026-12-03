@@ -147,7 +147,7 @@ $result = $stmt->get_result();
 
                                 <td data-campo="titulo"><?= htmlspecialchars($evento['titulo']) ?></td>
 
-                                <td><?= htmlspecialchars($evento['tipo']) ?></td>
+                                <td data-campo="tipo"><?= htmlspecialchars($evento['tipo']) ?></td>
 
                                 <td><?= date("d/m/Y H:i", strtotime($evento['data_inicio'])) ?></td>
 
@@ -163,7 +163,7 @@ $result = $stmt->get_result();
 
                                 <td><?= htmlspecialchars($evento['funcionario_nome']) ?></td>
 
-                                <td><?= htmlspecialchars($evento['status']) ?></td>
+                                <td data-campo="status"><?= htmlspecialchars($evento['status']) ?></td>
 
                                 <td>
                                     <a href="mostrar_evento.php?id=<?= $evento['id'] ?>">Ver informações</a>
