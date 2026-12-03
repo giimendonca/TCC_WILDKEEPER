@@ -167,23 +167,23 @@ $result = $stmt->get_result();
 
                                     <?php if (($vacina['evento_status'] == 'Agendado' || $vacina['evento_status'] == 'Em andamento') && !$vacina['vacina_id']): ?>
 
-                                        <a href="realizar_vacina.php?evento_id=<?= $vacina['evento_id'] ?>">
+                                        <a href="realizar_vacina.php?evento_id=<?= $vacina['evento_id'] ?>" class="acao-realizar"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 
                                             Realizar vacinação
                                         </a>
 
                                     <?php elseif ($vacina['vacina_id']): ?>
 
-                                        <a href="mostrar_vacina.php?id=<?= $vacina['vacina_id'] ?>">
+                                        <a href="mostrar_vacina.php?id=<?= $vacina['vacina_id'] ?>" class="acao-visualizar"><i class="fa-solid fa-eye" aria-hidden="true"></i> 
                                             Ver informações
                                         </a>
 
-                                        <a href="editar_vacina.php?id=<?= $vacina['vacina_id'] ?>">
+                                        <a href="editar_vacina.php?id=<?= $vacina['vacina_id'] ?>" class="acao-editar"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> 
                                             Editar
                                         </a>
 
                                     <?php else: ?>
 
-                                        <a href="../eventos/mostrar_evento.php?id=<?= $vacina['evento_id'] ?>">
+                                        <a href="../eventos/mostrar_evento.php?id=<?= $vacina['evento_id'] ?>" class="acao-evento"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 
                                             Ver evento
                                         </a>
 
