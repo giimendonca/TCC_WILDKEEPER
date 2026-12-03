@@ -860,3 +860,67 @@ main h3 {
 #hero h1 {
   color: #236b3a;
 }
+
+
+/* Botão de geração do relatório */
+.hero-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.botao-relatorio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 12px 18px;
+  border: 2px solid #236b3a;
+  border-radius: 10px;
+  background: #2e7d32;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(35, 107, 58, 0.16);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao-relatorio:hover {
+  background: #236b3a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(35, 107, 58, 0.22);
+}
+
+.botao-relatorio:focus-visible {
+  outline: 3px solid #1565c0;
+  outline-offset: 4px;
+}
+
+.botao-relatorio i {
+  font-size: 17px;
+}
+
+@media (max-width: 650px) {
+  .hero-conteudo {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .botao-relatorio {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao-relatorio {
+    transition: none;
+  }
+
+  .botao-relatorio:hover {
+    transform: none;
+  }
+}

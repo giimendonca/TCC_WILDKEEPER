@@ -113,8 +113,16 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
         ============================================================= -->
 
         <section id="hero">
-            <h1>Dashboard</h1>
-            <p>Olá, <?= htmlspecialchars($_SESSION['nome']) ?>! Bem-vindo(a) novamente ao WildKeeper.</p>
+            <div class="hero-conteudo">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Olá, <?= htmlspecialchars($_SESSION['nome']) ?>! Bem-vindo(a) novamente ao WildKeeper.</p>
+                </div>
+                <a href="gerar_relatorio.php" class="botao-relatorio">
+                    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                    <span>Gerar relatório PDF</span>
+                </a>
+            </div>
         </section>
 
         <!-- ============================================================
