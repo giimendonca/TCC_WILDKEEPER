@@ -105,7 +105,7 @@ $result = $stmt->get_result();
 
 
             <?php if (nivelMinimo(40)): ?>
-                <a class="botao-cadastro" href="../animais/cadastrar_animal.php"><i class="fa-solid fa-plus"></i> Cadastrar Animal</a>
+                <a class="botao-cadastro" href="../animais/cadastrar_animal.php">Cadastrar Animal</a>
             <?php endif; ?>
 
             <form action="index.php" method="get" data-filtros-tabela>
