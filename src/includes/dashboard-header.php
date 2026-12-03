@@ -59,50 +59,59 @@
 </header>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-    const header = document.querySelector(".header");
-    const botaoHamburguer = document.querySelector(".botao-hamburguer");
-    const navegacao = document.querySelector(".navegacao");
-    const menu = document.querySelector(".menu");
-    const botaoMenu = document.querySelector(".menu-botao");
+(() => {
+    const inicializarHeader = () => {
+        const header = document.querySelector(".header");
+        const botaoHamburguer = document.querySelector(".botao-hamburguer");
+        const navegacao = document.querySelector(".navegacao");
+        const menu = document.querySelector(".menu");
+        const botaoMenu = document.querySelector(".menu-botao");
 
-    if (!header || !botaoHamburguer || !navegacao) return;
+        if (!header || !botaoHamburguer || !navegacao) return;
 
-    const fecharNavegacao = () => {
-        header.classList.remove("navegacao-aberta");
-        botaoHamburguer.setAttribute("aria-expanded", "false");
-        botaoHamburguer.setAttribute("aria-label", "Abrir menu de navegação");
+        const fecharNavegacao = () => {
+            header.classList.remove("navegacao-aberta");
+            botaoHamburguer.setAttribute("aria-expanded", "false");
+            botaoHamburguer.setAttribute("aria-label", "Abrir menu de navegação");
+        };
+
+        botaoHamburguer.addEventListener("click", () => {
+            const aberto = !header.classList.contains("navegacao-aberta");
+            header.classList.toggle("navegacao-aberta", aberto);
+            botaoHamburguer.setAttribute("aria-expanded", String(aberto));
+            botaoHamburguer.setAttribute("aria-label", aberto ? "Fechar menu de navegação" : "Abrir menu de navegação");
+        });
+
+        if (menu && botaoMenu) {
+            botaoMenu.addEventListener("click", () => {
+                const aberto = !menu.classList.contains("menu-aberto");
+                menu.classList.toggle("menu-aberto", aberto);
+                botaoMenu.setAttribute("aria-expanded", String(aberto));
+            });
+        }
+
+        navegacao.querySelectorAll("a").forEach(link => link.addEventListener("click", fecharNavegacao));
+
+        document.addEventListener("keydown", evento => {
+            if (evento.key !== "Escape") return;
+            fecharNavegacao();
+            menu?.classList.remove("menu-aberto");
+            botaoMenu?.setAttribute("aria-expanded", "false");
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 768) {
+                fecharNavegacao();
+                menu?.classList.remove("menu-aberto");
+                botaoMenu?.setAttribute("aria-expanded", "false");
+            }
+        });
     };
 
-    botaoHamburguer.addEventListener("click", () => {
-        const aberto = header.classList.toggle("navegacao-aberta");
-        botaoHamburguer.setAttribute("aria-expanded", String(aberto));
-        botaoHamburguer.setAttribute("aria-label", aberto ? "Fechar menu de navegação" : "Abrir menu de navegação");
-    });
-
-    if (menu && botaoMenu) {
-        botaoMenu.addEventListener("click", () => {
-            const aberto = menu.classList.toggle("menu-aberto");
-            botaoMenu.setAttribute("aria-expanded", String(aberto));
-        });
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", inicializarHeader, { once: true });
+    } else {
+        inicializarHeader();
     }
-
-    navegacao.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", fecharNavegacao);
-    });
-
-    document.addEventListener("keydown", evento => {
-        if (evento.key === "Escape") {
-            fecharNavegacao();
-            if (menu && botaoMenu) {
-                menu.classList.remove("menu-aberto");
-                botaoMenu.setAttribute("aria-expanded", "false");
-            }
-        }
-    });
-
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 900) fecharNavegacao();
-    });
-});
+})();
 </script>
