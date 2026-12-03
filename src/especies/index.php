@@ -84,7 +84,7 @@ $result = $stmt->get_result();
     <main>
         <section>
             <h1>Gerenciamento de Espécies</h1>
-            <a class="botao-cadastro" href="../especies/cadastrar_especie.php"><i class="fa-solid fa-plus"></i> Cadastrar Espécie</a>
+            <a class="botao-cadastro" href="../especies/cadastrar_especie.php">Cadastrar Espécie</a>
 
             <form action="index.php" method="get" data-filtros-tabela>
                 <label for="nome">Nome</label>
