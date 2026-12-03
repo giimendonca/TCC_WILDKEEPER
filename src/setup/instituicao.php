@@ -1,4 +1,9 @@
-<?php require_once __DIR__ . '/../includes/csrf.php'; ?>
+<?php
+require_once __DIR__ . '/../includes/csrf.php';
+iniciarSessaoCsrf();
+$feedbackCadastro = $_SESSION['feedback_cadastro'] ?? null;
+unset($_SESSION['feedback_cadastro']);
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -14,6 +19,12 @@
     <?php include "../includes/header.php" ?>
     <main class="cadastro-instituicao">
         <section class="cadastro-card" id="formCadastro">
+            <?php if (is_array($feedbackCadastro) && !empty($feedbackCadastro['mensagem'])): ?>
+                <div class="alerta-formulario <?= ($feedbackCadastro['tipo'] ?? '') === 'sucesso' ? 'alerta-sucesso' : 'alerta-erro' ?>" role="alert">
+                    <i class="fa-solid <?= ($feedbackCadastro['tipo'] ?? '') === 'sucesso' ? 'fa-circle-check' : 'fa-circle-exclamation' ?>"></i>
+                    <span><?= htmlspecialchars($feedbackCadastro['mensagem'], ENT_QUOTES, 'UTF-8') ?></span>
+                </div>
+            <?php endif; ?>
             <div class="cadastro-intro">
                 <span class="cadastro-eyebrow"><i class="fa-solid fa-leaf"></i> WILKEEPER</span>
                 <h1>Cadastro da instituição</h1>
@@ -55,9 +66,9 @@
                             <input type="email" name="email_instituicao" id="email_instituicao" maxlength="100" placeholder="contato@instituicao.com.br" autocomplete="email" required>
                         </div>
                         <div class="campo campo-largo">
-                            <label for="website">Website <span>*</span></label>
-                            <input type="url" name="website" id="website" maxlength="255" placeholder="https://www.instituicao.com.br" required>
-                            <small>Informe o endereço completo, incluindo https://</small>
+                            <label for="website">Website <small>(opcional)</small></label>
+                            <input type="url" name="website" id="website" maxlength="255" placeholder="https://www.instituicao.com.br">
+                            <small>Se a instituição tiver um site, informe o endereço completo, incluindo https://</small>
                         </div>
                     </div>
                 </fieldset>
