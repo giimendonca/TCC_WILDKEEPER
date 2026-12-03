@@ -109,7 +109,7 @@ $resultado = $stmt->get_result();
                  Lista de medicamentos
             ==================================== -->
 
-            <a href="cadastrar_medicamento.php">Cadastrar medicamento</a>
+            <a class="botao-cadastro" href="cadastrar_medicamento.php"><i class="fa-solid fa-plus"></i> Cadastrar medicamento</a>
 
             <?php if ($resultado->num_rows > 0): ?>
 
