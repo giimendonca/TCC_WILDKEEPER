@@ -57,6 +57,7 @@ if (!$habitat) {
     <title>Editar Habitat | WildKeeper</title>
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <?php include "../includes/fonte.php" ?>
 </head>
 
@@ -64,6 +65,7 @@ if (!$habitat) {
     <?php include "../includes/dashboard-header.php" ?>
     <main>
         <section>
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
             <h1>Habitat: <?= htmlspecialchars($habitat['nome']) ?></h1>
 
             <form action="atualizar_habitat.php" method="post">
