@@ -84,6 +84,7 @@ $result = $stmt->get_result();
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
     <link rel="stylesheet" href="../../assets/css/tabelas.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <?php include "../includes/fonte.php" ?>
 </head>
@@ -179,23 +180,23 @@ $result = $stmt->get_result();
 
                                     <?php if (($manutencao['evento_status'] == 'Agendado' || $manutencao['evento_status'] == 'Em andamento') && !$manutencao['manutencao_id']): ?>
 
-                                        <a href="realizar_manutencao.php?evento_id=<?= $manutencao['evento_id'] ?>">
+                                        <a href="realizar_manutencao.php?evento_id=<?= $manutencao['evento_id'] ?>" class="acao-realizar"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 
                                             Realizar manutenção
                                         </a>
 
                                     <?php elseif ($manutencao['manutencao_id']): ?>
 
-                                        <a href="mostrar_manutencao.php?id=<?= $manutencao['manutencao_id'] ?>">
+                                        <a href="mostrar_manutencao.php?id=<?= $manutencao['manutencao_id'] ?>" class="acao-visualizar"><i class="fa-solid fa-eye" aria-hidden="true"></i> 
                                             Ver informações
                                         </a>
 
-                                        <a href="editar_manutencao.php?id=<?= $manutencao['manutencao_id'] ?>">
+                                        <a href="editar_manutencao.php?id=<?= $manutencao['manutencao_id'] ?>" class="acao-editar"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> 
                                             Editar
                                         </a>
 
                                     <?php else: ?>
 
-                                        <a href="../eventos/mostrar_evento.php?id=<?= $manutencao['evento_id'] ?>">
+                                        <a href="../eventos/mostrar_evento.php?id=<?= $manutencao['evento_id'] ?>" class="acao-evento"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 
                                             Ver evento
                                         </a>
 
