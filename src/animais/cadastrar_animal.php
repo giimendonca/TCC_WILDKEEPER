@@ -43,6 +43,7 @@ $habitats = $stmt->get_result();
     <?php include "../includes/dashboard-header.php" ?>
     <main>
         <section>
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
             <h1>Novo Animal</h1>
 
             <form action="salvar_animal.php" method="post" enctype="multipart/form-data">
