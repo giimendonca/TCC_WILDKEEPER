@@ -92,8 +92,8 @@ $result = $stmt->get_result();
                     
                 </select>
 
-                <button type="submit">Pesquisar</button>
-                <button type="button" data-limpar-filtros>Limpar filtros</button>
+                <button type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Pesquisar</button>
+                <button type="button" data-limpar-filtros><i class="fa-solid fa-eraser" aria-hidden="true"></i> Limpar filtros</button>
             </form>
 
             <table border="1" id="tabela">
@@ -116,7 +116,7 @@ $result = $stmt->get_result();
                                 <td data-campo="capacidade" data-valor="<?= htmlspecialchars($habitat['capacidade']) ?>"><?= htmlspecialchars($habitat['capacidade']) ?></td>
                                 <td data-campo="status"><?= htmlspecialchars($habitat['status']) ?></td>
 
-                                <td><a href="mostrar_habitat.php?id=<?= $habitat['id'] ?>" class="acao-visualizar acao-visualizar"><i class="fa-solid fa-eye" aria-hidden="true"></i> <i class="fa-solid fa-eye" aria-hidden="true"></i> Ver informações</a> <a href="editar_habitat.php?id=<?= $habitat['id'] ?>" class="acao-editar acao-editar"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar</a></td>
+                                <td><a href="mostrar_habitat.php?id=<?= $habitat['id'] ?>" class="acao-visualizar"><i class="fa-solid fa-eye" aria-hidden="true"></i> Ver informações</a> <a href="editar_habitat.php?id=<?= $habitat['id'] ?>" class="acao-editar"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar</a></td>
                             </tr>
                         <?php endwhile; ?>
 
