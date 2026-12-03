@@ -126,9 +126,7 @@ if (!$vacina) {
 
                     <button type="submit">Salvar alterações</button>
 
-                    <a href="mostrar_vacina.php?id=<?= htmlspecialchars($vacina['id']) ?>">
-                        Cancelar
-                    </a>
+                    <a href="mostrar_vacina.php?id=<?= htmlspecialchars($vacina['id']) ?>" class="formulario-cancelar"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancelar</a>
 
                 </form>
 
