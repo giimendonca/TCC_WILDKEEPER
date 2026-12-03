@@ -126,3 +126,18 @@
 @media (prefers-reduced-motion: reduce) {
     .etapa-indicador span, .progresso-linha span, .campo input, .campo select, .botao-voltar, .botao-proximo, .botao-cadastrar { transition: none; }
 }
+
+.alerta-formulario {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  margin: 0 0 22px;
+  border: 1px solid;
+  border-radius: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.alerta-formulario i { margin-top: 3px; }
+.alerta-sucesso { color: #1b5e20; background: #e8f5e9; border-color: #81c784; }
+.alerta-erro { color: #9f2424; background: #ffebee; border-color: #ef9a9a; }
