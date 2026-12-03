@@ -56,27 +56,6 @@ $params = [
 
 $types = "i";
 
-// Filtro do título
-if ($tituloFiltrado != "") {
-    $sql .= " AND eventos.titulo LIKE ?";
-    $params[] = "%$tituloFiltrado%";
-    $types .= "s";
-}
-
-// Filtro do tipo
-if ($tipoFiltrado != "") {
-    $sql .= " AND eventos.tipo = ?";
-    $params[] = $tipoFiltrado;
-    $types .= "s";
-}
-
-// Filtro do status
-if ($statusFiltrado != "") {
-    $sql .= " AND eventos.status = ?";
-    $params[] = $statusFiltrado;
-    $types .= "s";
-}
-
 $sql .= " ORDER BY eventos.data_inicio DESC";
 
 $stmt = $conexao->prepare($sql);
@@ -113,7 +92,7 @@ $result = $stmt->get_result();
                 <a href="cadastrar_evento.php">Cadastrar Evento</a>
             <?php endif; ?>
 
-            <form action="index.php" method="get">
+            <form action="index.php" method="get" data-filtros-tabela>
 
                 <label for="titulo">Título</label>
                 <input type="text" data-pesquisa="titulo" data-campos="titulo" name="titulo" id="titulo" placeholder="Encontrar pelo título" value="<?= htmlspecialchars($tituloFiltrado) ?>">
@@ -138,6 +117,7 @@ $result = $stmt->get_result();
                 </select>
 
                 <button type="submit">Pesquisar</button>
+                <button type="button" data-limpar-filtros>Limpar filtros</button>
 
             </form>
 
