@@ -35,6 +35,7 @@ $ultimoAnimal = ultimoInsert($conexao, 'nome', 'animais', $_SESSION['instituicao
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,8 +43,10 @@ $ultimoAnimal = ultimoInsert($conexao, 'nome', 'animais', $_SESSION['instituicao
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
     <link rel="stylesheet" href="../../assets/css/instituicao/instituicao.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <?php include "../includes/fonte.php" ?>
 </head>
+
 <body>
     <?php include "../includes/dashboard-header.php" ?>
 
@@ -73,15 +76,24 @@ $ultimoAnimal = ultimoInsert($conexao, 'nome', 'animais', $_SESSION['instituicao
             <div class="dados-instituicao-grid">
                 <article class="dado-instituicao">
                     <span class="dado-icone"><i class="fa-solid fa-fingerprint"></i></span>
-                    <div><h3>CNPJ</h3><p><?= htmlspecialchars($instituicao['cnpj'] ?? 'Não informado') ?></p></div>
+                    <div>
+                        <h3>CNPJ</h3>
+                        <p><?= htmlspecialchars($instituicao['cnpj'] ?? 'Não informado') ?></p>
+                    </div>
                 </article>
                 <article class="dado-instituicao">
                     <span class="dado-icone"><i class="fa-solid fa-envelope"></i></span>
-                    <div><h3>E-mail</h3><p><?= htmlspecialchars($instituicao['email'] ?? 'Não informado') ?></p></div>
+                    <div>
+                        <h3>E-mail</h3>
+                        <p><?= htmlspecialchars($instituicao['email'] ?? 'Não informado') ?></p>
+                    </div>
                 </article>
                 <article class="dado-instituicao">
                     <span class="dado-icone"><i class="fa-solid fa-phone"></i></span>
-                    <div><h3>Telefone</h3><p><?= htmlspecialchars($instituicao['telefone'] ?? 'Não informado') ?></p></div>
+                    <div>
+                        <h3>Telefone</h3>
+                        <p><?= htmlspecialchars($instituicao['telefone'] ?? 'Não informado') ?></p>
+                    </div>
                 </article>
                 <article class="dado-instituicao">
                     <span class="dado-icone"><i class="fa-solid fa-globe"></i></span>
@@ -134,7 +146,12 @@ $ultimoAnimal = ultimoInsert($conexao, 'nome', 'animais', $_SESSION['instituicao
 
             <div class="graficos-equipe-grid">
                 <article class="grafico-instituicao-card">
-                    <div class="grafico-card-cabecalho"><div><h3>Funcionários por status</h3><p>Distribuição conforme a situação cadastral.</p></div><i class="fa-solid fa-chart-pie"></i></div>
+                    <div class="grafico-card-cabecalho">
+                        <div>
+                            <h3>Funcionários por status</h3>
+                            <p>Distribuição conforme a situação cadastral.</p>
+                        </div><i class="fa-solid fa-chart-pie"></i>
+                    </div>
                     <?php if (!empty($qtdFuncionariosStatus)): ?>
                         <div class="grafico-instituicao-area"><canvas id="graficoFuncionariosStatus" aria-label="Gráfico de funcionários por status" role="img"></canvas></div>
                     <?php else: ?>
@@ -142,7 +159,12 @@ $ultimoAnimal = ultimoInsert($conexao, 'nome', 'animais', $_SESSION['instituicao
                     <?php endif; ?>
                 </article>
                 <article class="grafico-instituicao-card">
-                    <div class="grafico-card-cabecalho"><div><h3>Funcionários por cargo</h3><p>Distribuição dos cargos na instituição.</p></div><i class="fa-solid fa-chart-column"></i></div>
+                    <div class="grafico-card-cabecalho">
+                        <div>
+                            <h3>Funcionários por cargo</h3>
+                            <p>Distribuição dos cargos na instituição.</p>
+                        </div><i class="fa-solid fa-chart-column"></i>
+                    </div>
                     <?php if (!empty($qtdFuncionariosCargo)): ?>
                         <div class="grafico-instituicao-area"><canvas id="graficoFuncionariosCargos" aria-label="Gráfico de funcionários por cargo" role="img"></canvas></div>
                     <?php else: ?>
@@ -163,11 +185,36 @@ $ultimoAnimal = ultimoInsert($conexao, 'nome', 'animais', $_SESSION['instituicao
             </div>
 
             <div class="resumo-instituicao-grid">
-                <article class="resumo-instituicao-card resumo-animais"><span class="resumo-icone"><i class="fa-solid fa-paw"></i></span><div><strong><?= number_format((int) $qtdAnimais, 0, ',', '.') ?></strong><h3>Animais</h3><p>Registros cadastrados</p></div></article>
-                <article class="resumo-instituicao-card resumo-habitats"><span class="resumo-icone"><i class="fa-solid fa-tree"></i></span><div><strong><?= number_format((int) $qtdHabitats, 0, ',', '.') ?></strong><h3>Habitats</h3><p>Ambientes registrados</p></div></article>
-                <article class="resumo-instituicao-card resumo-consultas"><span class="resumo-icone"><i class="fa-solid fa-stethoscope"></i></span><div><strong><?= number_format((int) $qtdConsultas, 0, ',', '.') ?></strong><h3>Consultas</h3><p>Consultas registradas</p></div></article>
-                <article class="resumo-instituicao-card resumo-eventos"><span class="resumo-icone"><i class="fa-solid fa-calendar-days"></i></span><div><strong><?= number_format((int) $qtdEventos, 0, ',', '.') ?></strong><h3>Eventos</h3><p>Eventos cadastrados</p></div></article>
-                <article class="resumo-instituicao-card resumo-medicamentos"><span class="resumo-icone"><i class="fa-solid fa-capsules"></i></span><div><strong><?= number_format((int) $qtdMedicamentos, 0, ',', '.') ?></strong><h3>Medicamentos</h3><p>Itens cadastrados</p></div></article>
+                <article class="resumo-instituicao-card resumo-animais"><span class="resumo-icone"><i class="fa-solid fa-paw"></i></span>
+                    <div><strong><?= number_format((int) $qtdAnimais, 0, ',', '.') ?></strong>
+                        <h3>Animais</h3>
+                        <p>Registros cadastrados</p>
+                    </div>
+                </article>
+                <article class="resumo-instituicao-card resumo-habitats"><span class="resumo-icone"><i class="fa-solid fa-tree"></i></span>
+                    <div><strong><?= number_format((int) $qtdHabitats, 0, ',', '.') ?></strong>
+                        <h3>Habitats</h3>
+                        <p>Ambientes registrados</p>
+                    </div>
+                </article>
+                <article class="resumo-instituicao-card resumo-consultas"><span class="resumo-icone"><i class="fa-solid fa-stethoscope"></i></span>
+                    <div><strong><?= number_format((int) $qtdConsultas, 0, ',', '.') ?></strong>
+                        <h3>Consultas</h3>
+                        <p>Consultas registradas</p>
+                    </div>
+                </article>
+                <article class="resumo-instituicao-card resumo-eventos"><span class="resumo-icone"><i class="fa-solid fa-calendar-days"></i></span>
+                    <div><strong><?= number_format((int) $qtdEventos, 0, ',', '.') ?></strong>
+                        <h3>Eventos</h3>
+                        <p>Eventos cadastrados</p>
+                    </div>
+                </article>
+                <article class="resumo-instituicao-card resumo-medicamentos"><span class="resumo-icone"><i class="fa-solid fa-capsules"></i></span>
+                    <div><strong><?= number_format((int) $qtdMedicamentos, 0, ',', '.') ?></strong>
+                        <h3>Medicamentos</h3>
+                        <p>Itens cadastrados</p>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -183,21 +230,51 @@ $ultimoAnimal = ultimoInsert($conexao, 'nome', 'animais', $_SESSION['instituicao
 
             <div class="linha-do-tempo-registros">
                 <?php if (!empty($ultimoFuncionario)): ?>
-                    <article class="registro-recente"><span class="registro-icone registro-funcionario"><i class="fa-solid fa-user-plus"></i></span><div><span class="registro-categoria">FUNCIONÁRIO</span><h3><?= htmlspecialchars($ultimoFuncionario['nome']) ?></h3><p>Funcionário cadastrado mais recentemente</p></div></article>
+                    <article class="registro-recente"><span class="registro-icone registro-funcionario"><i class="fa-solid fa-user-plus"></i></span>
+                        <div><span class="registro-categoria">FUNCIONÁRIO</span>
+                            <h3><?= htmlspecialchars($ultimoFuncionario['nome']) ?></h3>
+                            <p>Funcionário cadastrado mais recentemente</p>
+                        </div>
+                    </article>
                 <?php else: ?>
-                    <article class="registro-recente"><span class="registro-icone registro-funcionario"><i class="fa-solid fa-user-plus"></i></span><div><span class="registro-categoria">FUNCIONÁRIO</span><h3>Nenhum registro</h3><p>Ainda não há funcionários cadastrados.</p></div></article>
+                    <article class="registro-recente"><span class="registro-icone registro-funcionario"><i class="fa-solid fa-user-plus"></i></span>
+                        <div><span class="registro-categoria">FUNCIONÁRIO</span>
+                            <h3>Nenhum registro</h3>
+                            <p>Ainda não há funcionários cadastrados.</p>
+                        </div>
+                    </article>
                 <?php endif; ?>
 
                 <?php if (!empty($ultimoEvento)): ?>
-                    <article class="registro-recente"><span class="registro-icone registro-evento"><i class="fa-solid fa-calendar-check"></i></span><div><span class="registro-categoria">EVENTO</span><h3><?= htmlspecialchars($ultimoEvento['titulo']) ?></h3><p>Evento cadastrado mais recentemente</p></div></article>
+                    <article class="registro-recente"><span class="registro-icone registro-evento"><i class="fa-solid fa-calendar-check"></i></span>
+                        <div><span class="registro-categoria">EVENTO</span>
+                            <h3><?= htmlspecialchars($ultimoEvento['titulo']) ?></h3>
+                            <p>Evento cadastrado mais recentemente</p>
+                        </div>
+                    </article>
                 <?php else: ?>
-                    <article class="registro-recente"><span class="registro-icone registro-evento"><i class="fa-solid fa-calendar-check"></i></span><div><span class="registro-categoria">EVENTO</span><h3>Nenhum registro</h3><p>Ainda não há eventos cadastrados.</p></div></article>
+                    <article class="registro-recente"><span class="registro-icone registro-evento"><i class="fa-solid fa-calendar-check"></i></span>
+                        <div><span class="registro-categoria">EVENTO</span>
+                            <h3>Nenhum registro</h3>
+                            <p>Ainda não há eventos cadastrados.</p>
+                        </div>
+                    </article>
                 <?php endif; ?>
 
                 <?php if (!empty($ultimoAnimal)): ?>
-                    <article class="registro-recente"><span class="registro-icone registro-animal"><i class="fa-solid fa-paw"></i></span><div><span class="registro-categoria">ANIMAL</span><h3><?= htmlspecialchars($ultimoAnimal['nome']) ?></h3><p>Animal cadastrado mais recentemente</p></div></article>
+                    <article class="registro-recente"><span class="registro-icone registro-animal"><i class="fa-solid fa-paw"></i></span>
+                        <div><span class="registro-categoria">ANIMAL</span>
+                            <h3><?= htmlspecialchars($ultimoAnimal['nome']) ?></h3>
+                            <p>Animal cadastrado mais recentemente</p>
+                        </div>
+                    </article>
                 <?php else: ?>
-                    <article class="registro-recente"><span class="registro-icone registro-animal"><i class="fa-solid fa-paw"></i></span><div><span class="registro-categoria">ANIMAL</span><h3>Nenhum registro</h3><p>Ainda não há animais cadastrados.</p></div></article>
+                    <article class="registro-recente"><span class="registro-icone registro-animal"><i class="fa-solid fa-paw"></i></span>
+                        <div><span class="registro-categoria">ANIMAL</span>
+                            <h3>Nenhum registro</h3>
+                            <p>Ainda não há animais cadastrados.</p>
+                        </div>
+                    </article>
                 <?php endif; ?>
             </div>
         </section>
@@ -213,8 +290,29 @@ $ultimoAnimal = ultimoInsert($conexao, 'nome', 'animais', $_SESSION['instituicao
             maintainAspectRatio: false,
             cutout: '66%',
             plugins: {
-                legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', padding: 18, color: '#52615A', font: { family: 'Poppins', size: 11 } } },
-                tooltip: { backgroundColor: '#263238', padding: 12, titleFont: { family: 'Poppins' }, bodyFont: { family: 'Poppins' } }
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        padding: 18,
+                        color: '#52615A',
+                        font: {
+                            family: 'Poppins',
+                            size: 11
+                        }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: '#263238',
+                    padding: 12,
+                    titleFont: {
+                        family: 'Poppins'
+                    },
+                    bodyFont: {
+                        family: 'Poppins'
+                    }
+                }
             }
         };
 
@@ -223,7 +321,16 @@ $ultimoAnimal = ultimoInsert($conexao, 'nome', 'animais', $_SESSION['instituicao
         if (canvasStatus && dadosStatus.length) {
             new Chart(canvasStatus, {
                 type: 'doughnut',
-                data: { labels: dadosStatus.map(item => item.status), datasets: [{ data: dadosStatus.map(item => Number(item.total)), backgroundColor: coresGraficos, borderColor: '#FFFFFF', borderWidth: 4, hoverOffset: 7 }] },
+                data: {
+                    labels: dadosStatus.map(item => item.status),
+                    datasets: [{
+                        data: dadosStatus.map(item => Number(item.total)),
+                        backgroundColor: coresGraficos,
+                        borderColor: '#FFFFFF',
+                        borderWidth: 4,
+                        hoverOffset: 7
+                    }]
+                },
                 options: opcoesRosca
             });
         }
@@ -233,10 +340,20 @@ $ultimoAnimal = ultimoInsert($conexao, 'nome', 'animais', $_SESSION['instituicao
         if (canvasCargos && dadosCargos.length) {
             new Chart(canvasCargos, {
                 type: 'doughnut',
-                data: { labels: dadosCargos.map(item => item.nome), datasets: [{ data: dadosCargos.map(item => Number(item.total)), backgroundColor: coresGraficos, borderColor: '#FFFFFF', borderWidth: 4, hoverOffset: 7 }] },
+                data: {
+                    labels: dadosCargos.map(item => item.nome),
+                    datasets: [{
+                        data: dadosCargos.map(item => Number(item.total)),
+                        backgroundColor: coresGraficos,
+                        borderColor: '#FFFFFF',
+                        borderWidth: 4,
+                        hoverOffset: 7
+                    }]
+                },
                 options: opcoesRosca
             });
         }
     </script>
 </body>
+
 </html>
