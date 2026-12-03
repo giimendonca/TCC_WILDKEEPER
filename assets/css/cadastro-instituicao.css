@@ -1,0 +1,128 @@
+/* Cadastro inicial da instituição */
+.cadastro-instituicao {
+    width: 100%;
+    padding: 54px 20px 72px;
+    background: linear-gradient(180deg, #f3f8f3 0%, #ffffff 420px);
+}
+.cadastro-card {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 52px);
+    background: var(--branco);
+    border: 1px solid #e2ebe3;
+    border-radius: 22px;
+    box-shadow: 0 18px 55px rgba(38, 50, 56, 0.09);
+}
+.cadastro-intro { text-align: center; margin-bottom: 34px; }
+.cadastro-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--verde-principal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.cadastro-intro h1 { color: #1e5426; font-size: clamp(25px, 4vw, 34px); line-height: 1.2; margin-bottom: 10px; }
+.cadastro-intro p { max-width: 590px; margin: 0 auto; color: #64736a; font-size: 14px; line-height: 1.7; }
+.etapas-progresso { display: flex; align-items: center; max-width: 650px; margin: 0 auto 42px; }
+.etapa-indicador { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 82px; color: #89958d; }
+.etapa-indicador span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid #dce5dd;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+.etapa-indicador small { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.etapa-indicador.ativa, .etapa-indicador.concluida { color: var(--verde-principal); }
+.etapa-indicador.ativa span, .etapa-indicador.concluida span { border-color: var(--verde-principal); background: var(--verde-principal); color: #fff; }
+.progresso-linha { height: 2px; flex: 1; margin: 0 8px 22px; background: #e3ebe4; }
+.progresso-linha span { display: block; width: 0; height: 100%; background: var(--verde-principal); transition: width .25s ease; }
+.form-etapa { min-width: 0; padding: 0; border: 0; }
+.form-etapa[hidden] { display: none !important; }
+.etapa-cabecalho { margin-bottom: 26px; }
+.etapa-numero { color: var(--verde-principal); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; }
+.etapa-cabecalho h2 { margin: 7px 0 6px; color: #263b2b; font-size: 23px; }
+.etapa-cabecalho p { color: #718078; font-size: 13px; line-height: 1.6; }
+.campos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; }
+.campo { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
+.campo-largo { grid-column: 1 / -1; }
+.campo label { color: #34443a; font-size: 13px; font-weight: 600; }
+.campo label span { color: #d32f2f; }
+.campo input, .campo select {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid #d8e2da;
+    border-radius: 9px;
+    outline: none;
+    background: #fbfdfb;
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.campo input::placeholder { color: #a0aaa3; }
+.campo input:focus, .campo select:focus { border-color: var(--verde-principal); background: #fff; box-shadow: 0 0 0 3px rgba(46, 125, 50, .12); }
+.campo input.invalido, .campo select.invalido { border-color: #d32f2f; }
+.campo small { color: #78867d; font-size: 11px; line-height: 1.5; }
+.busca-cep { display: grid; grid-template-columns: minmax(180px, .75fr) 1.25fr; align-items: end; gap: 18px; margin-bottom: 22px; padding: 18px; border: 1px solid #dcebdd; border-radius: 12px; background: #f5faf5; }
+.mensagem-cep { min-height: 42px; display: flex; align-items: center; color: #64736a; font-size: 12px; line-height: 1.5; }
+.mensagem-cep.carregando { color: #1565c0; }
+.mensagem-cep.sucesso { color: #2e7d32; }
+.mensagem-cep.erro { color: #c62828; }
+.mensagem-senha { color: #c62828 !important; }
+.aceite-container { display: flex; align-items: flex-start; gap: 11px; margin-top: 25px; padding: 15px; border: 1px solid #e1e9e2; border-radius: 10px; background: #f8fbf8; color: #4d5b52; font-size: 12px; line-height: 1.6; cursor: pointer; }
+.aceite-container input { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 1px; accent-color: var(--verde-principal); }
+.navegacao-etapas { display: flex; align-items: center; gap: 12px; margin-top: 34px; padding-top: 22px; border-top: 1px solid #edf1ed; }
+.etapas-ajuda { flex: 1; color: #89948c; font-size: 11px; }
+.etapas-ajuda strong { color: #d32f2f; }
+.botao-voltar, .botao-proximo, .botao-cadastrar {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.botao-voltar { border-color: #dce5dd; background: #fff; color: #536158; }
+.botao-proximo, .botao-cadastrar { background: var(--verde-principal); color: #fff; box-shadow: 0 5px 13px rgba(46, 125, 50, .18); }
+.botao-proximo:hover, .botao-cadastrar:hover { background: #256b2a; transform: translateY(-1px); }
+.botao-voltar:hover { background: #f3f7f3; }
+.botao-voltar[hidden], .botao-proximo[hidden], .botao-cadastrar[hidden] { display: none !important; }
+.botao-voltar:focus-visible, .botao-proximo:focus-visible, .botao-cadastrar:focus-visible { outline: 3px solid rgba(21, 101, 192, .35); outline-offset: 3px; }
+.cadastro-seguranca { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; color: #8a968e; font-size: 11px; text-align: center; }
+.cadastro-seguranca i { color: var(--verde-principal); }
+@media (max-width: 600px) {
+    .cadastro-instituicao { padding: 28px 12px 42px; }
+    .cadastro-card { padding: 25px 18px; border-radius: 16px; }
+    .etapas-progresso { margin-bottom: 32px; }
+    .etapa-indicador { min-width: 65px; }
+    .etapa-indicador small { font-size: 10px; }
+    .etapa-indicador span { width: 32px; height: 32px; }
+    .progresso-linha { margin-right: 4px; margin-left: 4px; }
+    .campos-grid { grid-template-columns: 1fr; gap: 17px; }
+    .campo-largo { grid-column: auto; }
+    .busca-cep { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+    .mensagem-cep { min-height: 0; }
+    .navegacao-etapas { flex-wrap: wrap; }
+    .etapas-ajuda { flex-basis: 100%; order: 3; }
+    .botao-voltar, .botao-proximo, .botao-cadastrar { flex: 1; padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .etapa-indicador span, .progresso-linha span, .campo input, .campo select, .botao-voltar, .botao-proximo, .botao-cadastrar { transition: none; }
+}
