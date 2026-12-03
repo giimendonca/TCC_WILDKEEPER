@@ -146,13 +146,13 @@ $result = $stmt->get_result();
 
                                 <td data-campo="nome_funcionario"><?= htmlspecialchars($consulta['funcionario_nome']) ?></td>
 
-                                <td><?= htmlspecialchars($consulta['data_inicio']) ?></td>
+                                <td data-campo="data_consulta" data-valor="<?= htmlspecialchars(substr($consulta['data_inicio'], 0, 10)) ?>"><?= htmlspecialchars($consulta['data_inicio']) ?></td>
 
-                                <td><?= htmlspecialchars($consulta['evento_status']) ?></td>
+                                <td data-campo="status"><?= htmlspecialchars($consulta['evento_status']) ?></td>
 
                                 <td><?= $consulta['consulta_id'] ? htmlspecialchars($consulta['diagnostico']) : "Não realizada" ?></td>
 
-                                <td><?= htmlspecialchars($consulta['data_retorno'] ?? 'Não possui') ?></td>
+                                <td data-campo="data_retorno" data-valor="<?= htmlspecialchars($consulta['data_retorno'] ?? '') ?>"><?= htmlspecialchars($consulta['data_retorno'] ?? 'Não possui') ?></td>
 
                                 <td>
                                     <?php if ($consulta['evento_status'] == 'Agendado' && !$consulta['consulta_id']): ?>
