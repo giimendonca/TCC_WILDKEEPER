@@ -193,7 +193,7 @@ $funcionarios = $stmtFuncionarios->get_result();
 
             </form>
 
-            <a href="mostrar_evento.php?id=<?= $eventoId ?>">Cancelar</a>
+            <a href="mostrar_evento.php?id=<?= $eventoId ?>" class="formulario-cancelar"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancelar</a>
 
         </section>
     </main>
