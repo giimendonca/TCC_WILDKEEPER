@@ -76,6 +76,7 @@ $result = $stmt->get_result();
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
     <link rel="stylesheet" href="../../assets/css/tabelas.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <?php include "../includes/fonte.php" ?>
 </head>
 
@@ -141,7 +142,7 @@ $result = $stmt->get_result();
                                 <td data-campo="categoria" data-valor="<?= htmlspecialchars($especie['categoria_id']) ?>"><?= htmlspecialchars($especie['categoria_nome']) ?></td>
                                 <td data-campo="class_alimentar" data-valor="<?= htmlspecialchars($especie['classificacao_alimentar_id']) ?>"><?= htmlspecialchars($especie['classificacao_alimentar_nome']) ?></td>
                                 <td data-campo="risco_extincao" data-valor="<?= htmlspecialchars($especie['risco_extincao_id']) ?>"><?= htmlspecialchars($especie['risco_extincao_nome']) ?></td>
-                                <td><a href="mostrar_especie.php?id=<?= htmlspecialchars($especie['id']) ?>">Ver informações</a> <a href="editar_especie.php?id=<?= htmlspecialchars($especie['id']) ?>">Editar</a></td>
+                                <td><a href="mostrar_especie.php?id=<?= htmlspecialchars($especie['id']) ?>" class="acao-visualizar"><i class="fa-solid fa-eye" aria-hidden="true"></i> Ver informações</a> <a href="editar_especie.php?id=<?= htmlspecialchars($especie['id']) ?>" class="acao-editar"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar</a></td>
                             </tr>
                         <?php endwhile; ?>
 
