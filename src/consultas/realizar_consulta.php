@@ -98,7 +98,8 @@ $medicamentosDisponiveis = $resultMedicamentos->fetch_all(MYSQLI_ASSOC);
     <?php include "../includes/dashboard-header.php" ?>
 
     <main>
-        <section>
+        <section class="pagina-realizar">
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
             <h1>Realizar Consulta</h1>
 
             <article>
