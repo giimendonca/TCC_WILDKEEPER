@@ -70,6 +70,7 @@ $result = $stmt->get_result();
     <main>
         <section>
             <h1>Gerenciamento de Habitats</h1>
+            <a class="botao-cadastro" href="cadastrar_habitat.php"><i class="fa-solid fa-plus"></i> Cadastrar Habitat</a>
 
             <form action="index.php" method="get" data-filtros-tabela>
                 <label for="nome">Nome</label>
@@ -127,8 +128,6 @@ $result = $stmt->get_result();
 
             </table>
         </section>
-
-        <a href="cadastrar_habitat.php">Cadastrar Habitat</a>
     </main>
     <?php include "../includes/dashboard-footer.php" ?>
 
