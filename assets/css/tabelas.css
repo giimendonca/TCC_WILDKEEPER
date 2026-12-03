@@ -1,105 +1,179 @@
-.oculto{
-   display: none; 
+.oculto {
+    display: none;
 }
-
 
 /* ========================================
    TABELAS GLOBAIS - WILKEEPER
 ======================================== */
 
-/* CONTAINER */
-.table-container {
+/* TABELA E CANTOS ARREDONDADOS */
+main table,
+.table-container table {
     width: 100%;
-    overflow-x: auto;
-    margin: 20px 0;
-    border: 2px solid #81C784;
-    border-radius: 12px;
+    min-width: 760px;
+    border: 2px solid #2E7D32;
+    border-radius: 14px;
+    border-spacing: 0;
+    border-collapse: separate;
+    overflow: hidden;
     background: #FFFFFF;
+    color: #263238;
+    font-family: 'Poppins', sans-serif;
 }
 
-/* TABELA */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-family: 'Poppins', sans-serif;
-    color: #263238;
+/* ROLAGEM EM TELAS MENORES */
+main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 /* CABEÇALHO */
-table thead {
-    background: #E8F5E9;
+main table thead,
+.table-container table thead {
+    background: #2E7D32;
 }
 
-table thead th {
+main table thead th,
+.table-container table thead th {
     padding: 16px;
+    background: #2E7D32;
+    color: #FFFFFF;
+    border: 0;
+    border-bottom: 3px solid #81C784;
     text-align: left;
     font-size: 14px;
     font-weight: 700;
-    color: #1B5E20;
-    border-bottom: 3px solid #81C784;
     white-space: nowrap;
 }
 
 /* CÉLULAS */
-table tbody td {
-    padding: 14px 16px;
+main table tbody td,
+.table-container table tbody td {
+    padding: 15px 16px;
+    border: 0;
+    border-bottom: 1px solid #D5E2D7;
+    color: #263238;
     font-size: 14px;
-    border-bottom: 1px solid #CFD8DC;
     vertical-align: middle;
 }
 
 /* LINHAS ALTERNADAS */
-table tbody tr:nth-child(even) {
-    background: #F8FAF8;
+main table tbody tr:nth-child(even),
+.table-container table tbody tr:nth-child(even) {
+    background: #F2F7F2;
 }
 
-/* HOVER */
-table tbody tr:hover {
-    background: #E8F5E9;
-    transition: background 0.2s ease;
+/* DESTAQUE AO PASSAR O MOUSE */
+main table tbody tr:hover,
+.table-container table tbody tr:hover {
+    background: #E2F1E4;
+    transition: background-color 0.2s ease;
 }
 
-/* ÚLTIMA LINHA */
-table tbody tr:last-child td {
-    border-bottom: none;
+/* REMOVE A BORDA DA ÚLTIMA LINHA */
+main table tbody tr:last-child td,
+.table-container table tbody tr:last-child td {
+    border-bottom: 0;
 }
 
-/* AÇÕES */
-table td a,
-table td button {
-    margin: 2px;
-}
-
-/* LINKS */
-table tbody td a {
-    font-weight: 600;
+/* AÇÕES DA TABELA */
+main table tbody td:last-child a,
+.table-container table tbody td:last-child a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 3px 4px 3px 0;
+    padding: 8px 12px;
+    border: 2px solid #2E7D32;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #1B5E20;
+    font-size: 13px;
+    font-weight: 700;
     text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-/* ESTADO VAZIO */
-table tbody td[colspan] {
-    padding: 28px;
+main table tbody td:last-child a:hover,
+.table-container table tbody td:last-child a:hover {
+    background: #2E7D32;
+    color: #FFFFFF;
+}
+
+/* BOTÕES DENTRO DAS TABELAS */
+main table tbody td button,
+.table-container table tbody td button {
+    margin: 3px 4px 3px 0;
+}
+
+/* MENSAGEM DE LISTA VAZIA */
+main table tbody td[colspan],
+.table-container table tbody td[colspan] {
+    padding: 30px 18px;
+    background: #F8FBF8;
+    color: #455A64;
     text-align: center;
-    color: #546E7A;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-/* ACESSIBILIDADE */
-table a:focus-visible,
-table button:focus-visible {
+/* FOCO VISÍVEL PARA TECLADO */
+main table a:focus-visible,
+main table button:focus-visible,
+.table-container table a:focus-visible,
+.table-container table button:focus-visible {
     outline: 3px solid #1565C0;
     outline-offset: 3px;
-    border-radius: 4px;
+}
+
+/* CONTAINER OPCIONAL PARA TABELAS ENVOLVIDAS */
+.table-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 20px 0;
+    overflow-x: auto;
+    border: 2px solid #2E7D32;
+    border-radius: 14px;
+    background: #FFFFFF;
+}
+
+.table-container table {
+    min-width: 100%;
+    border: 0;
+    border-radius: 0;
 }
 
 /* RESPONSIVIDADE */
 @media (max-width: 768px) {
-    .table-container {
-        border-radius: 8px;
+    main table,
+    .table-container table {
+        min-width: 760px;
     }
 
-    table thead th,
-    table tbody td {
+    main table thead th,
+    main table tbody td,
+    .table-container table thead th,
+    .table-container table tbody td {
         padding: 12px;
         font-size: 13px;
+    }
+
+    main table tbody td:last-child a,
+    .table-container table tbody td:last-child a {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+}
+
+/* RESPEITA A PREFERÊNCIA POR MENOS ANIMAÇÕES */
+@media (prefers-reduced-motion: reduce) {
+    main table tbody tr:hover,
+    .table-container table tbody tr:hover,
+    main table tbody td:last-child a,
+    .table-container table tbody td:last-child a {
+        transition: none;
     }
 }
