@@ -173,7 +173,7 @@ $result = $stmt->get_result();
                                 <td data-campo="habitat" data-valor="<?= htmlspecialchars($animal['habitat_id']) ?>"><?= htmlspecialchars($animal['habitat_nome']) ?></td>
                                 <td data-campo="status_animal" data-valor="<?= htmlspecialchars($animal['status_animal_id']) ?>"><?= htmlspecialchars($animal['status_animal_nome']) ?></td>
                                 <td data-campo="saude_status" data-valor="<?= htmlspecialchars($animal['saude_status_id']) ?>"><?= htmlspecialchars($animal['saude_status_nome']) ?></td>
-                                <td><a href="mostrar_animal.php?id=<?= $animal['id'] ?>">Ver informações</a> <a href="editar_animal.php?id=<?= $animal['id'] ?>">Editar</a></td>
+                                <td><a href="mostrar_animal.php?id=<?= $animal['id'] ?>">Ver informações</a><?php if (nivelMinimo(40)): ?> <a href="editar_animal.php?id=<?= $animal['id'] ?>">Editar</a><?php endif; ?></td>
                             </tr>
                         <?php endwhile; ?>
 
