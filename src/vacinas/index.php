@@ -157,11 +157,11 @@ $result = $stmt->get_result();
 
                                 <td data-campo="nome_vacina"><?= $vacina['vacina_id'] ? htmlspecialchars($vacina['nome_vacina']) : "Não realizada" ?></td>
 
-                                <td><?= $vacina['vacina_id'] ? htmlspecialchars($vacina['data_aplicacao']) : "Não realizada" ?></td>
+                                <td data-campo="data_aplicacao" data-valor="<?= htmlspecialchars($vacina['data_aplicacao'] ?? '') ?>"><?= $vacina['vacina_id'] ? htmlspecialchars($vacina['data_aplicacao']) : "Não realizada" ?></td>
 
-                                <td><?= $vacina['vacina_id'] ? htmlspecialchars($vacina['proxima_aplicacao'] ?? 'Não possui') : "Não realizada" ?></td>
+                                <td data-campo="proxima_aplicacao" data-valor="<?= htmlspecialchars($vacina['proxima_aplicacao'] ?? '') ?>"><?= $vacina['vacina_id'] ? htmlspecialchars($vacina['proxima_aplicacao'] ?? 'Não possui') : "Não realizada" ?></td>
 
-                                <td><?= htmlspecialchars($vacina['evento_status']) ?></td>
+                                <td data-campo="status"><?= htmlspecialchars($vacina['evento_status']) ?></td>
 
                                 <td>
 
