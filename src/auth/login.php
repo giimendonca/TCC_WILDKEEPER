@@ -3,7 +3,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 $feedbackCadastro = $_SESSION['feedback_cadastro'] ?? null;
-unset($_SESSION['feedback_cadastro']);
+$feedbackLogin = $_SESSION['feedback_login'] ?? null;
+unset($_SESSION['feedback_cadastro'], $_SESSION['feedback_login']);
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -25,10 +26,13 @@ unset($_SESSION['feedback_cadastro']);
             <h1>Bem-vindo de volta!</h1>
             <p>Faça login para acessar o sistema.</p>
         </section>
-        <?php if (is_array($feedbackCadastro) && !empty($feedbackCadastro['mensagem'])): ?>
-            <div class="alerta-formulario <?= ($feedbackCadastro['tipo'] ?? '') === 'sucesso' ? 'alerta-sucesso' : 'alerta-erro' ?>" role="alert">
-                <i class="fa-solid <?= ($feedbackCadastro['tipo'] ?? '') === 'sucesso' ? 'fa-circle-check' : 'fa-circle-exclamation' ?>"></i>
-                <span><?= htmlspecialchars($feedbackCadastro['mensagem'], ENT_QUOTES, 'UTF-8') ?></span>
+        <?php
+$feedbackExibido = is_array($feedbackLogin) && !empty($feedbackLogin['mensagem']) ? $feedbackLogin : $feedbackCadastro;
+?>
+        <?php if (is_array($feedbackExibido) && !empty($feedbackExibido['mensagem'])): ?>
+            <div class="alerta-formulario <?= ($feedbackExibido['tipo'] ?? '') === 'sucesso' ? 'alerta-sucesso' : 'alerta-erro' ?>" role="alert">
+                <i class="fa-solid <?= ($feedbackExibido['tipo'] ?? '') === 'sucesso' ? 'fa-circle-check' : 'fa-circle-exclamation' ?>"></i>
+                <span><?= htmlspecialchars($feedbackExibido['mensagem'], ENT_QUOTES, 'UTF-8') ?></span>
             </div>
         <?php endif; ?>
         <section id="login">
