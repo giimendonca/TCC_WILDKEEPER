@@ -78,6 +78,7 @@ if (!$medicamento) {
 
     <main>
         <section>
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
 
             <h1>Editar Medicamento</h1>
 
