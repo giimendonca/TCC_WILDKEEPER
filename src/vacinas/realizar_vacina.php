@@ -154,7 +154,7 @@ if ($resultVacina->num_rows > 0) {
                     <textarea name="observacoes" id="observacoes" placeholder="Digite aqui as observações"></textarea>
 
                     <button type="submit">Finalizar Vacinação</button>
-                    <a href="index.php">Cancelar</a>
+                    <a href="index.php" class="formulario-cancelar"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancelar</a>
 
                 </form>
 
