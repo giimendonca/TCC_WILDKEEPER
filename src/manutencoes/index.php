@@ -61,45 +61,6 @@ $params = [
 
 $types = "i";
 
-// ====================================
-// Filtros
-// ====================================
-
-// Filtro do título
-if ($titulo != "") {
-    $sql .= " AND eventos.titulo LIKE ?";
-    $params[] = "%$titulo%";
-    $types .= "s";
-}
-
-// Filtro do habitat
-if ($nomeHabitat != "") {
-    $sql .= " AND habitats.nome LIKE ?";
-    $params[] = "%$nomeHabitat%";
-    $types .= "s";
-}
-
-// Filtro do funcionário
-if ($nomeFuncionario != "") {
-    $sql .= " AND users.nome LIKE ?";
-    $params[] = "%$nomeFuncionario%";
-    $types .= "s";
-}
-
-// Filtro da data
-if ($dataManutencao != "") {
-    $sql .= " AND DATE(eventos.data_inicio) = ?";
-    $params[] = $dataManutencao;
-    $types .= "s";
-}
-
-// Filtro do status
-if ($status != "") {
-    $sql .= " AND eventos.status = ?";
-    $params[] = $status;
-    $types .= "s";
-}
-
 $sql .= " ORDER BY eventos.data_inicio DESC";
 
 $stmt = $conexao->prepare($sql);
@@ -136,7 +97,7 @@ $result = $stmt->get_result();
 
             <h1>Gerenciamento de Manutenções</h1>
 
-            <form action="index.php" method="get">
+            <form action="index.php" method="get" data-filtros-tabela>
 
                 <label for="titulo">Título</label>
                 <input type="text" data-pesquisa="titulo" data-campos="titulo" name="titulo" id="titulo" placeholder="Encontrar pelo título do evento" value="<?= htmlspecialchars($titulo) ?>">
@@ -160,6 +121,7 @@ $result = $stmt->get_result();
                 </select>
 
                 <button type="submit">Pesquisar</button>
+                <button type="button" data-limpar-filtros>Limpar filtros</button>
 
             </form>
 
