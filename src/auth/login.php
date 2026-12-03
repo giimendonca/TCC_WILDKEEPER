@@ -1,3 +1,10 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$feedbackCadastro = $_SESSION['feedback_cadastro'] ?? null;
+unset($_SESSION['feedback_cadastro']);
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -8,6 +15,7 @@
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
@@ -17,6 +25,12 @@
             <h1>Bem-vindo de volta!</h1>
             <p>Faça login para acessar o sistema.</p>
         </section>
+        <?php if (is_array($feedbackCadastro) && !empty($feedbackCadastro['mensagem'])): ?>
+            <div class="alerta-formulario <?= ($feedbackCadastro['tipo'] ?? '') === 'sucesso' ? 'alerta-sucesso' : 'alerta-erro' ?>" role="alert">
+                <i class="fa-solid <?= ($feedbackCadastro['tipo'] ?? '') === 'sucesso' ? 'fa-circle-check' : 'fa-circle-exclamation' ?>"></i>
+                <span><?= htmlspecialchars($feedbackCadastro['mensagem'], ENT_QUOTES, 'UTF-8') ?></span>
+            </div>
+        <?php endif; ?>
         <section id="login">
             <form action="verificar_login.php" method="post">
                 <fieldset>
