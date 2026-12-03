@@ -88,7 +88,8 @@ if ($resultVacina->num_rows > 0) {
 
     <main>
 
-        <section>
+        <section class="pagina-realizar">
+            <a href="index.php" class="botao-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
 
             <h1>Realizar Vacinação</h1>
 
