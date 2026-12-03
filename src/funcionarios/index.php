@@ -47,26 +47,6 @@ $params = [
 ];
 $types = "i";
 
-// Verifica quais filtros foram enviados
-// Filtro do nome
-if ($nomeFiltrado != "") {
-    $sql .= " AND users.nome LIKE ?";
-    $params[] = "%$nomeFiltrado%";
-    $types .= "s";
-}
-
-// Filtro do cargo
-if ($cargoFiltrado != "") {
-    $sql .= " AND users.cargo_id = ?";
-    $params[] = $cargoFiltrado;
-    $types .= "i";
-}
-
-// Filtro do status
-$sql .= " AND status = ?";
-$params[] = $statusFiltrado;
-$types .= "s";
-
 $stmt = $conexao->prepare($sql);
 $stmt->bind_param($types, ...$params);
 $stmt->execute();
@@ -92,7 +72,7 @@ $result = $stmt->get_result();
         <section>
             <h1>Funcionários <?= htmlspecialchars($_SESSION['instituicao_nome']) ?></h1>
 
-            <form action="index.php" method="get">
+            <form action="index.php" method="get" data-filtros-tabela>
                 <label for="nome">Nome</label>
                 <input type="text" data-pesquisa="nome" data-campos="nome" name="nome" id="nome" placeholder="Pesquisar por nome" value="<?= htmlspecialchars($nomeFiltrado) ?>">
 
@@ -105,7 +85,7 @@ $result = $stmt->get_result();
                 </select>
 
                 <label for="status">Status</label>
-                <select name="status" id="status">
+                <select name="status" id="status" data-valor-inicial="Ativo">
                     <option value="Ativo" <?= $statusFiltrado === 'Ativo' ? 'selected' : '' ?>>Ativo</option>
                     <option value="Férias" <?= $statusFiltrado === 'Férias' ? 'selected' : '' ?>>Férias</option>
                     <option value="Afastado" <?= $statusFiltrado === 'Afastado' ? 'selected' : '' ?>>Afastado</option>
@@ -113,6 +93,7 @@ $result = $stmt->get_result();
                 </select>
 
                 <button type="submit">Pesquisar</button>
+                <button type="button" data-limpar-filtros>Limpar filtros</button>
             </form>
 
             <table border="1" id="tabela">
