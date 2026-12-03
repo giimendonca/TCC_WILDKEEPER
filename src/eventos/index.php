@@ -167,7 +167,7 @@ $result = $stmt->get_result();
                                 <td data-campo="status"><?= htmlspecialchars($evento['status']) ?></td>
 
                                 <td>
-                                    <a href="mostrar_evento.php?id=<?= $evento['id'] ?>" class="acao-evento acao-evento"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <i class="fa-regular fa-calendar" aria-hidden="true"></i> Ver informações</a>
+                                    <a href="mostrar_evento.php?id=<?= $evento['id'] ?>"><i class="fa-solid fa-eye" aria-hidden="true"></i> <i class="fa-regular fa-calendar" aria-hidden="true"></i> Ver informações</a>
                                     <a href="editar_evento.php?id=<?= $evento['id'] ?>" class="acao-editar acao-editar"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Editar</a>
                                 </td>
 
