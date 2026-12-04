@@ -128,7 +128,7 @@ Quando um novo problema for identificado, registrar:
 5. Correção realizada.
 6. Resultado do reteste e status.
 
-Os 45 casos de teste funcionais e de segurança estão registrados em `docs/testes/casos-de-teste.md`. Eles cobrem fluxos do sistema, enquanto este documento preserva ocorrências e correções específicas encontradas durante o desenvolvimento.
+Os 46 casos de teste funcionais e de segurança estão registrados em `docs/testes/casos-de-teste.md` (45 aprovados e 1 pendente). Eles cobrem fluxos do sistema, enquanto este documento preserva ocorrências e correções específicas encontradas durante o desenvolvimento.
 
 ---
 
