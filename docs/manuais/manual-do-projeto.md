@@ -64,7 +64,7 @@ A chave usada pelo rate limiting deve ser configurada no ambiente e nunca armaze
 
 ## 11. Documentos complementares
 
-- `docs/manual-do-usuario.md`: instruções de utilização do sistema.
+- `docs/manuais/manual-do-usuario.md`: instruções de utilização do sistema.
 - `docs/manuais/manual-tecnico.md`: instalação e manutenção.
 - `docs/requisitos.md`: requisitos funcionais e não funcionais.
 - `docs/testes/casos-de-teste.md`: cenários de validação.
