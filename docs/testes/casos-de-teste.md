@@ -768,6 +768,8 @@ Os eventos possuem tipos e associações diferentes. Por isso, além do cadastro
 
 **Resultado esperado:** o Dashboard deve apresentar um único card com as contagens corretas. A condição sem estoque deve ter prioridade visual sobre estoque baixo; na ausência das duas situações, o card deve apresentar o estado positivo. O link deve direcionar ao módulo Medicamentos.
 
+**Ponto de atenção identificado na revisão do código:** a função `countMedicamentosEstoque()` utiliza `estoque <= 5`, incluindo medicamentos sem estoque na contagem de estoque baixo. Assim, as duas quantidades podem se sobrepor. Antes de aprovar o teste, confirmar se essa sobreposição é intencional; se as categorias devem ser exclusivas, o cálculo de estoque baixo precisa considerar apenas valores maiores que zero.
+
 **Resultado obtido:** aguardando execução e conferência visual na versão de apresentação.
 
 **Status:** ⏳ Pendente
