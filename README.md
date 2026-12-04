@@ -198,7 +198,7 @@ A documentação complementar está organizada em `docs/`:
 
 | Documento | Conteúdo |
 |---|---|
-| [Manual do Usuário](docs/manual-do-usuario.md) | Orientações para utilizar os módulos e funcionalidades |
+| [Manual do Usuário](docs/manuais/manual-do-usuario.md) | Orientações para utilizar os módulos e funcionalidades |
 | [Manual Técnico](docs/manuais/manual-tecnico.md) | Instalação, configuração, arquitetura e segurança |
 | [Requisitos do Sistema](docs/requisitos.md) | Requisitos funcionais e não funcionais |
 | [Módulos do Sistema](docs/modulos.md) | Descrição dos módulos e do escopo |
