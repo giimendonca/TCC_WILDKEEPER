@@ -8,12 +8,12 @@ Os resultados registrados representam as execuções documentadas até a última
 
 | Indicador | Quantidade |
 |---|---:|
-| Total de casos documentados | 27 |
-| Aprovados | 26 |
-| Pendentes | 1 |
+| Total de casos documentados | 45 |
+| Aprovados | 27 |
+| Pendentes | 18 |
 | Reprovados | 0 |
 
-> **Atenção:** os casos CT-001 a CT-022 e CT-023 a CT-025 mantêm os resultados registrados anteriormente. O CT-026 foi atualizado para aprovado após o teste manual de envio de requisição sem token CSRF, que retornou HTTP 403. O CT-027 continua pendente de execução.
+> **Atenção:** os casos CT-001 a CT-026 mantêm os resultados registrados anteriormente. O CT-027 foi atualizado para aprovado após a confirmação do teste manual com um token CSRF aleatório, que foi rejeitado pelo sistema. Os novos casos CT-028 a CT-045 foram documentados como pendentes e precisam ser executados antes de receberem outro status.
 
 ## 2. Convenções
 
@@ -381,9 +381,9 @@ Administrador:
 - O sistema deve responder com HTTP 403.
 - A alteração solicitada não deve ser executada.
 
-**Resultado obtido:** teste ainda não executado.
+**Resultado obtido:** o sistema rejeitou o token aleatório informado, conforme teste manual relatado.
 
-**Status:** ⏳ Pendente
+**Status:** ✅ Aprovado
 
 ---
 
@@ -408,3 +408,358 @@ Antes da entrega, recomenda-se complementar a validação com testes dos seguint
 - Rejeição de token CSRF inválido (CT-027).
 
 **Nota:** os dados pessoais apresentados nos exemplos são dados fictícios para teste. Senhas, credenciais reais e segredos de configuração não devem ser registrados neste documento.
+
+
+---
+
+## 8. Cadastros principais
+
+Os casos desta seção verificam os fluxos de manutenção dos registros. Para cada operação, utilizar dados fictícios e registros de teste que possam ser removidos ao final. Os resultados permanecem pendentes até a execução na versão final do sistema.
+
+### CT-028 - Gerenciamento de espécies
+
+**Objetivo:** verificar o ciclo de cadastro, listagem, visualização, edição e exclusão de uma espécie.
+
+**Pré-condições:** usuário autenticado com permissão para gerenciar espécies.
+
+**Procedimento:**
+1. Cadastrar uma espécie preenchendo os campos disponíveis com dados válidos.
+2. Conferir se o registro aparece na listagem.
+3. Abrir os detalhes da espécie.
+4. Alterar uma informação e salvar.
+5. Excluir o registro de teste, caso não esteja associado a animais.
+
+**Resultado esperado:** as operações permitidas devem ser concluídas, os dados devem permanecer consistentes após a edição e o sistema deve impedir uma exclusão que viole relacionamentos existentes.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-029 - Gerenciamento de habitats
+
+**Objetivo:** verificar o ciclo de cadastro, listagem, visualização, edição e exclusão de habitats.
+
+**Pré-condições:** usuário autenticado com permissão para gerenciar habitats.
+
+**Procedimento:**
+1. Cadastrar um habitat com informações válidas.
+2. Conferir sua exibição na listagem e na tela de detalhes.
+3. Editar uma informação do habitat.
+4. Salvar e conferir a alteração.
+5. Tentar excluir o registro de teste sem vínculos.
+
+**Resultado esperado:** o habitat deve ser cadastrado, consultado e atualizado corretamente. A exclusão deve respeitar os vínculos existentes com animais e registros relacionados.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-030 - Gerenciamento de animais
+
+**Objetivo:** verificar o ciclo de cadastro, listagem, visualização, edição e exclusão de animais.
+
+**Pré-condições:**
+- Usuário autenticado com permissão para gerenciar animais.
+- Existência de uma espécie e de um habitat disponíveis para associação.
+
+**Procedimento:**
+1. Cadastrar um animal com os campos obrigatórios e selecionar uma espécie e um habitat.
+2. Conferir se o animal aparece na listagem.
+3. Abrir a página de detalhes.
+4. Editar uma informação e salvar.
+5. Excluir o registro de teste, observando os relacionamentos existentes.
+
+**Resultado esperado:** o animal deve ser salvo com os vínculos corretos, aparecer na listagem e nos detalhes, permitir edição e respeitar as restrições de exclusão do banco de dados.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-031 - Gerenciamento de fotografias dos animais
+
+**Objetivo:** verificar a inclusão e a remoção de fotografias associadas a um animal.
+
+**Pré-condições:** animal cadastrado e usuário com permissão para editar seus dados.
+
+**Procedimento:**
+1. Enviar uma imagem em formato JPEG, PNG ou WebP dentro do limite permitido.
+2. Conferir se a imagem aparece nos detalhes do animal.
+3. Tentar enviar um arquivo com formato não permitido.
+4. Tentar enviar um arquivo acima do limite de tamanho.
+5. Conferir o comportamento ao atingir o limite de cinco fotografias por animal.
+6. Remover uma fotografia, quando a interface disponibilizar essa ação.
+
+**Resultado esperado:** imagens válidas devem ser armazenadas e exibidas. Arquivos inválidos, acima de 5 MB ou além do limite de cinco fotos devem ser rejeitados sem corromper os registros ou arquivos já existentes.
+
+**Resultado obtido:** não executado neste conjunto de casos.
+
+**Status:** ⏳ Pendente
+
+### CT-032 - Gerenciamento de medicamentos
+
+**Objetivo:** verificar o cadastro, a listagem, a pesquisa, a visualização, a edição e a exclusão de medicamentos.
+
+**Pré-condições:** usuário autenticado com permissão para gerenciar medicamentos.
+
+**Procedimento:**
+1. Cadastrar um medicamento com nome, fabricante, quantidade, lote e vencimento válidos.
+2. Localizar o registro na listagem e utilizar a pesquisa disponível.
+3. Abrir os detalhes do medicamento.
+4. Alterar uma informação e salvar.
+5. Excluir o registro de teste, caso não esteja associado a uma consulta.
+
+**Resultado esperado:** o medicamento deve ser cadastrado e localizado corretamente, as alterações devem ser persistidas e a exclusão deve respeitar os vínculos com consultas veterinárias.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-033 - Edição e consulta de funcionários
+
+**Objetivo:** complementar os testes de cadastro verificando a consulta, a edição e a alteração de situação de um funcionário.
+
+**Pré-condições:** funcionário de teste cadastrado e usuário autenticado com permissão administrativa.
+
+**Procedimento:**
+1. Localizar o funcionário na listagem.
+2. Abrir seus dados.
+3. Alterar uma informação permitida e salvar.
+4. Alterar sua situação, quando essa operação estiver disponível.
+5. Conferir se os dados atualizados aparecem na listagem e nos detalhes.
+
+**Resultado esperado:** as alterações devem ser salvas e exibidas corretamente, sem modificar dados de outros funcionários.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+---
+
+## 9. Eventos e operações relacionadas
+
+Os eventos possuem tipos e associações diferentes. Por isso, além do cadastro geral, os testes abaixo verificam se cada tipo de evento mantém os vínculos correspondentes.
+
+### CT-034 - Gerenciamento geral de eventos
+
+**Objetivo:** verificar o cadastro, a listagem, a visualização, a edição e a exclusão de eventos.
+
+**Pré-condições:** usuário autenticado com permissão para gerenciar eventos e responsável disponível para seleção.
+
+**Procedimento:**
+1. Cadastrar um evento do tipo "Outro", preenchendo título, descrição, período, responsável e situação.
+2. Conferir se o evento aparece na listagem.
+3. Abrir os detalhes do evento.
+4. Alterar uma informação e salvar.
+5. Excluir o evento de teste, se não houver registros dependentes.
+
+**Resultado esperado:** o evento deve ser cadastrado, consultado e atualizado corretamente. A exclusão deve respeitar os relacionamentos existentes.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-035 - Pesquisa e filtros de eventos
+
+**Objetivo:** verificar se os filtros disponíveis permitem localizar eventos conforme os critérios informados.
+
+**Pré-condições:** existência de eventos de teste com tipos, períodos e situações diferentes.
+
+**Procedimento:**
+1. Pesquisar um evento pelo título ou termo disponível.
+2. Aplicar os filtros de tipo, situação ou período, conforme a interface.
+3. Conferir os resultados apresentados.
+4. Limpar os filtros e verificar o retorno da listagem completa.
+
+**Resultado esperado:** a listagem deve apresentar somente os eventos compatíveis com os critérios selecionados e voltar ao estado inicial após a limpeza dos filtros.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-036 - Associação de consulta veterinária a evento e animal
+
+**Objetivo:** verificar se um evento do tipo "Consulta" pode ser relacionado corretamente ao animal atendido.
+
+**Pré-condições:** animal cadastrado e usuário com permissão para registrar consultas.
+
+**Procedimento:**
+1. Criar ou selecionar um evento do tipo "Consulta".
+2. Informar o animal correspondente e os demais dados solicitados.
+3. Salvar o registro.
+4. Consultar o evento e os dados do animal para conferir a associação.
+
+**Resultado esperado:** a consulta deve ficar vinculada ao evento e ao animal selecionado, sem associar o atendimento a outro animal.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-037 - Registro de informações clínicas da consulta
+
+**Objetivo:** verificar o armazenamento e a exibição das informações de um atendimento veterinário.
+
+**Pré-condições:** evento de consulta e animal disponíveis.
+
+**Procedimento:**
+1. Registrar diagnóstico, tratamento, observações e data de retorno, conforme os campos disponíveis.
+2. Salvar a consulta.
+3. Abrir novamente o registro.
+4. Conferir se as informações foram mantidas.
+
+**Resultado esperado:** os dados clínicos devem ser salvos e exibidos corretamente após a consulta ser reaberta.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-038 - Associação de medicamentos à consulta
+
+**Objetivo:** verificar se medicamentos podem ser prescritos e associados a uma consulta veterinária.
+
+**Pré-condições:** consulta cadastrada e medicamento disponível no estoque da instituição.
+
+**Procedimento:**
+1. Acessar o registro da consulta.
+2. Associar um medicamento disponível.
+3. Informar dosagem e observações solicitadas.
+4. Salvar e consultar novamente a prescrição.
+
+**Resultado esperado:** o medicamento deve aparecer associado à consulta correta, com dosagem e observações preservadas.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-039 - Associação de vacinação a evento e animal
+
+**Objetivo:** verificar se um evento do tipo "Vacinação" fica associado ao animal correto.
+
+**Pré-condições:** animal cadastrado e usuário com permissão para registrar vacinações.
+
+**Procedimento:**
+1. Criar ou selecionar um evento do tipo "Vacinação".
+2. Selecionar o animal que receberá a vacina.
+3. Informar os dados solicitados e salvar.
+4. Consultar o evento e conferir a associação.
+
+**Resultado esperado:** o registro de vacinação deve estar vinculado ao evento e ao animal selecionado.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-040 - Registro das datas de vacinação
+
+**Objetivo:** verificar o armazenamento das informações de aplicação e próxima aplicação da vacina.
+
+**Pré-condições:** evento de vacinação disponível.
+
+**Procedimento:**
+1. Informar a vacina aplicada e a data de aplicação.
+2. Informar a próxima aplicação, quando aplicável, e as observações.
+3. Salvar o registro.
+4. Consultar novamente os dados da vacinação.
+
+**Resultado esperado:** a vacina, a data de aplicação, a próxima aplicação e as observações devem ser armazenadas e exibidas corretamente.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-041 - Transferência de animal entre habitats
+
+**Objetivo:** verificar se um evento do tipo "Transferência" registra corretamente a mudança de habitat de um animal.
+
+**Pré-condições:**
+- Animal cadastrado e vinculado a um habitat de origem.
+- Outro habitat disponível na mesma instituição.
+- Usuário com permissão para registrar transferências.
+
+**Procedimento:**
+1. Criar um evento do tipo "Transferência".
+2. Selecionar o animal e informar o novo habitat.
+3. Informar os dados solicitados para a transferência.
+4. Salvar o registro.
+5. Consultar o animal e verificar seu habitat atual.
+
+**Resultado esperado:** o habitat atual do animal deve ser atualizado para o destino informado e a transferência deve ficar associada ao evento correspondente.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-042 - Registro no histórico de habitats
+
+**Objetivo:** verificar se uma transferência gera um registro consultável no histórico de habitats do animal.
+
+**Pré-condições:** transferência realizada conforme o CT-041.
+
+**Procedimento:**
+1. Acessar o histórico de habitats do animal.
+2. Localizar a transferência realizada.
+3. Conferir habitat anterior, novo habitat, data, motivo, funcionário e evento relacionado, conforme os dados registrados.
+
+**Resultado esperado:** o histórico deve apresentar a mudança de habitat com os dados correspondentes, mantendo a sequência das movimentações.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+---
+
+## 10. Perfil, instituição e integridade dos dados
+
+### CT-043 - Atualização dos dados da instituição
+
+**Objetivo:** verificar se o usuário autorizado consegue consultar e atualizar os dados da instituição vinculada à sua conta.
+
+**Pré-condições:** usuário autenticado e instituição cadastrada.
+
+**Procedimento:**
+1. Acessar a área "Minha Instituição".
+2. Conferir os dados apresentados.
+3. Alterar um campo permitido e salvar.
+4. Consultar novamente a página.
+5. Verificar se o website pode permanecer vazio, pois é um campo opcional.
+
+**Resultado esperado:** os dados devem ser atualizados e persistidos corretamente. O sistema não deve exigir o preenchimento do website.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-044 - Atualização do perfil do usuário
+
+**Objetivo:** verificar se o usuário consegue consultar e atualizar os dados permitidos de seu próprio perfil.
+
+**Pré-condições:** usuário autenticado.
+
+**Procedimento:**
+1. Acessar a área de perfil.
+2. Conferir os dados apresentados.
+3. Alterar uma informação permitida e salvar.
+4. Reabrir o perfil e conferir a atualização.
+
+**Resultado esperado:** somente os dados permitidos do usuário autenticado devem ser alterados e a atualização deve permanecer após nova consulta.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
+
+### CT-045 - Isolamento de dados entre instituições
+
+**Objetivo:** verificar se os usuários de uma instituição não conseguem consultar ou modificar registros pertencentes a outra instituição.
+
+**Pré-condições:** existência de duas instituições de teste, cada uma com usuário e registros próprios.
+
+**Procedimento:**
+1. Acessar o sistema com um usuário da primeira instituição.
+2. Consultar listagens e detalhes de registros.
+3. Tentar acessar, por meio de URL ou identificador, um registro pertencente à segunda instituição.
+4. Repetir a verificação com o usuário da segunda instituição.
+
+**Resultado esperado:** cada usuário deve visualizar e gerenciar somente os registros autorizados de sua instituição. Tentativas de acesso cruzado devem ser bloqueadas.
+
+**Resultado obtido:** não executado.
+
+**Status:** ⏳ Pendente
