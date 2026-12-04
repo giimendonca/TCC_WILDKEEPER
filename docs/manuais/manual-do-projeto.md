@@ -29,7 +29,7 @@ Instituições de conservação da fauna, zoológicos, parques ecológicos, cent
 
 O escopo funcional está descrito em `docs/modulos.md` e contempla autenticação, perfil, instituição, funcionários, espécies, habitats, animais, dashboard, eventos, consultas veterinárias, medicamentos, vacinas, manutenções de habitats e histórico de habitats.
 
-O módulo de alimentação foi descontinuado e não integra o escopo atual. A opção de acesso rápido que ainda possa aparecer no dashboard não representa uma funcionalidade disponível.
+O módulo de alimentação foi descontinuado e não integra o escopo atual nem a navegação do sistema.
 
 ## 6. Tecnologias
 
