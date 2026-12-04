@@ -82,6 +82,26 @@ $stmtFotos->execute();
 
 $resultFotos = $stmtFotos->get_result();
 
+// Busca o histórico de mudanças de habitat do animal
+$sqlHistorico = "SELECT
+    historico_habitats.data_mudanca,
+    historico_habitats.motivo,
+    habitat_anterior.nome AS habitat_anterior_nome,
+    habitat_novo.nome AS habitat_novo_nome,
+    users.nome AS funcionario_nome
+FROM historico_habitats
+INNER JOIN habitats AS habitat_anterior ON habitat_anterior.id = historico_habitats.habitat_anterior_id
+INNER JOIN habitats AS habitat_novo ON habitat_novo.id = historico_habitats.habitat_novo_id
+INNER JOIN users ON users.id = historico_habitats.funcionario_id
+WHERE historico_habitats.animal_id = ?
+AND historico_habitats.instituicao_id = ?
+ORDER BY historico_habitats.data_mudanca DESC, historico_habitats.id DESC";
+
+$stmtHistorico = $conexao->prepare($sqlHistorico);
+$stmtHistorico->bind_param("ii", $animalId, $_SESSION['instituicao_id']);
+$stmtHistorico->execute();
+$resultHistorico = $stmtHistorico->get_result();
+
 
 ?>
 <!DOCTYPE html>
@@ -153,7 +173,25 @@ $resultFotos = $stmtFotos->get_result();
             <article>
                 <h3>Localização</h3>
                 <p>Habitat Atual: <?= htmlspecialchars($animal['habitat_nome']) ?></p>
-                <span>Colocar o histórico de habitats</span>
+                <h4>Histórico de mudanças</h4>
+                <?php if ($resultHistorico->num_rows > 0): ?>
+                    <div class="historico-habitats">
+                        <?php while ($mudanca = $resultHistorico->fetch_assoc()): ?>
+                            <div class="historico-habitat-item">
+                                <div class="historico-habitat-caminho">
+                                    <span><?= htmlspecialchars($mudanca['habitat_anterior_nome']) ?></span>
+                                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    <strong><?= htmlspecialchars($mudanca['habitat_novo_nome']) ?></strong>
+                                </div>
+                                <p><strong>Data:</strong> <?= date("d/m/Y", strtotime($mudanca['data_mudanca'])) ?></p>
+                                <p><strong>Motivo:</strong> <?= nl2br(htmlspecialchars($mudanca['motivo'])) ?></p>
+                                <p><strong>Responsável:</strong> <?= htmlspecialchars($mudanca['funcionario_nome']) ?></p>
+                            </div>
+                        <?php endwhile; ?>
+                    </div>
+                <?php else: ?>
+                    <p class="historico-sem-registros">Nenhuma mudança de habitat registrada para este animal.</p>
+                <?php endif; ?>
             </article>
 
             <article>
