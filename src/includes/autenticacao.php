@@ -39,6 +39,6 @@ function nivelMinimo($nivel) {
 // Define o nível de permissão para poder acessar
 function requireNivel($nivel) {
     if (!nivelMinimo($nivel)) {
-        die("Acesso negado.");
+        require_once __DIR__ . "/erro_acesso.php";
     }
 }
