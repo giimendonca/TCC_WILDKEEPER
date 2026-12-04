@@ -431,7 +431,6 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
                 <?php if (nivelMinimo(40)): ?>
                     <article class="acesso-card acesso-manejo">
                         <h3><i class="fa-solid fa-leaf"></i> Manejo</h3>
-                        <a href="../alimentacoes/index.php">Alimentação <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         <a href="../habitats/index.php">Habitats <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         <a href="../manutencoes/index.php">Manutenção de Habitats <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         <a href="../especies/index.php">Espécies <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
