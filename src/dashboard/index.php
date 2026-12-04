@@ -335,37 +335,15 @@ $animaisPorSaude = countAnimaisPorSaude($conexao, $idInstituicao);
                     </article>
                 <?php endif; ?>
 
-                <?php if ($qtdSemEstoque > 0): ?>
-                    <article class="alerta-card alerta-critico">
-                        <i class="fa-solid fa-box-open"></i>
-                        <div>
-                            <h3>Sem Estoque</h3>
-                            <p>Existem <?= htmlspecialchars($qtdSemEstoque) ?> medicamento(s) sem estoque.</p>
-                            <a href="../medicamentos/index.php">Ver Medicamentos <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-                <?php else: ?>
-                    <article class="alerta-card alerta-ok">
-                        <i class="fa-solid fa-box"></i>
-                        <div><h3>Sem Estoque</h3><p>Não há nenhum medicamento sem estoque.</p></div>
-                    </article>
-                <?php endif; ?>
-
-                <?php if ($qtdEstoqueBaixo > 0): ?>
-                    <article class="alerta-card alerta-atencao">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                        <div>
-                            <h3>Estoque Baixo</h3>
-                            <p>Existem <?= htmlspecialchars($qtdEstoqueBaixo) ?> medicamento(s) com estoque baixo.</p>
-                            <a href="../medicamentos/index.php">Ver Medicamentos <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-                <?php else: ?>
-                    <article class="alerta-card alerta-ok">
-                        <i class="fa-solid fa-boxes-stacked"></i>
-                        <div><h3>Estoque Baixo</h3><p>Não há nenhum medicamento com estoque baixo.</p></div>
-                    </article>
-                <?php endif; ?>
+                <article class="alerta-card <?= $qtdSemEstoque > 0 ? 'alerta-critico' : ($qtdEstoqueBaixo > 0 ? 'alerta-atencao' : 'alerta-ok') ?>">
+                    <i class="fa-solid fa-pills"></i>
+                    <div>
+                        <h3>Estoque de Medicamentos</h3>
+                        <p>Sem estoque: <?= htmlspecialchars($qtdSemEstoque) ?> medicamento(s).</p>
+                        <p>Estoque baixo: <?= htmlspecialchars($qtdEstoqueBaixo) ?> medicamento(s).</p>
+                        <a href="../medicamentos/index.php">Ver Medicamentos <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
             </div>
         </section>
 
