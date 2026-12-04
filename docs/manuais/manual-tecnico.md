@@ -315,7 +315,7 @@ Para manter a integridade do projeto durante alterações futuras:
 - `docs/diagramas/arquitetura.md`: visão da arquitetura da aplicação.
 - `docs/diagramas/modelo-de-dados.md`: visão das entidades e relacionamentos.
 - `docs/testes/casos-de-teste.md`: casos de teste funcionais e de segurança.
-- `docs/manual-do-usuario.md`: orientação de uso do sistema.
+- `docs/manuais/manual-do-usuario.md`: orientação de uso do sistema.
 
 ---
 
