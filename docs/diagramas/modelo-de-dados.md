@@ -204,15 +204,11 @@ Os campos opcionais, valores padrão, enums, ações de exclusão e demais detal
 
 ## 6. Conferência com o MySQL Workbench
 
-O arquivo de modelo `.mwb` enviado para revisão foi comparado com o script `banco/script.sql`. Os dois apresentam:
+O arquivo de modelo `.mwb` disponível no repositório é o modelo editável do MySQL Workbench. Na conferência anterior, a versão então analisada foi comparada com `banco/script.sql` e apresentou 20 tabelas, 29 relacionamentos por chave estrangeira e os mesmos vínculos entre colunas relacionados.
 
-- 20 tabelas.
-- 29 relacionamentos por chave estrangeira.
-- Os mesmos nomes de tabelas e os mesmos vínculos entre colunas relacionadas.
+**Atenção à versão atual:** o arquivo `banco/diagramaER.mwb` recebeu uma nova atualização no commit `a7c9fb4`, posterior à conferência mencionada. Como essa atualização substituiu o arquivo binário do Workbench e não foi possível inspecionar seu conteúdo nesta revisão, a correspondência dos 20 quadros e 29 relacionamentos deve ser confirmada novamente abrindo a versão atual no MySQL Workbench e comparando-a com `banco/script.sql`. Até essa conferência, os números acima descrevem a versão anteriormente verificada, não uma validação independente do arquivo atualizado.
 
-Assim, o modelo do Workbench está alinhado à estrutura definida no script SQL consultado. A tabela `login_rate_limits` também aparece no modelo, sem relacionamentos com outras tabelas, conforme sua função de controle de tentativas de autenticação.
-
-O arquivo `.mwb` é o modelo editável do MySQL Workbench. Para apresentação, recomenda-se exportar o diagrama em imagem ou PDF e conferir a legibilidade dos nomes e relacionamentos no tamanho utilizado no slide.
+Para apresentação, exporte a versão atual do diagrama em imagem ou PDF somente depois da conferência e verifique a legibilidade dos nomes e relacionamentos no tamanho utilizado no slide.
 
 ---
 
