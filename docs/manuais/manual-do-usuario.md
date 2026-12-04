@@ -53,7 +53,7 @@ No painel são apresentados:
 - **Eventos por tipo:** consultas, vacinações, manutenções, transferências e outros eventos.
 - **Gráficos:** distribuição dos eventos por situação, tipo e mês, além de informações sobre a saúde dos animais.
 - **Próximos eventos:** atividades futuras cadastradas para a instituição.
-- **Medicamentos:** alertas de estoque baixo e de medicamentos sem estoque.
+- **Medicamentos:** um card reúne os alertas de estoque, exibindo separadamente a quantidade de medicamentos sem estoque e com estoque baixo. O card apresenta destaque crítico quando existe algum medicamento sem estoque, destaque de atenção quando há somente estoque baixo e indicação positiva quando não há ocorrências. Utilize o link **Ver Medicamentos** para consultar os registros.
 - **Relatório:** acesso à opção de gerar relatório em PDF.
 
 Os números e gráficos são calculados a partir dos registros existentes na instituição. Se ainda não houver dados cadastrados, alguns indicadores poderão aparecer zerados.
