@@ -201,6 +201,19 @@ Os campos opcionais, valores padrão, enums, ações de exclusão e demais detal
 - As fotografias são armazenadas como arquivos no diretório `assets/img/animais/`; a tabela `animais_fotos` guarda os caminhos e metadados, não o conteúdo binário da imagem.
 - Este documento foi conferido com o arquivo `banco/script.sql` da versão documentada. Se o script SQL for alterado, o diagrama e esta descrição também devem ser revisados.
 
+
+## 6. Conferência com o MySQL Workbench
+
+O arquivo de modelo `.mwb` enviado para revisão foi comparado com o script `banco/script.sql`. Os dois apresentam:
+
+- 20 tabelas.
+- 29 relacionamentos por chave estrangeira.
+- Os mesmos nomes de tabelas e os mesmos vínculos entre colunas relacionadas.
+
+Assim, o modelo do Workbench está alinhado à estrutura definida no script SQL consultado. A tabela `login_rate_limits` também aparece no modelo, sem relacionamentos com outras tabelas, conforme sua função de controle de tentativas de autenticação.
+
+O arquivo `.mwb` é o modelo editável do MySQL Workbench. Para apresentação, recomenda-se exportar o diagrama em imagem ou PDF e conferir a legibilidade dos nomes e relacionamentos no tamanho utilizado no slide.
+
 ---
 
 **WildKeeper | Modelo de Dados | Versão 1.0.0 | 2026**
