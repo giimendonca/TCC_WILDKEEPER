@@ -3,7 +3,7 @@
 Este documento descreve os módulos identificados na implementação atual do sistema. A organização funcional foi ajustada durante o desenvolvimento; por isso, nem todos os módulos inicialmente planejados permaneceram no escopo.
 
 ## 1. Dashboard
-Painel inicial com indicadores da instituição, incluindo animais, espécies, habitats, funcionários, consultas e eventos. Também apresenta informações sobre eventos por situação e tipo, próximos eventos, indicadores de saúde dos animais e alertas de estoque de medicamentos.
+Painel inicial com indicadores da instituição, incluindo animais, espécies, habitats, funcionários, consultas e eventos. Também apresenta informações sobre eventos por situação e tipo, próximos eventos e indicadores de saúde dos animais. A situação do estoque é exibida em um único card consolidado, que informa separadamente a quantidade de medicamentos sem estoque e com estoque baixo, com acesso direto ao módulo Medicamentos. A aparência do card considera a situação mais crítica encontrada.
 
 ## 2. Autenticação e controle de acesso
 Login e logout de usuários, gerenciamento de sessão e controle de funcionalidades conforme o nível do cargo. O login possui limitação de tentativas por combinação de e-mail/IP e por IP.
