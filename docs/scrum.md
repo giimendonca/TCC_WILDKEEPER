@@ -25,11 +25,13 @@ O produto deve oferecer:
 
 ## 3. Equipe e responsabilidades
 
-- **Desenvolvimento e integração:** responsabilidade concentrada principalmente na desenvolvedora responsável pela implementação.
-- **Colaboração:** participação da segunda integrante em atividades do projeto, conforme disponibilidade.
+O desenvolvimento foi realizado por duas integrantes, com divisão do sistema em módulos. Cada integrante ficou responsável por módulos específicos, atuando tanto no back-end quanto no front-end de suas respectivas partes. As duas também participaram da integração e da validação do sistema como um todo.
+
+- **Giovanna Mendonça:** desenvolvimento back-end e front-end dos módulos sob sua responsabilidade; organização das prioridades e acompanhamento do Product Backlog, atuando como **Product Owner**.
+- **Giovanna Ramos:** desenvolvimento back-end e front-end dos módulos sob sua responsabilidade; apoio à organização das atividades e acompanhamento do processo de trabalho, atuando como **Scrum Master**.
 - **Orientação:** acompanhamento do professor orientador.
 
-Não foram atribuídos formalmente os papéis de Product Owner e Scrum Master. As decisões de prioridade e escopo foram conduzidas pela equipe com acompanhamento da orientação.
+A divisão por módulos permitiu que as duas integrantes desenvolvessem tanto a lógica e o processamento no servidor quanto as interfaces utilizadas pelos usuários. As decisões de integração e os ajustes que afetavam mais de um módulo foram alinhados entre as integrantes.
 
 ## 4. Backlog do produto
 
@@ -97,7 +99,7 @@ As etapas representam a evolução do trabalho. Não devem ser interpretadas com
 | Prática do Scrum | Aplicação no projeto |
 |---|---|
 | Planejamento | Definição das funcionalidades prioritárias e organização das próximas tarefas |
-| Daily Scrum | Não realizado como reunião diária formal; o acompanhamento ocorreu conforme a necessidade da equipe |
+| Daily Scrum | Acompanhamento frequente, geralmente diário e presencial, com conversas sobre o andamento dos módulos, apresentação do que havia sido desenvolvido, identificação do que ainda faltava e alinhamento das próximas tarefas. Embora não seguisse necessariamente uma reunião cronometrada, cumpria a função de sincronização diária da equipe |
 | Revisão da Sprint | Validação manual das funcionalidades concluídas e demonstração dos resultados |
 | Retrospectiva | Ajustes de processo e correções identificados ao longo do desenvolvimento, sem cerimônia formal recorrente |
 | Refinamento do backlog | Revisão do escopo, retirada de funcionalidades e reorganização de prioridades conforme limitações e necessidades |
