@@ -153,7 +153,9 @@ O detalhamento das entidades e dos relacionamentos está em `docs/diagramas/mode
 
 ### 5.4 Dashboard e alertas de estoque
 
-O Dashboard consulta os registros vinculados à instituição autenticada para montar os indicadores, gráficos, próximos eventos e alertas apresentados na interface. A situação do estoque de medicamentos é resumida em um único card, que exibe separadamente a quantidade de itens sem estoque e com estoque baixo. A classe visual do card prioriza a situação crítica quando há medicamentos sem estoque; na ausência dela, considera o estoque baixo; quando nenhuma das duas situações ocorre, apresenta o estado positivo. O card direciona o usuário ao módulo de Medicamentos.
+O Dashboard consulta os registros vinculados à instituição autenticada para montar os indicadores, gráficos, próximos eventos e alertas apresentados na interface. A situação do estoque de medicamentos é resumida em um único card, que exibe as quantidades sem estoque e com estoque baixo. A classe visual do card prioriza a situação crítica quando há medicamentos sem estoque; na ausência dela, considera o estoque baixo; quando nenhuma das duas situações ocorre, apresenta o estado positivo. O card direciona o usuário ao módulo de Medicamentos.
+
+O limite de estoque baixo utilizado pelo Dashboard é de até 5 unidades. **Ponto de atenção:** a função `countMedicamentosEstoque()` utiliza a condição `estoque <= 5`, portanto também inclui itens com estoque zero. Como existe uma contagem separada para itens sem estoque, os números podem se sobrepor. Se a intenção for apresentar categorias mutuamente exclusivas, o cálculo de estoque baixo deve desconsiderar os registros com estoque igual a zero.
 
 ## 6. Autenticação, sessões e autorização
 
