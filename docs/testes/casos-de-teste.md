@@ -387,25 +387,11 @@ Administrador:
 
 ---
 
-## 7. Observações e próximos testes
+## 7. Observações sobre a cobertura
 
-Os casos documentados neste arquivo não representam, isoladamente, a cobertura completa de todas as funcionalidades do WildKeeper. Eles registram os cenários já descritos e os resultados conhecidos até o momento.
+Os casos CT-001 a CT-045 abrangem o cadastro inicial, a autenticação, a proteção CSRF e os principais fluxos dos módulos funcionais do WildKeeper. Os testes específicos de eventos contemplam as associações de consultas veterinárias, vacinações e transferências, além do histórico de habitats.
 
-Antes da entrega, recomenda-se complementar a validação com testes dos seguintes fluxos, registrando o resultado somente após a execução:
-
-- Cadastro, edição, visualização e exclusão de animais.
-- Inclusão, edição e remoção de fotografias de animais.
-- Cadastro e edição de espécies.
-- Cadastro e edição de habitats.
-- Transferência de animais e consulta ao histórico de habitats.
-- Cadastro e gerenciamento de eventos.
-- Consultas veterinárias e associação de medicamentos.
-- Gerenciamento de vacinas e medicamentos.
-- Edição dos dados da instituição.
-- Edição do perfil do usuário.
-- Restrições de acesso conforme o cargo.
-- Isolamento dos registros entre instituições diferentes.
-- Rejeição de token CSRF inválido (CT-027).
+Os casos CT-028 a CT-045 foram incluídos como roteiro de validação e permanecem pendentes até que cada procedimento seja executado na versão final do sistema. Após a execução, registrar o resultado observado e atualizar o status correspondente. Não considerar um caso aprovado apenas porque a funcionalidade aparenta estar correta durante a navegação.
 
 **Nota:** os dados pessoais apresentados nos exemplos são dados fictícios para teste. Senhas, credenciais reais e segredos de configuração não devem ser registrados neste documento.
 
