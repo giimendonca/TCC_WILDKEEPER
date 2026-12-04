@@ -777,3 +777,36 @@ main .botao-cadastro:focus-visible {
  .pagina-editar-fotos .fotos-existentes { grid-template-columns:1fr; }
  .pagina-editar-fotos .fotos-adicionar { padding:14px; }
 }
+
+
+/* Histórico de mudanças de habitat do animal */
+.pagina-animal .historico-habitats {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+}
+.pagina-animal .historico-habitat-item {
+    padding: 14px 16px;
+    border: 2px solid #D5E8D7;
+    border-left: 5px solid #2E7D32;
+    border-radius: 9px;
+    background: #F8FBF8;
+}
+.pagina-animal .historico-habitat-caminho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #263238;
+}
+.pagina-animal .historico-habitat-caminho strong { color: #1B5E20; }
+.pagina-animal .historico-habitat-item p { margin: 6px 0; line-height: 1.45; overflow-wrap: anywhere; }
+.pagina-animal .historico-habitat-item p strong { color: #1B5E20; }
+.pagina-animal .historico-sem-registros {
+    padding: 12px 14px;
+    border: 2px dashed #B8D5BC;
+    border-radius: 8px;
+    background: #F8FBF8;
+    color: #455A64;
+}
