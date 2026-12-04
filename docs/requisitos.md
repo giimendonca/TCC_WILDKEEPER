@@ -55,7 +55,7 @@ Este documento apresenta os requisitos que orientaram o desenvolvimento do WildK
 ### 1.6 Dashboard e relatórios
 
 - **RF31:** O sistema deve apresentar indicadores gerais e quantitativos da instituição autenticada. **(Implementado)**
-- **RF32:** O sistema deve apresentar informações resumidas sobre eventos, saúde dos animais e situação do estoque de medicamentos. **(Implementado)**
+- **RF32:** O sistema deve apresentar informações resumidas sobre eventos, saúde dos animais e situação do estoque de medicamentos, incluindo as quantidades sem estoque e com estoque baixo em um card consolidado no Dashboard. **(Implementado)**
 - **RF33:** O sistema deve disponibilizar a geração de relatório em formato PDF a partir do Dashboard. **(Implementado)**
 
 ## 2. Requisitos não funcionais
