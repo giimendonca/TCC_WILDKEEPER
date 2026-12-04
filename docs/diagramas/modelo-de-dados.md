@@ -1,14 +1,21 @@
-# Modelo de Dados
+# Modelo de Dados | WildKeeper
 
-O diagrama abaixo apresenta as principais entidades e relacionamentos identificados em `banco/script.sql`. É uma visão de alto nível, não substitui a leitura do script SQL para conferir todos os campos, índices e restrições.
+**Banco:** `wildkeeper`  
+**SGBD:** MySQL  
+**Fonte de conferência:** `banco/script.sql`  
+**Tabelas identificadas:** 20
+
+Este documento representa as entidades e os principais relacionamentos definidos no script SQL atual. O diagrama é uma visão lógica resumida; tipos, nulabilidade, índices, valores padrão e restrições completas devem ser consultados diretamente em `banco/script.sql`.
+
+## 1. Diagrama entidade-relacionamento
 
 ```mermaid
 erDiagram
     INSTITUICOES ||--o{ USERS : possui
+    CARGOS ||--o{ USERS : define
     INSTITUICOES ||--o{ HABITATS : possui
     INSTITUICOES ||--o{ ANIMAIS : registra
     INSTITUICOES ||--o{ MEDICAMENTOS : possui
-    CARGOS ||--o{ USERS : define
     CATEGORIAS ||--o{ ESPECIES : classifica
     CLASSIFICACAO_ALIMENTAR ||--o{ ESPECIES : classifica
     RISCO_EXTINCAO ||--o{ ESPECIES : classifica
@@ -17,8 +24,9 @@ erDiagram
     STATUS_ANIMAIS ||--o{ ANIMAIS : define
     SAUDE_STATUS ||--o{ ANIMAIS : define
     ANIMAIS ||--o{ ANIMAIS_FOTOS : possui
-    ANIMAIS ||--o{ EVENTOS : relacionado
-    HABITATS ||--o{ EVENTOS : relacionado
+    INSTITUICOES ||--o{ EVENTOS : organiza
+    ANIMAIS o|--o{ EVENTOS : relaciona
+    HABITATS o|--o{ EVENTOS : relaciona
     USERS ||--o{ EVENTOS : responsavel
     EVENTOS ||--o| CONSULTAS : detalha
     EVENTOS ||--o| VACINAS : detalha
@@ -26,16 +34,24 @@ erDiagram
     CONSULTAS ||--o{ MEDICAMENTOS_CONSULTA : prescreve
     MEDICAMENTOS ||--o{ MEDICAMENTOS_CONSULTA : utilizado
     ANIMAIS ||--o{ HISTORICO_HABITATS : possui
-    HABITATS ||--o{ HISTORICO_HABITATS : habitat_anterior
-    HABITATS ||--o{ HISTORICO_HABITATS : habitat_novo
+    HABITATS ||--o{ HISTORICO_HABITATS : origem
+    HABITATS ||--o{ HISTORICO_HABITATS : destino
     USERS ||--o{ HISTORICO_HABITATS : registra
     EVENTOS ||--o{ HISTORICO_HABITATS : referencia
+    INSTITUICOES ||--o{ HISTORICO_HABITATS : delimita
 
     INSTITUICOES {
         int id PK
         varchar nome
         varchar cnpj
         varchar email
+        varchar telefone
+        varchar website
+    }
+    CARGOS {
+        int id PK
+        varchar nome
+        int nivel
     }
     USERS {
         int id PK
@@ -43,11 +59,22 @@ erDiagram
         int instituicao_id FK
         varchar email
         varchar senha_hash
+        enum status
     }
-    CARGOS {
+    CATEGORIAS {
         int id PK
         varchar nome
-        int nivel
+        char sigla
+    }
+    CLASSIFICACAO_ALIMENTAR {
+        int id PK
+        varchar nome
+        char sigla
+    }
+    RISCO_EXTINCAO {
+        int id PK
+        varchar nome
+        char sigla
     }
     ESPECIES {
         int id PK
@@ -59,6 +86,15 @@ erDiagram
         int id PK
         int instituicao_id FK
         varchar nome
+        enum status
+    }
+    STATUS_ANIMAIS {
+        int id PK
+        varchar nome
+    }
+    SAUDE_STATUS {
+        int id PK
+        varchar nome
     }
     ANIMAIS {
         int id PK
@@ -67,6 +103,13 @@ erDiagram
         int instituicao_id FK
         int status_id FK
         int saude_status_id FK
+        varchar microchip
+    }
+    ANIMAIS_FOTOS {
+        int id PK
+        int animal_id FK
+        int instituicao_id FK
+        varchar caminho_arquivo
     }
     EVENTOS {
         int id PK
@@ -74,10 +117,18 @@ erDiagram
         int habitat_id FK
         int funcionario_id FK
         int instituicao_id FK
-        varchar tipo
-        varchar status
+        enum tipo
+        enum status
     }
     CONSULTAS {
+        int id PK
+        int evento_id FK
+    }
+    VACINAS {
+        int id PK
+        int evento_id FK
+    }
+    MANUTENCAO_HABITATS {
         int id PK
         int evento_id FK
     }
@@ -90,19 +141,6 @@ erDiagram
         int consulta_id FK
         int medicamento_id FK
     }
-    VACINAS {
-        int id PK
-        int evento_id FK
-    }
-    MANUTENCAO_HABITATS {
-        int id PK
-        int evento_id FK
-    }
-    ANIMAIS_FOTOS {
-        int id PK
-        int animal_id FK
-        int instituicao_id FK
-    }
     HISTORICO_HABITATS {
         int id PK
         int animal_id FK
@@ -114,14 +152,47 @@ erDiagram
     }
 ```
 
-## Tabela de controle de tentativas de login
+## 2. Tabelas e responsabilidades
 
-A tabela `login_rate_limits` armazena contadores e períodos de bloqueio. Os identificadores são HMAC binários e não representam diretamente e-mail ou endereço IP.
+| Grupo | Tabelas | Responsabilidade |
+|---|---|---|
+| Instituição e acesso | `instituicoes`, `users`, `cargos` | Instituições, contas e níveis de permissão |
+| Classificação | `categorias`, `classificacao_alimentar`, `risco_extincao`, `especies` | Dados de espécies e tabelas de referência |
+| Habitats e animais | `habitats`, `animais`, `status_animais`, `saude_status` | Cadastro, localização e situações dos animais |
+| Fotografias | `animais_fotos` | Metadados e vínculo das fotografias |
+| Eventos | `eventos` | Agenda e associação das atividades |
+| Rotinas veterinárias | `consultas`, `vacinas`, `medicamentos`, `medicamentos_consulta` | Atendimentos, vacinações e prescrições |
+| Manutenções | `manutencao_habitats` | Detalhes das manutenções de habitats |
+| Histórico | `historico_habitats` | Movimentações de animais entre habitats |
+| Segurança | `login_rate_limits` | Contadores e bloqueios de tentativas de login |
 
-## Observações
+## 3. Relacionamentos e regras relevantes
 
-- Espécies e tabelas de classificação são tabelas de referência compartilhadas.
-- Dados operacionais são associados à instituição conforme as chaves estrangeiras definidas no banco.
-- O tipo do evento determina quais associações devem estar preenchidas.
-- A tabela de alimentação não faz parte do modelo atual.
-- Para detalhes completos, consultar `banco/script.sql`.
+- Uma instituição pode possuir vários usuários, habitats, animais, medicamentos, eventos e registros de histórico.
+- Cada usuário referencia um cargo e uma instituição.
+- Uma espécie referencia uma categoria, uma classificação alimentar e um nível de risco de extinção.
+- Um animal referencia uma espécie, um habitat, uma instituição, uma situação cadastral e uma situação de saúde.
+- Um animal pode possuir várias fotografias. A tabela de fotografias também registra a instituição vinculada.
+- Um evento referencia o funcionário responsável e a instituição. As referências a animal e habitat são opcionais na tabela e dependem do tipo do evento.
+- O script define uma restrição `CHECK` para exigir as associações compatíveis com o tipo de evento: animal para consulta/vacinação, habitat para manutenção, animal e habitat para transferência; o tipo Outro não exige associação específica.
+- As tabelas `consultas`, `vacinas` e `manutencao_habitats` complementam eventos com informações específicas.
+- A tabela `consultas` possui unicidade em `evento_id`; a tabela `medicamentos_consulta` possui unicidade no par `consulta_id` e `medicamento_id`.
+- O histórico de habitats relaciona animal, habitat anterior, habitat novo, funcionário, evento e instituição.
+- A tabela `login_rate_limits` é independente das entidades funcionais. Sua chave primária é composta por `escopo` e `chave`; o valor de `chave` é binário e armazena o identificador HMAC.
+
+## 4. Integridade e índices
+
+O script utiliza InnoDB e `utf8mb4`. As tabelas relacionais definem chaves primárias e chaves estrangeiras para manter vínculos entre os registros. Também há restrições de unicidade para identificadores como CNPJ, e-mail, CPF, telefone e microchip, além de índices e restrições específicas descritos no SQL.
+
+Os campos opcionais, valores padrão, enums, ações de exclusão e demais detalhes devem ser conferidos no próprio script antes de qualquer alteração estrutural.
+
+## 5. Observações de escopo
+
+- A tabela `alimentacoes` não existe no script atual e o módulo de alimentação foi descontinuado.
+- A tabela `login_rate_limits` faz parte do banco, embora não represente um cadastro de negócio.
+- As fotografias são armazenadas como arquivos no diretório `assets/img/animais/`; a tabela `animais_fotos` guarda os caminhos e metadados, não o conteúdo binário da imagem.
+- Este documento foi conferido com o arquivo `banco/script.sql` da versão documentada. Se o script SQL for alterado, o diagrama e esta descrição também devem ser revisados.
+
+---
+
+**WildKeeper | Modelo de Dados | Versão 1.0.0 | 2026**
