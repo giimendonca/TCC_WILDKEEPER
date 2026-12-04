@@ -89,7 +89,7 @@ A implementação dos requisitos é documentada e validada pelos seguintes artef
 | Documento | Finalidade |
 |---|---|
 | `docs/modulos.md` | Descrição dos módulos e do escopo funcional |
-| `docs/manual-do-usuario.md` | Orientações de utilização das funcionalidades |
+| `docs/manuais/manual-do-usuario.md` | Orientações de utilização das funcionalidades |
 | `docs/manuais/manual-tecnico.md` | Tecnologias, instalação, arquitetura e segurança |
 | `docs/diagramas/arquitetura.md` | Representação da arquitetura da aplicação |
 | `docs/diagramas/modelo-de-dados.md` | Entidades, tabelas e relacionamentos |
