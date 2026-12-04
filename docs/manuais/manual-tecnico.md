@@ -151,6 +151,10 @@ As chaves estrangeiras mantêm a integridade entre os registros relacionados. O 
 
 O detalhamento das entidades e dos relacionamentos está em `docs/diagramas/modelo-de-dados.md`; a definição completa de tabelas e restrições está em `banco/script.sql`.
 
+### 5.4 Dashboard e alertas de estoque
+
+O Dashboard consulta os registros vinculados à instituição autenticada para montar os indicadores, gráficos, próximos eventos e alertas apresentados na interface. A situação do estoque de medicamentos é resumida em um único card, que exibe separadamente a quantidade de itens sem estoque e com estoque baixo. A classe visual do card prioriza a situação crítica quando há medicamentos sem estoque; na ausência dela, considera o estoque baixo; quando nenhuma das duas situações ocorre, apresenta o estado positivo. O card direciona o usuário ao módulo de Medicamentos.
+
 ## 6. Autenticação, sessões e autorização
 
 ### 6.1 Login
