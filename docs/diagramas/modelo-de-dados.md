@@ -40,6 +40,14 @@ erDiagram
     EVENTOS ||--o{ HISTORICO_HABITATS : referencia
     INSTITUICOES ||--o{ HISTORICO_HABITATS : delimita
 
+    LOGIN_RATE_LIMITS {
+        enum escopo PK
+        binary chave PK
+        smallint tentativas
+        datetime inicio_janela
+        datetime bloqueado_ate
+        timestamp atualizado_em
+    }
     INSTITUICOES {
         int id PK
         varchar nome
@@ -178,7 +186,7 @@ erDiagram
 - As tabelas `consultas`, `vacinas` e `manutencao_habitats` complementam eventos com informações específicas.
 - A tabela `consultas` possui unicidade em `evento_id`; a tabela `medicamentos_consulta` possui unicidade no par `consulta_id` e `medicamento_id`.
 - O histórico de habitats relaciona animal, habitat anterior, habitat novo, funcionário, evento e instituição.
-- A tabela `login_rate_limits` é independente das entidades funcionais. Sua chave primária é composta por `escopo` e `chave`; o valor de `chave` é binário e armazena o identificador HMAC.
+- A tabela `login_rate_limits` é independente das entidades funcionais e não possui chaves estrangeiras. Sua chave primária é composta por `escopo` e `chave`; o valor de `chave` é binário e armazena o identificador HMAC.
 
 ## 4. Integridade e índices
 
