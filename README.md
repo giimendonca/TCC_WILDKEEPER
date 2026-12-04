@@ -77,6 +77,7 @@ TCC_WILDKEEPER/
 │   ├── testes/
 │   └── ...
 ├── src/
+│   ├── index.php
 │   ├── auth/
 │   ├── dashboard/
 │   ├── includes/
@@ -87,8 +88,10 @@ TCC_WILDKEEPER/
 │   ├── funcionarios/
 │   ├── habitats/
 │   ├── instituicao/
+│   ├── manutencoes/
 │   ├── medicamentos/
 │   ├── perfil/
+│   ├── politicas/
 │   ├── setup/
 │   └── vacinas/
 └── README.md
@@ -118,7 +121,7 @@ Coloque a pasta do projeto no diretório publicado pelo Apache. No XAMPP para Wi
 C:\xampp\htdocs\TCC_WILDKEEPER
 ```
 
-Mantenha o nome da pasta `TCC_WILDKEEPER`, pois os caminhos utilizados pela aplicação consideram essa raiz.
+Mantenha o nome da pasta `TCC_WILDKEEPER`, pois os caminhos utilizados pela aplicação consideram essa raiz. O repositório também contém `src/alimentacoes/` apenas como diretório vazio de organização; o módulo está descontinuado e não faz parte da aplicação.
 
 ### 2. Iniciar os serviços
 
