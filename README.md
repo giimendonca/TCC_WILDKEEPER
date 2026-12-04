@@ -164,7 +164,7 @@ C:\xampp\apache\conf\httpd.conf
 Adicione a diretiva abaixo, substituindo o texto de exemplo pela chave gerada:
 
 ```apache
-SetEnv WILKEEPER_LOGIN_RATE_LIMIT_KEY "COLE_AQUI_SUA_CHAVE_GERADA"
+SetEnv WILDKEEPER_LOGIN_RATE_LIMIT_KEY "COLE_AQUI_SUA_CHAVE_GERADA"
 ```
 
 Salve o arquivo e reinicie o Apache pelo painel do XAMPP.
