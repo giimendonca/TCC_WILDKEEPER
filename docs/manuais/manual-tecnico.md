@@ -57,7 +57,7 @@ A estrutura principal está organizada da seguinte forma:
 | `src/auth/` | Login, processamento da autenticação e logout |
 | `src/setup/` | Cadastro inicial da instituição e do administrador |
 
-Os módulos funcionais possuem diretórios próprios dentro de `src/`, como `animais/`, `especies/`, `habitats/`, `eventos/`, `consultas/`, `vacinas/`, `medicamentos/`, `funcionarios/`, `instituicao/` e `perfil/`.
+Os módulos funcionais possuem diretórios próprios dentro de `src/`, como `animais/`, `especies/`, `habitats/`, `eventos/`, `consultas/`, `vacinas/`, `medicamentos/`, `manutencoes/`, `funcionarios/`, `instituicao/` e `perfil/`. O diretório `politicas/` reúne páginas públicas relacionadas às políticas do sistema. O diretório `alimentacoes/` permanece apenas como pasta vazia de organização e não representa um módulo ativo.
 
 ### 3.1 Arquivos compartilhados relevantes
 
