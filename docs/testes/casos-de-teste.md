@@ -8,12 +8,12 @@ Os resultados registrados refletem a validação dos fluxos documentados na vers
 
 | Indicador | Quantidade |
 |---|---:|
-| Total de casos documentados | 45 |
+| Total de casos documentados | 46 |
 | Aprovados | 45 |
-| Pendentes | 0 |
+| Pendentes | 1 |
 | Reprovados | 0 |
 
-> **Atenção:** os casos CT-001 a CT-027 mantêm os resultados confirmados anteriormente. Os casos CT-028 a CT-045 também foram registrados como aprovados, conforme confirmação da responsável pelo projeto de que os módulos e operações estão funcionando corretamente.
+> **Atenção:** os casos CT-001 a CT-027 mantêm os resultados confirmados anteriormente. Os casos CT-028 a CT-045 também foram registrados como aprovados, conforme confirmação da responsável pelo projeto de que os módulos e operações estão funcionando corretamente. O CT-046 foi acrescentado para validar a apresentação consolidada dos alertas de estoque no Dashboard e permanece pendente de execução.
 
 ## 2. Convenções
 
@@ -749,3 +749,25 @@ Os eventos possuem tipos e associações diferentes. Por isso, além do cadastro
 **Resultado obtido:** funcionalidade verificada e funcionando corretamente, conforme confirmação da responsável pelo projeto.
 
 **Status:** ✅ Aprovado
+
+### CT-046 - Exibição consolidada dos alertas de estoque no Dashboard
+
+**Objetivo:** verificar se o Dashboard apresenta em um único card as quantidades de medicamentos sem estoque e com estoque baixo, com destaque visual conforme a situação encontrada.
+
+**Pré-condições:**
+- Usuário autenticado e com acesso ao Dashboard.
+- Instituição com medicamentos cadastrados para teste.
+- Possibilidade de preparar registros com estoque igual a zero, estoque entre 1 e 5 unidades e estoque acima de 5 unidades.
+
+**Procedimento:**
+1. Acessar o Dashboard e conferir os quantitativos exibidos no card **Estoque de Medicamentos**.
+2. Preparar registros de teste com estoque igual a zero e conferir se o card apresenta o destaque crítico.
+3. Remover a condição de estoque zero e manter ao menos um medicamento com até 5 unidades; conferir o destaque de atenção.
+4. Manter todos os medicamentos com mais de 5 unidades; conferir a indicação positiva.
+5. Conferir se as duas quantidades são exibidas separadamente e se o link **Ver Medicamentos** abre a listagem correspondente.
+
+**Resultado esperado:** o Dashboard deve apresentar um único card com as contagens corretas. A condição sem estoque deve ter prioridade visual sobre estoque baixo; na ausência das duas situações, o card deve apresentar o estado positivo. O link deve direcionar ao módulo Medicamentos.
+
+**Resultado obtido:** aguardando execução e conferência visual na versão de apresentação.
+
+**Status:** ⏳ Pendente
