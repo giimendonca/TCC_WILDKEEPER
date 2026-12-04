@@ -3,7 +3,7 @@
 **Versão:** 1.0.0  
 **Situação:** requisitos funcionais e não funcionais implementados na versão documentada.
 
-Este documento apresenta os requisitos que orientaram o desenvolvimento do WildKeeper e correspondem às funcionalidades disponibilizadas na versão 1.0.0. A validação funcional está registrada em `docs/testes/casos-de-teste.md`, com 45 casos aprovados.
+Este documento apresenta os requisitos que orientaram o desenvolvimento do WildKeeper e correspondem às funcionalidades disponibilizadas na versão 1.0.0. A validação funcional está registrada em `docs/testes/casos-de-teste.md`, com 46 casos documentados, sendo 45 aprovados e 1 pendente.
 
 ## 1. Requisitos funcionais
 
@@ -95,7 +95,7 @@ A implementação dos requisitos é documentada e validada pelos seguintes artef
 | `docs/diagramas/modelo-de-dados.md` | Entidades, tabelas e relacionamentos |
 | `docs/testes/casos-de-teste.md` | Casos de teste funcionais e de segurança |
 
-A versão documentada possui **45 casos de teste aprovados**, sem casos pendentes ou reprovados. Os resultados estão registrados em `docs/testes/casos-de-teste.md`.
+A versão documentada possui **46 casos de teste**: 45 aprovados, 1 pendente e nenhum reprovado. O caso pendente (CT-046) verifica a apresentação consolidada dos alertas de estoque no Dashboard e deve ser executado na versão de apresentação.
 
 ---
 
