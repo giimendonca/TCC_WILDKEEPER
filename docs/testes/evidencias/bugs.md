@@ -1,75 +1,88 @@
-# Correções de Bugs
+# Registro de Bugs e Correções | WildKeeper
 
-## BUG-001
+**Versão documentada:** 1.0.0  
+**Última revisão do registro:** 04/12/2026
 
-### Data
+Este documento mantém o histórico dos bugs identificados durante o desenvolvimento e registra suas respectivas correções. Ele não substitui os casos de teste funcionais em `docs/testes/casos-de-teste.md`.
 
-06/08/2026
+## Resumo
+
+- **Bugs registrados:** 3
+- **Corrigidos:** 3
+- **Bugs em aberto neste registro:** nenhum
+- **Observação:** a ausência de bugs em aberto neste histórico significa apenas que os problemas aqui registrados foram corrigidos. Não representa uma garantia de inexistência de falhas não identificadas.
+
+## BUG-001 | Verificação incorreta de existência de registros
+
+**Data do registro:** 06/08/2026  
+**Status:** Corrigido
 
 ### Problema
 
-A função registroExiste() retornava verdadeiro mesmo quando não existiam registros na tabela.
+A função `registroExiste()` retornava verdadeiro mesmo quando não existiam registros na tabela.
 
 ### Causa
 
-A função verificava apenas se o objeto retornado por get_result() existia.
-
-Como get_result() sempre retorna um objeto de resultado válido, a função sempre retornava verdadeiro.
+A função verificava apenas se o objeto retornado por `get_result()` existia. Como o método retorna um objeto de resultado válido, essa verificação não indicava se havia linhas encontradas.
 
 ### Correção
 
-Alteração da lógica para utilizar:
+A lógica passou a verificar a quantidade de linhas retornadas:
 
+```php
 return $result->num_rows > 0;
+```
 
-### Status
+## BUG-002 | Campo de telefone excedia o tamanho da coluna
 
-Corrigido
-
-## BUG-002
-
-### Data
-
-06/08/2026
+**Data do registro:** 06/08/2026  
+**Status:** Corrigido
 
 ### Problema
 
-Erro:
-
-Data too long for column telefone.
+O banco retornava o erro `Data too long for column telefone` durante a gravação de um telefone.
 
 ### Causa
 
-Incompatibilidade entre o formato enviado para o banco e o tipo definido na tabela.
+Havia incompatibilidade entre o formato enviado pela aplicação e o tamanho definido para a coluna.
 
 ### Correção
 
-Ajuste do banco de dados e normalização do telefone utilizando apenasNumeros() antes da inserção.
+A estrutura do banco foi ajustada e o telefone passou a ser normalizado com `apenasNumeros()` antes da inserção.
 
-### Status
+## BUG-003 | Condição incorreta na validação do telefone
 
-Corrigido
-
-## BUG-003
+**Data do registro:** Não informado no registro original  
+**Status:** Corrigido
 
 ### Problema
 
-Erro de validação do telefone.
+A validação do telefone apresentava comportamento incorreto.
 
 ### Causa
 
-Foi utilizado:
+Foi utilizada a expressão:
 
+```php
 strlen($telefone !== 11)
+```
 
-ao invés de
-
-strlen($telefone) !== 11
+em vez de comparar o resultado de `strlen()` com o tamanho esperado.
 
 ### Correção
 
-Correção da condição.
+A condição foi corrigida para:
 
-### Status
+```php
+strlen($telefone) !== 11
+```
 
-Corrigido
+## Acompanhamento
+
+Os três problemas documentados estão marcados como corrigidos. A versão documentada também possui um conjunto de 45 casos de teste aprovados, registrado em `docs/testes/casos-de-teste.md`. Os casos de teste validam funcionalidades e comportamentos do sistema, enquanto este arquivo preserva o histórico dos bugs encontrados e suas correções.
+
+Quando um novo bug for identificado, registrar neste documento: identificador, data, comportamento observado, passos para reprodução, causa (quando conhecida), correção aplicada e status. Não marcar um problema como corrigido antes de validar a solução.
+
+---
+
+**WildKeeper | Registro de Bugs e Correções | 2026**
