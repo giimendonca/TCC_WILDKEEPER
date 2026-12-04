@@ -85,26 +85,27 @@ $ultimosEventos = $stmt->get_result();
     <title>Perfil | WildKeeper</title>
     <link rel="stylesheet" href="../../assets/css/reset.css">
     <link rel="stylesheet" href="../../assets/css/dashboard_global.css">
+    <link rel="stylesheet" href="../../assets/css/perfil.css">
     <?php include "../includes/fonte.php" ?>
 </head>
 
 <body>
     <?php include "../includes/dashboard-header.php" ?>
 
-    <main>
-        <section>
+    <main class="pagina-perfil">
+        <section class="perfil-boas-vindas">
             <h1>Olá, <?= htmlspecialchars($usuario['nome']) ?>!</h1>
             <p>Seja bem-vinda(o) ao seu perfil.</p>
         </section>
 
-        <section>
-            <h2>Seus próximos eventos</h2>
+        <section class="perfil-secao perfil-eventos">
+            <div class="perfil-secao-cabecalho"><h2>Seus próximos eventos</h2><span class="perfil-etiqueta"><i class="fa-regular fa-calendar"></i> Agenda</span></div>
 
             <?php if ($proximosEventos->num_rows > 0): ?>
 
                 <?php while ($evento = $proximosEventos->fetch_assoc()): ?>
 
-                    <article>
+                    <article class="perfil-evento-card">
                         <h3><?= htmlspecialchars($evento['titulo']) ?></h3>
 
                         <p><?= date('d/m/Y H:i', strtotime($evento['data_inicio'])) ?></p>
@@ -121,8 +122,8 @@ $ultimosEventos = $stmt->get_result();
             <?php endif; ?>
         </section>
 
-        <section>
-            <h2>Últimos eventos registrados</h2>
+        <section class="perfil-secao perfil-eventos">
+            <div class="perfil-secao-cabecalho"><h2>Últimos eventos registrados</h2><span class="perfil-etiqueta"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</span></div>
 
             <?php if ($ultimosEventos->num_rows > 0): ?>
 
@@ -145,52 +146,52 @@ $ultimosEventos = $stmt->get_result();
             <?php endif; ?>
         </section>
 
-        <section>
-            <h2>Suas informações</h2>
+        <section class="perfil-secao perfil-informacoes">
+            <div class="perfil-secao-cabecalho"><h2>Suas informações</h2><span class="perfil-etiqueta"><i class="fa-regular fa-user"></i> Dados pessoais</span></div>
 
-            <article>
-                <h3>Nome</h3>
+            <article class="perfil-dado-card">
+                <h3><i class="fa-regular fa-user"></i> Nome</h3>
                 <p><?= htmlspecialchars($usuario['nome']) ?></p>
             </article>
 
-            <article>
-                <h3>CPF</h3>
+            <article class="perfil-dado-card">
+                <h3><i class="fa-regular fa-id-card"></i> CPF</h3>
                 <p><?= htmlspecialchars($usuario['cpf']) ?></p>
             </article>
 
-            <article>
-                <h3>Data de nascimento</h3>
+            <article class="perfil-dado-card">
+                <h3><i class="fa-regular fa-calendar"></i> Data de nascimento</h3>
                 <p><?= htmlspecialchars($usuario['data_nascimento']) ?></p>
             </article>
 
-            <article>
-                <h3>Gênero</h3>
+            <article class="perfil-dado-card">
+                <h3><i class="fa-solid fa-venus-mars"></i> Gênero</h3>
                 <p><?= htmlspecialchars($usuario['genero']) ?></p>
             </article>
 
-            <article>
-                <h3>Telefone</h3>
+            <article class="perfil-dado-card">
+                <h3><i class="fa-solid fa-phone"></i> Telefone</h3>
                 <p><?= htmlspecialchars($usuario['telefone']) ?></p>
             </article>
 
-            <article>
-                <h3>Email</h3>
+            <article class="perfil-dado-card">
+                <h3><i class="fa-regular fa-envelope"></i> Email</h3>
                 <p><?= htmlspecialchars($usuario['email']) ?></p>
             </article>
 
-            <a href="editar_usuario.php">Editar informações</a>
+            <a class="perfil-botao-editar" href="editar_usuario.php"><i class="fa-solid fa-pen-to-square"></i> Editar informações</a>
         </section>
 
-        <section>
-            <h2>Informações profissionais</h2>
+        <section class="perfil-secao perfil-profissional">
+            <div class="perfil-secao-cabecalho"><h2>Informações profissionais</h2><span class="perfil-etiqueta"><i class="fa-solid fa-briefcase"></i> Vínculo</span></div>
 
-            <article>
-                <h3>Cargo</h3>
+            <article class="perfil-dado-card">
+                <h3><i class="fa-solid fa-briefcase"></i> Cargo</h3>
                 <p><?= htmlspecialchars($usuario['cargo_nome']) ?></p>
             </article>
 
-            <article>
-                <h3>Status</h3>
+            <article class="perfil-dado-card">
+                <h3><i class="fa-solid fa-circle-check"></i> Status</h3>
                 <p><?= htmlspecialchars($usuario['status']) ?></p>
             </article>
         </section>
