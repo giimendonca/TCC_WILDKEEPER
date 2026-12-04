@@ -49,7 +49,7 @@
                 <h2>Gestão inteligente para instituições que cuidam da vida selvagem.</h2>
             </div>
 
-            <p>O WildKeeper centraliza o gerenciamento de animais, habitats, equipes, consultas veterinárias, alimentações e eventos em uma única plataforma, oferecendo mais organização, segurança e eficiência para instituições de conservação.</p>
+            <p>O WildKeeper centraliza o gerenciamento de animais, habitats, equipes, consultas veterinárias, medicamentos e eventos em uma única plataforma, oferecendo mais organização, segurança e eficiência para instituições de conservação.</p>
         </section>
         <section id="wildkeeper">
             <i class="fa-solid fa-earth-americas"></i>
@@ -88,10 +88,10 @@
                     </div>
                 </article>
                 <article class="card">
-                    <i class="fa-solid fa-utensils azul"></i>
+                    <i class="fa-solid fa-pills azul"></i>
                     <div class="texto">
-                        <h3>Alimentação</h3>
-                        <p>Registre alimentações e acompanhe históricos.</p>
+                        <h3>Medicamentos</h3>
+                        <p>Organize medicamentos e acompanhe informações de estoque.</p>
                     </div>
                 </article>
                 <article class="card">
