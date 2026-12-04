@@ -8,9 +8,9 @@ Este registro reúne problemas encontrados durante o desenvolvimento e ajustes r
 ## Resumo
 
 - **Registros históricos:** 10
-- **Correções confirmadas:** 5
-- **Ajustes realizados com validação final pendente:** 4
-- **Item que exige nova validação:** 1
+- **Corrigidos e validados:** 6
+- **Ajustes aplicados, com validação final pendente:** 3
+- **Item que exige conferência funcional:** 1
 
 ## BUG-001 | Verificação incorreta de existência de registros
 
